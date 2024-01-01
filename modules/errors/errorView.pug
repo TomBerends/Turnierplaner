@@ -1,0 +1,42 @@
+extends /template
+include /components/Box
+
+block content
+  div(class='content-container')
+    +Box
+      div(class='grid grid-cols-1 gap-4 md:grid-cols-2')
+        if status
+          img(
+            class='mx-auto hidden w-full drop-shadow-md md:block',
+            src=`https://httpstatusdogs.com/img/${status}.jpg`,
+            alt=`Status-Code ${status}`
+          )
+        div
+          if title
+            h1(class='my-2 text-2xl font-semibold text-red-600')= title
+          if message
+            div
+              div(class='block')= message
+            if backUrl
+              p(class='flex items-center')
+                a(class='button-primary block text-center', href=backUrl) Zurück
+          if stack
+            button(
+              class='button-primary mt-4',
+              onclick='javascript:document.getElementById(\'details\').classList.remove(\'hidden\');this.parentNode.removeChild(this);'
+            ) Zeige Details
+    div#details(class='mt-4 hidden')
+      +Box
+        if status
+          pre(class='mb-2 text-xl font-semibold leading-normal')= status
+        if request
+          pre(class='mb-2 text-lg font-semibold leading-normal')
+            | #{ request.method } #{ request.url }
+          if request.body && Object.keys(request.body).length
+            pre(
+              class='w-full overflow-scroll rounded-lg border-2 border-gray-100 bg-gray-50 p-2'
+            )= h.stringify(request.body)
+        if stack
+          pre(
+            class='w-full overflow-scroll rounded-lg border-2 border-gray-100 bg-gray-50 p-2 text-sm'
+          )= stack

@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+/* eslint-disable import/no-extraneous-dependencies */
+/* eslint-disable global-require */
+const http = require('http');
+const isDev = require('../lib/isDev');
+const Logger = require('../lib/Logger');
+const app = require('../app');
+
+process.on('unhandledRejection', (reason, promise) => {
+  Logger.log('error', '🆘 📡 Unhandled promise rejection:', reason, promise);
+});
+
+process.on('uncaughtException', (error) => {
+  Logger.log('error', '🆘 📡 UncaughtException:', error);
+});
+
+const port = process.env.PORT || 3000;
+const server = http.createServer(app);
+
+if (isDev) {
+  const { Server } = require('socket.io');
+  app.io = new Server(server);
+}
+
+server.on('listening', () => {
+  const addr = server.address();
+  const bind = typeof addr === 'string' ? `pipe ${addr}` : `port ${addr.port}`;
+  Logger.log(
+    `👍 📡 Server is listening on ${bind} (http://localhost:${addr.port}).`,
+  );
+});
+
+server.on('error', (err) => {
+  if (err.syscall !== 'listen') {
+    throw err;
+  }
+  const bind = typeof port === 'string' ? `Pipe ${port}` : `Port ${port}`;
+  switch (err.code) {
+    case 'EACCES':
+      Logger.log('error', `⛔ 📡 ${bind} requires elevated privileges.`);
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      Logger.log('error', `🚫 📡 ${bind} is already in use.`);
+      process.exit(1);
+      break;
+    default:
+      Logger.log('error', '🆘 📡 Unhandled error:', JSON.stringify(err));
+      throw err;
+  }
+});
+
+server.listen(port);

@@ -1,0 +1,17 @@
+extends /template
+
+include /components/UploadIcon
+include ./components/UserTable
+
+block content
+  div(class='content-container')
+    h2(class='mb-8 text-2xl')
+      | Umgebungsvariablen
+    p(class='my-6 font-medium')
+      | Folgende Umgebungsvariablen wurden beim Start der Applikation eingelesen:
+    div(class='overflow-x-scroll rounded-lg border-2 border-gray-300 bg-white p-2')
+      each val, key in env
+        pre(class='text-xs')
+          strong #{ key }
+          |
+          | #{ val }

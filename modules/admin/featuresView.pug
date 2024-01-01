@@ -1,0 +1,22 @@
+extends /template
+
+block content
+  div(class='content-container')
+    h2(class='mb-8 text-2xl') Features
+    p(class='mb-3 mt-6 font-medium')
+      | Die folgenden Features können zur Laufzeit (de)aktiviert werden.
+    p(class='mb-10')
+      | Beachte: Die Änderungen sind nicht persistent und werden beim Neustart zurückgesetzt.
+    form(action='/admin/features?_method=PUT', method='POST')
+      each feature, property in features
+        div(class='flex')
+          input(
+            id=property,
+            name=property,
+            type='checkbox',
+            role='switch',
+            checked=feature.isEnabled
+          )
+          label(for=property, class='ml-3 font-semibold')= feature.title
+      button(type='submit', class='button-primary mt-10') 
+        | Änderungen speichern

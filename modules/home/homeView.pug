@@ -1,0 +1,137 @@
+extends /template
+include /components/Divider
+include /components/ListItemIcon
+include ./components/HomeBanner
+
+block content
+  section(class='relative bg-gray-100')
+    +HomeBanner
+  section(class='bg-gray-100 px-4 pt-4 sm:pt-6 md:pt-10 lg:pt-16')
+    div(class='container mx-auto flex flex-wrap items-center')
+      div(class='ml-auto mr-auto w-full px-4 md:w-5/12')
+        h3(class='my-4 text-3xl font-semibold leading-normal md:mt-0').
+          Internettechnologien im vierten Semester
+        p(class='mb-4 text-lg font-light leading-relaxed text-gray-700').
+          In diesem Modul lernst du sowohl Grundlagen des Webs als auch den Umgang mit aktuellen Internettechnologien in der Praxis kennen.
+        p(class='mb-4 text-lg font-light leading-relaxed text-gray-700').
+          Mit JavaScript wirst du sowohl Anwendungen für den Browser als auch Server schreiben können. Du musst also nur eine Sprache lernen.
+        p(class='mb-4 text-lg font-light leading-relaxed text-gray-700').
+          Mit dem Wissen aus diesem Modul und den weiterführenden Quellen kannst du deine eigenen Projekte im Internet umsetzen.
+        p(class='mb-4 text-lg font-light leading-relaxed text-gray-700')
+          | Lerne
+          |
+          a(
+            href='https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+            class='mt-8 font-bold text-gray-800'
+          ) JavaScript
+          |
+          | und das Server-Framework
+          |
+          a(href='https://nodejs.org/', class='mt-8 font-bold text-gray-800') Node.js
+          |
+          | kennen!
+      div(class='ml-auto mr-auto w-full px-4 md:w-4/12')
+        div(
+          class='relative mb-6 mt-4 flex w-full min-w-0 flex-col break-words rounded-lg bg-ibs-blue-500 shadow-lg md:mt-0'
+        )
+          div(class='relative')
+            img(
+              alt='Teamwork',
+              src='/images/unsplash/photo-1522202176988-66273c2fd55f.avif',
+              class='w-full rounded-t-lg align-middle'
+            )
+            +Divider(
+              class='absolute bottom-0 left-0 block w-full fill-ibs-blue-500'
+            )
+          blockquote(class='relative mt-4 p-8')
+            h4(class='text-xl font-bold text-white').
+              Zusammen zum Projekterfolg
+            p(class='text-md mt-2 font-light text-white').
+              Lerne und entwickle zusammen mit deinem Projektteam eure eigene Webanwendung, die direkt im Internet abrufbar sein wird.
+  +Divider(class='bg-gray-100 fill-gray-50')
+  section(class='container relative mx-auto bg-gray-50 pt-4')
+    div(class='px-4')
+      div(class='flex flex-wrap items-center')
+        div(class='ml-auto mr-auto w-full px-4 md:w-4/12')
+          img(
+            alt='Projektstart',
+            src='/images/unsplash/photo-1555212697-194d092e3b8f.avif',
+            class='max-w-full rounded-lg shadow-lg'
+          )
+        div(class='ml-auto mr-auto w-full px-4 md:w-5/12')
+          div(class='pt-6 md:pr-12 md:pt-0')
+            h3(class='text-3xl font-semibold') Projektvorlage als Starthilfe
+            p(class='mt-4 text-lg leading-relaxed text-gray-600').
+              Diese Projektvorlage wird dir helfen, einen schnellen Start in die Entwicklung eures eigenen Projekts zu finden.
+
+            p(class='mt-4 text-lg leading-relaxed text-gray-600').
+              Nach den folgenden ersten Schritten, bist du schon bereit, eure Anwendung mitzugestalten und weiterzuentwickeln.
+
+            ul(class='mt-6 list-none text-lg leading-relaxed text-gray-600')
+              li(class='py-2')
+                div(class='items-top flex')
+                  +ListItemIcon
+                  div
+                    h4(class='text-gray-600').
+                      Installiere VSCode und richte Git bei dir ein
+
+              li(class='py-2 text-gray-600')
+                div(class='items-top flex')
+                  +ListItemIcon
+                  div
+                    h4(class='text-gray-600')
+                      | Installiere die VSCode Extensions
+                      ul
+                        li(class='ml-4 list-disc pt-2')
+                          a(
+                            class='link-default',
+                            href='https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint',
+                            target='_blank'
+                          ) ESLint
+                          |
+                          | für JavaScript Hilfestellungen
+                        li(class='ml-4 list-disc pt-2')
+                          a(
+                            class='link-default',
+                            href='https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode',
+                            target='_blank'
+                          ) Prettier
+                          |
+                          | zur JavaScript Code Formatierung
+                        li(class='ml-4 list-disc pt-2')
+                          a(
+                            class='link-default',
+                            href='https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss',
+                            target='_blank'
+                          ) Tailwind CSS IntelliSense
+                          |
+                          | zur Vervollständigung von Tailwind CSS Klassen
+                        li(class='ml-4 list-disc pt-2')
+                          a(
+                            class='link-default',
+                            href='https://marketplace.visualstudio.com/items?itemName=dimensi.vscode-xhtml2pug',
+                            target='_blank'
+                          ) xhtml2pug
+                          |
+                          | für HTML zu PUG Konvertierungen
+
+              li(class='py-2')
+                div(class='items-top flex')
+                  +ListItemIcon
+                  div
+                    h4(class='text-gray-600') Klone dir eure Projektvorlage und öffne sie in VSCode
+
+              li(class='py-2 text-gray-600')
+                div(class='items-top flex')
+                  +ListItemIcon
+                  div
+                    h4(class='text-gray-600') Setze eure "DB_URI" in einer Datei ".env" im Projektverzeichnis, um deine lokale Serveranwendung mit eurer Datenbank zu verbinden, falls du keine MongoDB lokal gestartet hast
+
+              li(class='py-2 text-gray-600')
+                div(class='items-top flex')
+                  +ListItemIcon
+                  div
+                    h4(class='text-gray-600') Starte die Anwendung per "npm run dev"
+
+            p(class='mt-4 text-lg leading-relaxed text-gray-600').
+              Das war's! Du kannst nun losgehen. Viel Spaß!

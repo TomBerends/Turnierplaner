@@ -1,0 +1,17 @@
+include /components/InfoIcon
+
+if flash && flash.length > 0
+  div(
+    class='relative truncate bg-ibs-blue-600 px-6 py-4 font-medium text-white shadow-sm'
+  )
+    div(class='mr-8 inline-block align-middle')
+      while flashMessage = flash.shift()
+        div(class=flashMessage.type)
+          div(class='flex items-center')
+            +InfoIcon(class='mr-3')
+            div= flashMessage.message
+    button(
+      class='absolute right-0 top-0 mr-6 mt-3 rounded border-2 bg-transparent px-2 py-1 text-2xl font-semibold leading-none text-white outline-none hover:text-gray-100 focus:outline-none',
+      onclick='hide(this.parentElement.parentElement);'
+    )
+      span ×

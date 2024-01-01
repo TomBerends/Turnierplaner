@@ -1,0 +1,60 @@
+@tailwind components;
+
+@layer components {
+  .nav-states {
+    @apply hover:bg-white hover:shadow-md focus:bg-white focus:shadow-md focus:outline-none active:bg-white active:shadow-md;
+  }
+
+  .nav-item {
+    @apply nav-states mb-3 ml-3 rounded-full px-4 py-1 text-sm font-bold text-ibs-blue-900 antialiased outline-none focus:outline-none lg:mb-0 lg:mr-1;
+  }
+
+  .nav-item--active {
+    @apply bg-white shadow-md;
+  }
+
+  .nav-item-link {
+    @apply flex items-center px-3 py-2 leading-snug outline-none hover:opacity-75;
+  }
+
+  .content-container {
+    @apply container mx-auto h-full min-h-[75vh] w-full px-8 pb-4 pt-8;
+  }
+
+  .link-default {
+    @apply font-bold hover:opacity-75;
+  }
+
+  .element-default {
+    @apply rounded-lg px-4 py-3 text-sm font-semibold  text-white shadow-sm transition-all  focus:bg-ibs-blue-600 focus:outline-none focus:ring focus:ring-gray-50 focus:ring-offset-1 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400;
+  }
+
+  .button-primary {
+    @apply element-default border-ibs-blue-400 bg-ibs-blue-900 font-bold hover:bg-ibs-blue-700;
+  }
+
+  .button-secondary {
+    @apply element-default border-ibs-blue-200 bg-ibs-blue-500 font-medium hover:bg-ibs-blue-300;
+  }
+
+  .avatar {
+    @apply rounded-full shadow-lg;
+  }
+
+  .hide-after-5s {
+    animation: hide 0s 4s forwards;
+    transition: hide 1s ease-out;
+  }
+
+  @keyframes hide {
+    to {
+      width: 0;
+      height: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}

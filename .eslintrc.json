@@ -1,0 +1,32 @@
+{
+  "env": {
+    "node": true,
+    "es2024": true
+  },
+  "extends": ["airbnb-base", "prettier"],
+  "rules": {
+    "class-methods-use-this": "off",
+    "linebreak-style": "off",
+    "no-irregular-whitespace": [
+      "error",
+      {
+        "skipTemplates": true
+      }
+    ],
+    "no-param-reassign": [
+      "error",
+      {
+        "props": true,
+        "ignorePropertyModificationsFor": ["app", "req", "res"]
+      }
+    ],
+    "no-underscore-dangle": "off",
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_|^(?:app|err|error|req|res|next)$",
+        "varsIgnorePattern": "^_"
+      }
+    ]
+  }
+}

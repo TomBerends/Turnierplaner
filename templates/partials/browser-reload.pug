@@ -1,0 +1,15 @@
+if h.isDev()
+  script(src='/socket.io/socket.io.js')
+  script.
+    const socket = io();
+    socket.on('reload', () => {
+      location.reload();
+    });
+    socket.on('disconnect', (reason) => {
+      if (reason === 'io server disconnect') {
+        socket.connect();
+      }
+      if (reason === 'transport close') {
+        location.reload();
+      }
+    });
