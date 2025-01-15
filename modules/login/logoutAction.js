@@ -3,9 +3,10 @@ const logoutAction = (req, res, next) => {
     if (err) {
       return next(err);
     }
+    req.session.user = null;
     req.flash('info', 'Du bist nun ausgeloggt.');
     return res.redirect('/');
   });
 };
 
-module.exports = logoutAction;
+export default logoutAction;

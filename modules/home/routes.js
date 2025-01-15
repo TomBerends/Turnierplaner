@@ -1,9 +1,9 @@
-const express = require('express');
-const homeView = require('./homeView');
+import express from 'express';
+import homeView from './homeView.js';
 
 const router = express.Router();
 router.get('/', homeView);
 
-module.exports = async (app, module) => {
+export default async function (app, module) {
   app.use(module.route, router);
-};
+}

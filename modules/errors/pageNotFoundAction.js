@@ -1,4 +1,4 @@
-const HttpError = require('../../lib/HttpError');
+import HttpError from '../../lib/http-error.js';
 
 const pageNotFoundAction = (req, _res, next) => {
   const err = new HttpError({
@@ -9,4 +9,4 @@ const pageNotFoundAction = (req, _res, next) => {
   return next(err);
 };
 
-module.exports = pageNotFoundAction;
+export default pageNotFoundAction;

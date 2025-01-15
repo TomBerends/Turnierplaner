@@ -1,8 +1,8 @@
-const User = require('../../models/User');
+import User from '../../models/User.js';
 
 const imageView = async (req, res, _next) => {
   const { userName } = req.params;
-  const user = await User.findOne({ userName });
+  const user = await User.findOneByUserName(userName);
   const { image } = user;
   if (!image || !image.data) {
     return res.sendStatus(404);
@@ -13,4 +13,4 @@ const imageView = async (req, res, _next) => {
     .send(Buffer.from(image.data, 'base64'));
 };
 
-module.exports = imageView;
+export default imageView;

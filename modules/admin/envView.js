@@ -1,4 +1,4 @@
-const indexView = (_req, res, _next) => {
+const adminView = (_req, res, _next) => {
   const env = Object.keys(process.env)
     .sort()
     .reduce(
@@ -11,4 +11,4 @@ const indexView = (_req, res, _next) => {
   });
 };
 
-module.exports = indexView;
+export default adminView;

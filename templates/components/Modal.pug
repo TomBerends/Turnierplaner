@@ -1,0 +1,41 @@
+mixin Modal(options = {})
+  - locals.modalCount = (locals.modalCount || 0) + 1;
+  - const modalId = attributes.id || attributes['data-modal'] || `modal-${locals.modalCount}`;
+    dialog(
+      class='w-full max-w-md rounded-2xl p-0 backdrop:bg-black/30 backdrop:backdrop-blur-sm',
+      data-modal=modalId
+    )&attributes(attributes)
+      div(class='p-6')
+        div(class='mb-4 flex items-center justify-between')
+          if options.title
+            h2(class='text-xl font-semibold text-gray-900')= options.title
+          button(
+            type='button',
+            class='text-gray-400 transition-transform duration-200 hover:text-gray-500 focus:outline-none',
+            data-modal-close
+          )
+            svg(
+              class='h-6 w-6',
+              fill='none',
+              stroke='currentColor',
+              viewBox='0 0 24 24'
+            )
+              path(
+                stroke-linecap='round',
+                stroke-linejoin='round',
+                stroke-width='2',
+                d='M6 18L18 6M6 6l12 12'
+              )
+        div(class='space-y-3 text-gray-600')
+          if block
+            block
+          else
+            p Bist du dir sicher?
+        div(class='mt-6 flex justify-end space-x-3')
+          if options.confirmText
+            button(type='button', class='button-primary', data-modal-confirm)= options.confirmText
+          if options.cancelText
+            button(type='button', class='button-secondary', data-modal-cancel)= options.cancelText
+    script(type='module').
+      import { Modal } from '/javascripts/modal.js';
+      new Modal(document.querySelector('[data-modal="#{modalId}"]'));

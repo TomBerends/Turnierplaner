@@ -1,35 +1,34 @@
-const tailwindForms = require('@tailwindcss/forms');
+import tailwindForms from '@tailwindcss/forms';
+import defaultTheme from 'tailwindcss/defaultTheme';
 
-const defaultTheme = require('tailwindcss/defaultTheme');
-
-module.exports = {
-  content: ['**/*.pug', '**/statics/**/*.js'],
+export default {
+  content: ['**/*.pug', '**/assets/**/*.js'],
   theme: {
     extend: {
       colors: {
         'ibs-green': {
-          50: '#f1f6e1',
-          100: '#ebf3d5',
-          200: '#d7e6ac',
-          300: '#c2da82',
-          400: '#accd57',
+          50: '#f5fae9',
+          100: '#eaf5d2',
+          200: '#d3e8a4',
+          300: '#bada74',
+          400: '#a3ce46',
           500: '#94c11f',
-          600: '#75971f',
-          700: '#576f1d',
-          800: '#3b4a18',
-          900: '#212711',
+          600: '#78991a',
+          700: '#5b7317',
+          800: '#3f5013',
+          900: '#25300d',
         },
         'ibs-blue': {
           50: '#e8f5fc',
-          100: '#dff0fb',
-          200: '#bfe2f7',
-          300: '#9cd4f3',
-          400: '#75c5ee',
+          100: '#d4edf9',
+          200: '#a8d8f4',
+          300: '#7dc3ee',
+          400: '#57b6ea',
           500: '#40b7ea',
-          600: '#388fb6',
-          700: '#2f6a85',
-          800: '#244657',
-          900: '#17252d',
+          600: '#3490bb',
+          700: '#296c8b',
+          800: '#1d4b5e',
+          900: '#112835',
         },
       },
       dropShadow: {

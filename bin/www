@@ -1,33 +1,36 @@
 #!/usr/bin/env node
-/* eslint-disable import/no-extraneous-dependencies */
-/* eslint-disable global-require */
-const http = require('http');
-const isDev = require('../lib/isDev');
-const Logger = require('../lib/Logger');
-const app = require('../app');
+import http from 'node:http';
+import isDev from '../lib/is-dev.js';
+import logger from '../lib/logger.js';
+import app from '../app.js';
 
 process.on('unhandledRejection', (reason, promise) => {
-  Logger.log('error', '🆘 📡 Unhandled promise rejection:', reason, promise);
+  logger.log('error', '🆘 📡 Unhandled promise rejection:', reason, promise);
 });
 
 process.on('uncaughtException', (error) => {
-  Logger.log('error', '🆘 📡 UncaughtException:', error);
+  logger.log('error', '🆘 📡 UncaughtException:', error);
 });
 
 const port = process.env.PORT || 3000;
 const server = http.createServer(app);
 
 if (isDev) {
-  const { Server } = require('socket.io');
+  const { Server } = await import('socket.io');
   app.io = new Server(server);
 }
 
-server.on('listening', () => {
+server.on('listening', async () => {
   const addr = server.address();
   const bind = typeof addr === 'string' ? `pipe ${addr}` : `port ${addr.port}`;
-  Logger.log(
+  logger.log(
     `👍 📡 Server is listening on ${bind} (http://localhost:${addr.port}).`,
   );
+  if (isDev && process.env.OPEN_BROWSER === 'true') {
+    // Open default browser on application startup
+    const { default: open } = await import('open');
+    await open(`http://localhost:${addr.port}`);
+  }
 });
 
 server.on('error', (err) => {
@@ -37,15 +40,15 @@ server.on('error', (err) => {
   const bind = typeof port === 'string' ? `Pipe ${port}` : `Port ${port}`;
   switch (err.code) {
     case 'EACCES':
-      Logger.log('error', `⛔ 📡 ${bind} requires elevated privileges.`);
+      logger.log('error', `⛔ 📡 ${bind} requires elevated privileges.`);
       process.exit(1);
       break;
     case 'EADDRINUSE':
-      Logger.log('error', `🚫 📡 ${bind} is already in use.`);
+      logger.log('error', `🚫 📡 ${bind} is already in use.`);
       process.exit(1);
       break;
     default:
-      Logger.log('error', '🆘 📡 Unhandled error:', JSON.stringify(err));
+      logger.log('error', '🆘 📡 Unhandled error:', JSON.stringify(err));
       throw err;
   }
 });

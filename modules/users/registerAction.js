@@ -1,6 +1,6 @@
-const User = require('../../models/User');
-const Features = require('../../lib/Features');
-const HttpError = require('../../lib/HttpError');
+import User from '../../models/User.js';
+import Features from '../../lib/features.js';
+import HttpError from '../../lib/http-error.js';
 
 const registerAction = async (req, res, next) => {
   if (Features.registration.isDisabled) {
@@ -21,16 +21,12 @@ const registerAction = async (req, res, next) => {
     roles: (await User.count()) > 0 ? ['USER'] : ['ADMIN', 'USER'],
   });
   newUser.setPassword(formData.password);
-  try {
-    await newUser.save();
-    req.flash(
-      'success',
-      'Vielen Dank, deine Registrierung war erfolgreich. Du kannst dich jetzt einloggen.',
-    );
-    return res.redirect('/');
-  } catch (err) {
-    return next(err);
-  }
+  await newUser.save();
+  req.flash(
+    'success',
+    'Vielen Dank, deine Registrierung war erfolgreich. Du kannst dich jetzt einloggen.',
+  );
+  return res.redirect('/');
 };
 
-module.exports = registerAction;
+export default registerAction;

@@ -10,6 +10,6 @@ if h.isDev()
         socket.connect();
       }
       if (reason === 'transport close') {
-        location.reload();
+        socket.connect();
       }
     });

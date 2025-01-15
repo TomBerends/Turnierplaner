@@ -1,8 +1,8 @@
-const express = require('express');
-const config = require('./config');
+import express from 'express';
+import config from './config/index.js';
 
 const app = express();
 
-config(app);
+await config(app);
 
-module.exports = app;
+export default app;

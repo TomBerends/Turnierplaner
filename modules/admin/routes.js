@@ -1,21 +1,25 @@
-const express = require('express');
-const { allowOnlyAdmins } = require('../../lib/checkAuthorization');
-const indexView = require('./indexView');
-const featuresView = require('./featuresView');
-const createUsersView = require('./createUsersView');
-const envView = require('./envView');
-const createUsersAction = require('./createUsersAction');
-const replaceFeaturesAction = require('./replaceFeaturesAction');
+import express from 'express';
+import { allowOnlyAdmins } from '../../lib/check-authorization.js';
+import adminView from './adminView.js';
+import featuresView from './featuresView.js';
+import replaceFeaturesAction from './replaceFeaturesAction.js';
+import createUsersView from './createUsersView.js';
+import createUsersAction from './createUsersAction.js';
+import envView from './envView.js';
+import sessionsView from './sessionsView.js';
+import deleteSessionAction from './deleteSessionAction.js';
 
 const router = express.Router();
 router.use(allowOnlyAdmins);
-router.get('/', indexView);
+router.get('/', adminView);
 router.get('/features', featuresView);
 router.put('/features', replaceFeaturesAction);
 router.get('/users', createUsersView);
 router.post('/users', createUsersAction);
 router.get('/env', envView);
+router.get('/sessions', sessionsView);
+router.delete('/sessions/:id', deleteSessionAction);
 
-module.exports = async (app, module) => {
+export default async function (app, module) {
   app.use(module.route, router);
-};
+}

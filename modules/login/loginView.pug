@@ -1,29 +1,24 @@
 extends /template
+include /components/IconTitle
 include /components/LoginIcon
 
 block content
   section(class='content-container')
     div(class='bg-gray-50')
-      div(class='flex items-center justify-center')
-        div(
-          class='mx-3 flex items-center justify-center rounded-full bg-blue-400 p-3 text-center text-white shadow-lg'
-        )
-          +LoginIcon(class='h-6 w-6')
-        h1(
-          class='text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl'
-        )
-          | Anmelden
-      div(class='mx-auto flex flex-col items-center justify-start px-6 py-8')
+      +IconTitle('Anmelden')(class='bg-blue-400')
+        +LoginIcon(class='h-12 w-12')
+      div(class='mx-auto flex flex-col items-center justify-start px-6 py-4')
         div(class='w-full rounded-lg bg-white shadow sm:max-w-md md:mt-0 xl:p-0')
           div(class='space-y-4 p-6 sm:p-8 md:space-y-6')
             form(class='space-y-4 md:space-y-6', action='/login', method='POST')
               div
                 label(
                   for='userName',
-                  class='mb-2 block text-sm font-medium text-gray-900'
+                  class='mb-1 block text-sm font-medium text-gray-900'
                 ) 
                   | Benutzername *
-                input#userName(
+                input(
+                  id='userName',
                   name='userName',
                   type='text',
                   placeholder='Benutzername',
@@ -33,10 +28,11 @@ block content
               div
                 label(
                   for='password',
-                  class='mb-2 block text-sm font-medium text-gray-900'
+                  class='mb-1 block text-sm font-medium text-gray-900'
                 ) 
                   | Passwort *
-                input#password(
+                input(
+                  id='password',
                   name='password',
                   type='password',
                   placeholder='Passwort',

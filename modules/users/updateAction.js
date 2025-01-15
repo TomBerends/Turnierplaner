@@ -1,7 +1,7 @@
-const User = require('../../models/User');
-const uploadImage = require('../../lib/uploadImage');
+import User from '../../models/User.js';
+import uploadImage from '../../lib/upload-image.js';
 
-const updateAction = async (req, res, next) => {
+const updateAction = async (req, res, _next) => {
   const { userName } = req.params;
   if (!req.user || req.user.userName !== userName) {
     return res.status(401).render('errors/errorView', {
@@ -10,9 +10,7 @@ const updateAction = async (req, res, next) => {
     });
   }
   try {
-    const user = await User.findOne({
-      userName,
-    });
+    const user = await User.findOneByUserName(userName);
     if (!user) {
       return res.status(404).render('errors/errorView', {
         title: 'Fehler',
@@ -26,17 +24,13 @@ const updateAction = async (req, res, next) => {
     if (req.image) {
       user.image = req.image;
     }
-    try {
-      await user.save();
-      req.flash('success', 'Vielen Dank. Dein Profil wurde aktualisiert.');
-      return res.redirect(`/users/${userName}/`);
-    } catch (err) {
-      req.flash('warning', err.message);
-      return res.redirect(`/users/${userName}/edit`);
-    }
+    await user.save();
+    req.flash('success', 'Vielen Dank. Dein Profil wurde aktualisiert.');
+    return res.redirect(`/users/${userName}`);
   } catch (err) {
-    return next(err);
+    req.flash('warning', err.message);
+    return res.redirect(`/users/${userName}/edit`);
   }
 };
 
-module.exports = [...uploadImage('image'), updateAction];
+export default [...uploadImage('image'), updateAction];

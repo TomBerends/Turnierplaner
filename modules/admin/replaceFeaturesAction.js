@@ -1,6 +1,6 @@
-const Features = require('../../lib/Features');
+import Features from '../../lib/features.js';
 
-const replaceFeaturesAction = (req, res, next) => {
+const replaceFeaturesAction = (req, res, _next) => {
   const features = req.body;
   Object.keys(Features).forEach((feature) => {
     if (features[feature]) {
@@ -13,4 +13,4 @@ const replaceFeaturesAction = (req, res, next) => {
   res.redirect('/admin/features');
 };
 
-module.exports = replaceFeaturesAction;
+export default replaceFeaturesAction;

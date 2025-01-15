@@ -4,4 +4,4 @@ const createView = async (req, res, _next) => {
   });
 };
 
-module.exports = createView;
+export default createView;

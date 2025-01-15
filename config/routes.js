@@ -1,33 +1,32 @@
-/* eslint-disable global-require */
-/* eslint-disable import/no-dynamic-require */
-const path = require('path');
-const Logger = require('../lib/Logger');
-const isFileReadable = require('../lib/isFileReadable');
+import path from 'node:path';
+import logger from '../lib/logger.js';
+import { isFileReadable } from '../lib/fs-utils.js';
 
-module.exports = async (app) => {
+export default async (app) => {
   const { modules } = app;
   if (!modules) {
     throw new Error('Modules must be initialized first');
   }
-  modules.forEach((module) => {
+  for (const module of modules) {
     const { name: moduleName, path: modulePath } = module;
     const routesPath = path.join(modulePath, 'routes.js');
     const hasReadableRoutes = isFileReadable(routesPath);
     if (!hasReadableRoutes) {
-      Logger.log(
+      logger.log(
         'warn',
         `No readable 'routes.js' exists in module '${moduleName}'.`,
       );
-      return;
+      continue;
     }
-    const registerRoutes = require(routesPath);
-    if (typeof registerRoutes !== 'function') {
-      Logger.log(
+    const moduleRoutes = await import(routesPath);
+    const { default: registerRoutesFn } = moduleRoutes;
+    if (typeof registerRoutesFn !== 'function') {
+      logger.log(
         'error',
         `File 'routes.js' does not export a function in module '${moduleName}'.`,
       );
-      return;
+      continue;
     }
-    registerRoutes(app, module);
-  });
+    registerRoutesFn(app, module);
+  }
 };

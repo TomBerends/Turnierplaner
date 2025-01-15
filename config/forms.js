@@ -1,7 +1,7 @@
-const express = require('express');
-const methodOverride = require('method-override');
+import express from 'express';
+import methodOverride from 'method-override';
 
-module.exports = async (app) => {
+export default async (app) => {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   app.use(methodOverride('_method'));

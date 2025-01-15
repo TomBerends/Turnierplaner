@@ -1,48 +1,65 @@
 extends /template
+include /components/Box
+include /components/IconTitle
+include /components/LoadingSpinner
 include /components/UsersIcon
 include /components/TrashIcon
 
 block content
   section(class='content-container')
-    div(class='flex flex-col items-center justify-center px-4 py-5')
-      div(
-        class='mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-red-400 p-3 text-center text-white shadow-lg'
-      )
-        +UsersIcon(class='h-12 w-12')
-      h1(class='text-2xl font-semibold') Users
-
-    div(
-      class='grid grid-cols-1 content-center gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
-    )
-      each user, index in users
-        div(class='relative')
-          if loggedInUser.isAdmin() || loggedInUser.isSameAs(user)
-            div(class='absolute right-0 top-0')
-              form(
-                action=`/users/${user.userName}?_method=DELETE`,
-                method='POST'
-              )
-                button(
-                  type='submit',
-                  title=`Lösche User "${user.userName}"`,
-                  class='full-rounded rounded p-1 font-semibold leading-none text-red-800 outline-none hover:text-red-600 focus:outline-none'
-                )
-                  +TrashIcon(class='h-5 w-5 fill-gray-50 hover:drop-shadow-lg')
-          a(
-            href=`/users/${user.userName}/`,
-            title=`Profil von ${user.userName}`
-          )
+    +IconTitle('Users')(class='bg-green-400')
+      +UsersIcon(class='h-12 w-12')
+    +Box
+      div(class='flex items-center gap-2')
+        input(
+          type='search',
+          name='search',
+          placeholder='Suche',
+          value=searchTerm,
+          hx-get='/users',
+          hx-select='#userlist',
+          hx-target='#userlist',
+          hx-indicator='#search-spinner',
+          hx-swap='outerHTML',
+          hx-trigger='input changed delay:250ms',
+          hx-push-url='true'
+        )
+        +LoadingSpinner(id='search-spinner', class='htmx-indicator')
+      ul(id='userlist', class='w-full divide-y')
+        each user, index in users
+          li
             div(
-              class='mx-auto max-w-sm space-y-2 rounded-xl border border-ibs-blue-100 px-8 py-8 shadow-lg hover:bg-white sm:flex sm:items-center sm:space-x-6 sm:space-y-0 sm:py-4'
+              class='flex items-center justify-between rounded-lg p-5 hover:bg-gray-50'
             )
-              img(
-                src=user.avatar,
-                alt=user.fullName,
-                class='mx-auto block h-24 rounded-full border-2 sm:mx-0 sm:shrink-0'
+              a(
+                class='w-full',
+                href=`/users/${user.userName}`,
+                title=`Profil von ${user.userName}`
               )
-              div(class='py-2 text-center sm:text-left')
-                div(class='space-y-0.5')
-                  p(class='text-lg font-semibold text-black')
-                    | #{ user.fullName }
-                  p(class='pb-2 font-medium text-slate-500')
-                    | #{ user.userName }
+                div(class='flex items-center gap-4 sm:items-start')
+                  img(
+                    src=user.avatar,
+                    class='h-12 w-12 rounded-full border border-gray-100'
+                  )
+                  div
+                    div(class='flex flex-row items-baseline gap-2')
+                      div(class='text-md inline font-semibold text-gray-700')= user.fullName
+                      div(class='hidden text-sm text-gray-500 sm:inline')= user.userName
+                    div(class='hidden text-sm text-gray-500 sm:block')= user.email
+              div(class='flex gap-8')
+                div(class='flex flex-col items-center gap-1 sm:flex-row')
+                  each role in user.roles
+                    div(
+                      class='rounded-lg border bg-white px-2 py-1 text-xs text-gray-500'
+                    )= role
+                if loggedInUser.isAdmin() || loggedInUser.isSameAs(user)
+                  form(
+                    action=`/users/${user.userName}?_method=DELETE`,
+                    method='POST'
+                  )
+                    button(
+                      type='submit',
+                      title=`Lösche User "${user.userName}"`,
+                      class='button-primary'
+                    )
+                      +TrashIcon(class='h-5 w-5')

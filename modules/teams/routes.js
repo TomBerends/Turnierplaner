@@ -1,13 +1,14 @@
-const express = require('express');
-const {
+import express from 'express';
+import {
   allowOnlyAdmins,
   allowOnlyAuthenticatedUsers,
-} = require('../../lib/checkAuthorization');
-const teamsView = require('./teamsView');
-const createAction = require('./createAction');
-const createView = require('./createView');
-const addMemberAction = require('./addMemberAction');
-const deleteAction = require('./deleteAction');
+} from '../../lib/check-authorization.js';
+
+import teamsView from './teamsView.js';
+import createAction from './createAction.js';
+import createView from './createView.js';
+import addMemberAction from './addMemberAction.js';
+import deleteAction from './deleteAction.js';
 
 const router = express.Router();
 router.get('/', allowOnlyAuthenticatedUsers, teamsView);
@@ -18,6 +19,6 @@ router.post('/:teamId/members', allowOnlyAdmins, addMemberAction);
 // router.get('/:teamId/edit', allowOnlyAdmins, editView);
 router.delete('/:teamId', allowOnlyAuthenticatedUsers, deleteAction);
 
-module.exports = async (app, module) => {
+export default async function (app, module) {
   app.use(module.route, router);
-};
+}

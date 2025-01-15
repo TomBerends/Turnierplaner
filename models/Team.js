@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const teamSchema = new mongoose.Schema(
   {
@@ -33,4 +33,4 @@ teamSchema.virtual('logo').get(function avatar() {
   return 'https://placehold.co/300x200';
 });
 
-module.exports = mongoose.model('Team', teamSchema);
+export default mongoose.model('Team', teamSchema);

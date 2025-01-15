@@ -1,8 +1,8 @@
-const passport = require('passport');
-const { Strategy } = require('passport-local');
-const User = require('../models/User');
+import passport from 'passport';
+import { Strategy } from 'passport-local';
+import User from '../models/User.js';
 
-module.exports = async (app) => {
+export default async (app) => {
   app.use(passport.initialize());
   app.use(passport.session());
 
@@ -12,9 +12,9 @@ module.exports = async (app) => {
         usernameField: 'userName',
         passwordField: 'password',
       },
-      async (username, password, done) => {
+      async (userName, password, done) => {
         try {
-          const user = await User.findOne({ userName: username });
+          const user = await User.findOneByUserName(userName);
           if (!user || !user.isPasswordValid(password)) {
             return done(null, false, {
               message: 'Benutzername oder Passwort ist falsch.',
@@ -34,7 +34,7 @@ module.exports = async (app) => {
 
   passport.deserializeUser(async (userName, done) => {
     try {
-      const user = await User.findOne({ userName });
+      const user = await User.findOneByUserName(userName);
       done(null, user);
     } catch (err) {
       done(err);

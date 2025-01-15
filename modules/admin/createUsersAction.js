@@ -1,6 +1,6 @@
-const User = require('../../models/User');
-const Logger = require('../../lib/Logger');
-const isDev = require('../../lib/isDev');
+import User from '../../models/User.js';
+import Logger from '../../lib/logger.js';
+import isDev from '../../lib/is-dev.js';
 
 const createUser = async (userData) => {
   const { firstName, lastName, userName, email } = userData;
@@ -27,13 +27,9 @@ const createUsersAction = async (req, res, next) => {
   }
   const { users } = req.body;
   const createUsers = users.map((user) => createUser(user));
-  try {
-    await Promise.all(createUsers);
-    req.flash('success', 'Users angelegt');
-    return res.redirect('/admin');
-  } catch (err) {
-    return next(err);
-  }
+  await Promise.all(createUsers);
+  req.flash('success', 'Users angelegt');
+  return res.redirect('/admin');
 };
 
-module.exports = createUsersAction;
+export default createUsersAction;

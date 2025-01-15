@@ -1,20 +1,16 @@
-const Team = require('../../models/Team');
-const uploadImage = require('../../lib/uploadImage');
+import Team from '../../models/Team.js';
+import uploadImage from '../../lib/upload-image.js';
 
-const createAction = async (req, res, next) => {
+const createAction = async (req, res, _next) => {
   const formData = req.body;
   const newTeam = new Team(formData);
   if (req.image) {
     newTeam.image = req.image;
   }
   newTeam.createdBy = req.user;
-  try {
-    await newTeam.save();
-    req.flash('success', `Super, das Team "${newTeam.name}" wurde angelegt!`);
-    return res.redirect('/teams');
-  } catch (err) {
-    return next(err);
-  }
+  await newTeam.save();
+  req.flash('success', `Super, das Team "${newTeam.name}" wurde angelegt!`);
+  return res.redirect('/teams');
 };
 
-module.exports = [...uploadImage('image'), createAction];
+export default [...uploadImage('image'), createAction];

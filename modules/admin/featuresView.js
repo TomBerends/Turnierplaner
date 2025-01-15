@@ -1,7 +1,7 @@
-const Features = require('../../lib/Features');
+import Features from '../../lib/features.js';
 
 const featuresView = (req, res, _next) => {
   res.render('admin/featuresView', { features: { ...Features } });
 };
 
-module.exports = featuresView;
+export default featuresView;

@@ -1,19 +1,20 @@
-const express = require('express');
-const { allowOnlyAuthenticatedUsers } = require('../../lib/checkAuthorization');
-const usersData = require('./usersData');
-const usersView = require('./usersView');
-const registerAction = require('./registerAction');
-const registerView = require('./registerView');
-const profileView = require('./profileView');
-const updateAction = require('./updateAction');
-const deleteAction = require('./deleteAction');
-const editView = require('./editView');
-const imageView = require('./imageView');
+import express from 'express';
+import { allowOnlyAuthenticatedUsers } from '../../lib/check-authorization.js';
+import usersData from './usersData.js';
+import usersView from './usersView.js';
+import registerAction from './registerAction.js';
+import registerView from './registerView.js';
+import profileView from './profileView.js';
+import updateAction from './updateAction.js';
+import deleteAction from './deleteAction.js';
+import editView from './editView.js';
+import imageView from './imageView.js';
 
 const usersDataOrUsersView = (req, res, next) => {
   // HTTP Content Negotiation
   const isJsonPreferredOverHtml = req.accepts(['json', 'html']) === 'json';
-  if (isJsonPreferredOverHtml) {
+  const isHtmxSwapRequest = !!req.headers['hx-target'];
+  if (isJsonPreferredOverHtml && !isHtmxSwapRequest) {
     return usersData(req, res, next);
   }
   return usersView(req, res, next);
@@ -29,6 +30,6 @@ router.delete('/:userName', allowOnlyAuthenticatedUsers, deleteAction);
 router.get('/:userName/edit', allowOnlyAuthenticatedUsers, editView);
 router.get('/:userName/image', allowOnlyAuthenticatedUsers, imageView);
 
-module.exports = async (app, module) => {
+export default async function (app, module) {
   app.use(module.route, router);
-};
+}

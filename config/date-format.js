@@ -1,15 +1,16 @@
-const de = require('date-fns/locale/de');
-const { format } = require('date-fns');
-const { utcToZonedTime } = require('date-fns-tz');
+import { format as formatFn } from 'date-fns';
+import { TZDate } from '@date-fns/tz';
 
 const localized = (date, dateFormat) =>
-  format(utcToZonedTime(date, 'Europe/Berlin'), dateFormat, { locale: de });
+  formatFn(new TZDate(date, 'Europe/Berlin'), dateFormat);
 
-module.exports = {
+export default {
   format(date) {
     return localized(date, 'dd.MM.yy HH:mm:ss');
   },
   formatDate(date) {
+    // e.g. date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
+    // e.g. new Date('2024-03-25').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
     return localized(date, 'dd.MM.yy');
   },
   formatTime(date) {

@@ -1,27 +1,23 @@
-const User = require('../../models/User');
+import User from '../../models/User.js';
 
-const profileView = async (req, res, next) => {
+const profileView = async (req, res, _next) => {
   const { userName } = req.params;
-  try {
-    const user = await User.findOneByUserName(userName);
-    if (!user) {
-      return res.status(404).render('errors/errorView', {
-        title: 'Fehler',
-        message: `Es existiert kein Nutzer '${userName}'`,
-      });
-    }
-    const title = user.isSameAs(req.user)
-      ? 'Dein Profil'
-      : `Profil von ${user.userName}`;
-    const authorizedToEdit = user.isSameAs(req.user);
-    return res.render('users/profileView', {
-      title,
-      user,
-      showEditButton: authorizedToEdit,
+  const user = await User.findOneByUserName(userName);
+  if (!user) {
+    return res.status(404).render('errors/errorView', {
+      title: 'Fehler',
+      message: `Es existiert kein Nutzer '${userName}'`,
     });
-  } catch (err) {
-    return next(err);
   }
+  const title = user.isSameAs(req.user)
+    ? 'Dein Profil'
+    : `Profil von ${user.userName}`;
+  const authorizedToEdit = user.isSameAs(req.user);
+  return res.render('users/profileView', {
+    title,
+    user,
+    showEditButton: authorizedToEdit,
+  });
 };
 
-module.exports = profileView;
+export default profileView;

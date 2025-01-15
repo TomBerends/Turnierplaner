@@ -32,9 +32,9 @@ nav(
           data-nav-menu-close=''
         )
     div(
-      class='nav-items hidden grow py-2 pt-6 lg:flex lg:grow-0 lg:items-center lg:py-0 lg:pt-0'
+      class='nav-items hidden grow py-2 pt-6 lg:flex lg:grow-0 lg:items-center lg:p-0 lg:py-0 lg:pt-0'
     )
-      ul(class='mr-auto flex list-none flex-col lg:flex-row')
+      ul(class='mr-auto flex list-none flex-col gap-2 lg:flex-row')
         unless loggedInUser
           li(class='nav-item')
             a(class='nav-item-link', href='/users/new')
@@ -57,22 +57,18 @@ nav(
               div(class='ml-2 flex')
                 +TeamsIcon(class='mr-1 h-4 w-4')
                 span Teams
-          if loggedInUser
-            li(class='nav-item')
-              a(
-                class='nav-item-link',
-                href=`/users/${loggedInUser.userName}`,
-                title='Mein Profil'
-              )
-                div(class='ml-2 flex')
-                  img(src=loggedInUser.avatar, class='avatar mr-2 mt-[0.1rem] h-4 w-4')
-                  span Mein Profil
           if loggedInUser && loggedInUser.isAdmin()
             li(class='nav-item')
-              a(class='nav-item-link', href='/admin', title='Admin')
+              a(class='nav-item-link', href='/admin')
                 div(class='ml-2 flex')
                   +AdminIcon(class='mr-1 h-4 w-4')
                   span Admin
+          if loggedInUser
+            li(class='nav-item')
+              a(class='nav-item-link', href=`/users/${loggedInUser.userName}`)
+                div(class='ml-2 flex')
+                  img(src=loggedInUser.avatar, class='avatar mr-2 mt-[0.1rem] h-4 w-4')
+                  span Mein Profil
           li(class='nav-item')
             a(class='nav-item-link', href='/logout')
               div(class='ml-2 flex')

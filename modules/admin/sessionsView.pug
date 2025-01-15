@@ -1,0 +1,65 @@
+extends /template
+include /components/Box
+include /components/TrashIcon
+
+block content
+  +Box
+    h2(class='mb-8 text-2xl') Aktive Sessions
+    div(class='table table-auto rounded-md border text-sm')
+      div(class='table-header-group')
+        div(class='table-row')
+          div(
+            class='table-cell border-b p-4 pb-3 pl-8 pt-2 text-center font-medium text-gray-600'
+          ) Benutzer
+          div(
+            class='table-cell border-b p-4 pb-3 pl-8 pt-2 text-center font-medium text-gray-600'
+          ) Session ist gültig bis
+          div(
+            class='table-cell border-b p-4 pb-3 pl-8 pt-2 text-center font-medium text-gray-600'
+          ) Aktionen
+      tbody(class='table-row-group bg-white')
+        each session in sessions
+          div(
+            class='table-row border-b border-gray-100 last:border-none',
+            class=session.isCurrentSession ? 'bg-ibs-blue-50' : ''
+          )
+            div(class='table-cell p-4 pl-8 text-center text-gray-500')
+              if session.user
+                a(href=`/users/${session.user}`, class='link font-semibold')= session.user
+              else
+                span(class='italic') Anonym
+            div(class='table-cell p-4 pl-8 text-center text-gray-500')= h.formatDateTime(session.expires)
+            div(class='table-cell p-4 py-2 pl-8 text-center text-gray-500')
+              if !session.isCurrentSession
+                button(
+                  data-session-id=session.id,
+                  data-delete-session,
+                  class='button-primary',
+                  title='Session beenden'
+                ) 
+                  +TrashIcon(class='h-5 w-5 hover:drop-shadow-lg')
+              else
+                span(class='italic') Aktuelle Session
+  script.
+    document.querySelectorAll('[data-delete-session]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        if (!confirm('Möchtest du diese Session wirklich beenden?')) {
+          return;
+        }
+        const sessionId = button.dataset.sessionId;
+        try {
+          const response = await fetch(`/admin/sessions/${sessionId}`, {
+            method: 'DELETE',
+          });
+          if (response.ok) {
+            button.closest('tr').remove();
+          } else {
+            const data = await response.json();
+            alert(data.error || 'Fehler beim Löschen der Session');
+          }
+        } catch (error) {
+          console.error('Fehler:', error);
+          location.reload();
+        }
+      });
+    });

@@ -3,4 +3,4 @@ const loginView = (_req, res) =>
     title: 'Anmeldung',
   });
 
-module.exports = loginView;
+export default loginView;

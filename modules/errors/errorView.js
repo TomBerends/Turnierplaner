@@ -1,4 +1,4 @@
-const isDev = require('../../lib/isDev');
+import isDev from '../../lib/is-dev.js';
 
 const catchErrorView = (err, req, res, next) => {
   if (res.headersSent) {
@@ -18,4 +18,4 @@ const catchErrorView = (err, req, res, next) => {
   });
 };
 
-module.exports = catchErrorView;
+export default catchErrorView;

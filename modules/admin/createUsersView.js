@@ -3,4 +3,4 @@ const createUsersView = (_req, res, _next) =>
     title: 'Administrationsbereich',
   });
 
-module.exports = createUsersView;
+export default createUsersView;

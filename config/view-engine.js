@@ -1,9 +1,9 @@
-const path = require('path');
+import path from 'node:path';
 
-module.exports = async (app) => {
-  const modulesDir = path.join(__dirname, '..', 'modules');
-  const viewsDir = path.join(__dirname, '..', 'templates');
+export default async (app) => {
+  const modulesDir = path.join(import.meta.dirname, '..', 'modules');
+  const templatesDir = path.join(import.meta.dirname, '..', 'templates');
   app.set('views', modulesDir);
   app.set('view engine', 'pug');
-  app.locals.basedir = viewsDir;
+  app.locals.basedir = templatesDir;
 };

@@ -1,19 +1,20 @@
-const chokidar = require('chokidar');
-const Logger = require('../lib/Logger');
-const isDev = require('../lib/isDev');
+import { glob } from 'node:fs/promises';
+import { watch } from 'chokidar';
+import logger from '../lib/logger.js';
+import isDev from '../lib/is-dev.js';
 
-module.exports = async (app) => {
+export default async (app) => {
   if (!isDev) {
     return;
   }
-  const watcher = chokidar.watch(['**/*.pug', '**/statics/**'], {
-    ignored: 'node_modules/**',
-  });
+  const watcher = watch(
+    await Array.fromAsync(glob(['**/*.pug', '**/assets/**'])),
+  );
   watcher.on('ready', () => {
     watcher.on('all', (eventName, path) => {
       const { clientsCount } = app.io.engine;
       if (clientsCount > 0) {
-        Logger.log(
+        logger.log(
           'info',
           `Browser reload caused by '${eventName}' for '${path}'.`,
         );

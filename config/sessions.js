@@ -1,10 +1,10 @@
-const cookieParser = require('cookie-parser');
-const session = require('express-session');
-const MongoStore = require('connect-mongo');
-const mongoose = require('mongoose');
-const flashMessages = require('flash');
+import cookieParser from 'cookie-parser';
+import session from 'express-session';
+import MongoStore from 'connect-mongo';
+import mongoose from 'mongoose';
+import flashMessages from 'flash';
 
-module.exports = async (app) => {
+export default async (app) => {
   app.use(cookieParser());
   const clientPromise = mongoose.connection.asPromise().then((connection) => {
     if (!connection) {

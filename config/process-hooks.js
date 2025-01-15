@@ -1,11 +1,11 @@
-const mongoose = require('mongoose');
-const Logger = require('../lib/Logger');
+import mongoose from 'mongoose';
+import logger from '../lib/logger.js';
 
-module.exports = async (_app) => {
+export default async (_app) => {
   // To be called when process is restarted or terminated
   const gracefulShutdown = async (_cause, callback) => {
     await mongoose.disconnect();
-    Logger.log('warn', '🚫 📡 Server is shutting down.');
+    logger.log('warn', '🚫 📡 Server is shutting down.');
     callback();
   };
 

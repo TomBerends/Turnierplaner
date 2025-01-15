@@ -1,6 +1,6 @@
-const User = require('../../models/User');
-const Features = require('../../lib/Features');
-const HttpError = require('../../lib/HttpError');
+import User from '../../models/User.js';
+import Features from '../../lib/features.js';
+import HttpError from '../../lib/http-error.js';
 
 const registerView = async (req, res, next) => {
   if (Features.registration.isDisabled) {
@@ -20,4 +20,4 @@ const registerView = async (req, res, next) => {
   });
 };
 
-module.exports = registerView;
+export default registerView;

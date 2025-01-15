@@ -1,9 +1,9 @@
-const colors = require('colors');
-const Logger = require('../lib/Logger');
-const dateFormat = require('./date-format');
+import colors from 'colors';
+import logger from '../lib/logger.js';
+import dateFormat from './date-format.js';
 
 const logRequest = (req, _res, next) => {
-  Logger.log(
+  logger.log(
     'http',
     `📄 ${colors.gray(dateFormat.format(new Date()))} ${colors.bold.green(
       req.method,
@@ -12,7 +12,7 @@ const logRequest = (req, _res, next) => {
   next();
 };
 
-module.exports = async (app) => {
-  app.log = Logger.log;
+export default async (app) => {
+  app.log = logger.log;
   app.use(logRequest);
 };

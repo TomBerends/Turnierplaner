@@ -1,29 +1,21 @@
 extends /template
+include /components/IconTitle
+include /components/Modal
 include /components/TeamsIcon
 include /components/TrashIcon
 
-block statics
-  script(src='javascripts/modal.js')
-  script(src='javascripts/form.js', defer)
-
 block content
+  - const cols = teams.length > 1 ? (teams.length > 2 ? (teams.length > 3 ? 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' : 'md:grid-cols-2 lg:grid-cols-3') : 'md:grid-cols-2') : '';
   section(class='content-container')
-    div(class='flex flex-col items-center justify-center px-4 py-5')
-      div(
-        class='mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-red-400 p-3 text-center text-white shadow-lg'
-      )
-        +TeamsIcon(class='h-12 w-12')
-      h1(class='text-2xl font-semibold') Teams
-
-    div(
-      class='grid grid-cols-1 content-center gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
-    )
+    +IconTitle('Teams')(class='bg-red-500')
+      +TeamsIcon(class='h-12 w-12')
+    div(class=cols, class='place-content-left grid grid-cols-1 gap-8 pb-10 pt-4')
       each team, teamIndex in teams
         div(
           data-team=team.id,
-          class='relative mb-6 mt-4 flex w-full min-w-0 flex-col break-words rounded-lg rounded-b-lg shadow-lg md:mt-0'
+          class='relative mx-auto w-full max-w-[360px] break-words rounded-lg rounded-b-lg shadow-lg'
         )
-          div(class='relative max-h-60 overflow-hidden')
+          div(class='flex justify-center gap-8 overflow-hidden rounded-t-lg')
             if loggedInUser.isAdmin() || loggedInUser.isSameAs(team.createdBy)
               div(class='absolute right-0 top-0')
                 form(action=`/teams/${team.id}?_method=DELETE`, method='POST')
@@ -33,102 +25,60 @@ block content
                     class='full-rounded rounded p-1 font-semibold leading-none text-red-800 outline-none hover:text-red-600 focus:outline-none'
                   )
                     +TrashIcon(class='h-5 w-5 fill-gray-50 hover:drop-shadow-lg')
-            a(href=`/teams/${team.id}`, title=`Team ${team.name}`)
-              img(
-                alt=team.name,
-                src=team.logo,
-                class='w-full rounded-t-lg align-middle'
-              )
-          div(
-            class='mx-auto w-full space-y-2 px-8 py-8 sm:flex sm:items-center sm:space-x-6 sm:space-y-0 sm:py-4'
-          )
-            div(class='py-2 text-center sm:text-left')
-              div(class='space-y-0.5')
-                p(class='text-lg font-semibold text-black')
-                  a(
-                    href=`/teams/${team.id}`,
-                    class='link-default',
-                    title=`Team ${team.name}`
-                  )= team.name
-                label(class='mb-2 block text-sm font-medium text-gray-900')
-                  | Mitglieder
-                div(class='pb-2 font-medium text-slate-500')
-                  div(
-                    class='flex flex-col -space-x-2 overflow-hidden min-[320px]:flex-row'
-                  )
-                    each user, userIndex in team.members
-                      a(href=`/users/${user.userName}`, title=user.fullName): img(
-                        class='inline-block h-14 w-14 rounded-full border bg-white ring-2 ring-white hover:relative hover:ring-offset-1',
-                        src=user.avatar,
-                        alt=user.userName
-                      )
-                    if loggedInUser.isAdmin() || loggedInUser.isSameAs(team.createdBy)
-                      if teamMemberOptions[team.id] && teamMemberOptions[team.id].length
-                        div(data-modal)
-                          div(data-modal-opener, class='inline-block')
-                            button(
-                              class='button-primary inline-block h-14 w-14 rounded-full ring-2 ring-white hover:relative hover:cursor-pointer hover:ring-offset-1',
-                              type='button',
-                              title='User hinzufügen'
-                            ) +
-                          div(
-                            data-modal-content,
-                            class='fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto overflow-x-hidden outline-none focus:outline-none'
-                          )
-                            div(class='relative mx-auto my-6 w-auto max-w-3xl')
-                              div(
-                                class='flex w-full flex-col rounded-lg border-0 bg-white shadow-lg outline-none focus:outline-none'
-                              )
-                                div(
-                                  class='flex items-start justify-between rounded-t border-b border-solid border-gray-300 p-4'
-                                )
-                                  h3(class='font-semibold')
-                                    | Team #{ team.name }
-                                  button(
-                                    class='float-right ml-auto border-0 bg-transparent p-1 font-semibold leading-none text-black opacity-60 outline-none focus:outline-none',
-                                    data-modal-exit
-                                  )
-                                    | ×
-                                form(
-                                  action=`/teams/${team.id}/members`,
-                                  method='POST',
-                                  data-ajax-response-type='html',
-                                  data-ajax-target=`[data-team='${team.id}']`
-                                )
-                                  div(class='flex-auto p-6')
-                                    p User hinzufügen:
-                                    div(class='mt-3')
-                                      select(name='user')
-                                        each option in teamMemberOptions[team.id]
-                                          option(value=option.value)= option.text
-                                  div(
-                                    class='flex items-center justify-end rounded-b border-solid border-gray-300 p-6'
-                                  )
-                                    button(
-                                      class='button-primary mr-3',
-                                      type='button',
-                                      style='transition: all 0.15s ease',
-                                      data-modal-confirm,
-                                      onclick=`
-                                        this.closest("[data-modal]").toggle();
-                                        submitForm(this.closest("[data-modal]").querySelector("form"));
-                                      `
-                                    )
-                                      | Hinzufügen
-                                    button(
-                                      class='button-secondary',
-                                      type='button',
-                                      style='transition: all 0.15s ease',
-                                      data-modal-cancel,
-                                      onclick='this.closest("[data-modal]").toggle()'
-                                    )
-                                      | Abbrechen
-                          div(
-                            data-modal-backdrop,
-                            class='fixed inset-0 z-40 hidden bg-black opacity-25'
-                          )
-                          script.
-                            new Modal(document.currentScript.parentElement);
+            a(
+              href=`/teams/${team.id}`,
+              class='max-h-[240px] w-full min-w-[360px]',
+              title=`Team ${team.name}`
+            )
+              img(alt=team.name, src=team.logo, class='w-full align-middle')
+          div(class='flex flex-col gap-2 px-6 py-4')
+            p(class='text-lg font-semibold text-black')
+              a(
+                href=`/teams/${team.id}`,
+                class='link font-bold',
+                title=`Team ${team.name}`
+              )= team.name
+            div
+              label(class='mb-2 block text-sm font-medium text-gray-600')
+                | Mitglieder
+              div(data-team-members, class='pb-2 font-medium text-slate-500')
+                div(
+                  class='flex flex-col -space-x-2 overflow-hidden min-[320px]:flex-row'
+                )
+                  each user, userIndex in team.members
+                    a(
+                      href=`/users/${user.userName}`,
+                      title=user.fullName,
+                      class='[&:nth-child(n+6)]:hidden'
+                    ): img(
+                      class='inline-block h-14 w-14 rounded-full border bg-white ring-2 ring-white hover:relative hover:ring-offset-1',
+                      src=user.avatar,
+                      alt=user.userName
+                    )
+                  if loggedInUser.isAdmin() || loggedInUser.isSameAs(team.createdBy)
+                    if teamMemberOptions[team.id] && teamMemberOptions[team.id].length
+                      div
+                        button(
+                          class='button-primary inline-block h-14 w-14 rounded-full ring-2 ring-white drop-shadow-none hover:relative hover:cursor-pointer hover:ring-offset-1',
+                          type='button',
+                          title='User hinzufügen',
+                          data-modal-trigger=`modal-${team.id}`
+                        ) +
+                        +Modal({title: `Team ${team.name}`, confirmText: 'Hinzufügen', cancelText: 'Abbrechen'})(
+                          data-modal=`modal-${team.id}`,
+                          hx-trigger='modal:confirm',
+                          hx-post=`/teams/${team.id}/members`,
+                          hx-include=`[data-team='${team.id}'] [name="user"]`,
+                          hx-select=`[data-team='${team.id}'] [data-team-members]`,
+                          hx-target=`[data-team='${team.id}'] [data-team-members]`,
+                          hx-swap='outerHTML'
+                        )
+                          div(class='flex-auto p-6')
+                            p User hinzufügen:
+                            div(class='mt-3')
+                              select(name='user', class='w-full', autofocus)
+                                each option in teamMemberOptions[team.id]
+                                  option(value=option.value)= option.text
 
     if loggedInUser.isAdmin()
       div(class='flex flex-col items-center justify-center p-2')

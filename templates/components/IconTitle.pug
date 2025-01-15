@@ -1,0 +1,7 @@
+mixin IconTitle(title='')
+  div(class='mb-4 flex items-center justify-center gap-2 px-4')
+    div(
+      class='inline-flex h-10 w-10 items-center justify-center rounded-full p-2 text-center text-white shadow-lg'
+    )&attributes(attributes)
+      block
+    h1(class='text-lg font-medium text-gray-600')= title

@@ -1,28 +1,27 @@
 extends /template
+include /components/Box
 include /components/HeroBanner
+include /components/IconTitle
 include /components/RegisterIcon
 include /components/UsersIcon
 
 block content
   +HeroBanner
-    h1(class='py-2 text-center text-4xl font-semibold leading-normal drop-shadow-lg')
+    h1(
+      class='flex items-center justify-center gap-4 py-2 text-center text-4xl font-semibold leading-normal drop-shadow-lg'
+    )
       | Werde Teil der IBS Community
       +UsersIcon(class='inline h-10 w-10 fill-ibs-blue-500')
   section(class='content-container')
     div(class='bg-gray-50')
-      div(class='flex items-center justify-center')
-        div(
-          class='mx-3 flex items-center justify-center rounded-full bg-blue-400 p-3 text-center text-white shadow-lg'
-        )
-          +RegisterIcon(class='h-6 w-6')
-        h1(
-          class='text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl'
-        )
-          | Registrieren
-      div(class='mx-auto flex flex-col items-center justify-start px-6 py-8')
-        if registrationsToday
-          div(class='mb-4 w-full rounded-lg bg-white shadow sm:max-w-md md:mt-0 xl:p-0')
-            div(class='p-6 py-4')
+      +IconTitle('Registrieren')(class='bg-green-400')
+        +RegisterIcon(class='h-12 w-12')
+      +Box
+        div(class='flex flex-col gap-4')
+          if registrationsToday
+            div(
+              class='w-full rounded border border-gray-200 bg-ibs-green-50 p-6 py-4'
+            )
               div(
                 class='py-1 text-center text-sm font-medium leading-relaxed text-gray-500 drop-shadow-sm'
               )
@@ -34,73 +33,85 @@ block content
                 class='text-center text-sm font-medium leading-relaxed text-gray-700 drop-shadow-sm'
               ) 
                 | Toll, dass du auch dazugehören möchtest! 🤗
-        div(class='w-full rounded-lg bg-white shadow sm:max-w-md md:mt-0 xl:p-0')
-          div(class='space-y-4 p-6 sm:p-8 md:space-y-6')
-            form(class='space-y-4 md:space-y-6', action='/users/', method='POST')
-              h2(class='mb-6 text-center text-lg font-semibold leading-normal')
-                | Anmeldedaten
-              div
-                label(
-                  for='userName',
-                  class='mb-2 block text-sm font-medium text-gray-900'
-                )
-                  | Benutzername *
-                input#userName(
-                  name='userName',
-                  type='text',
-                  class='w-full',
-                  placeholder='Benutzername',
-                  required
-                )
-              div
-                label(
-                  for='password',
-                  class='mb-2 block text-sm font-medium text-gray-900'
-                )
-                  | Passwort *
-                input#password(
-                  name='password',
-                  type='password',
-                  class='w-full',
-                  placeholder='Passwort',
-                  required
-                )
-              h2(class='mb-6 text-center text-lg font-semibold leading-normal')
-                | Persönliche Daten
-              div
-                label(for='email', class='mb-2 block text-sm font-medium text-gray-900')
-                  | E-Mail Adresse *
-                input#email(
-                  name='email',
-                  type='email',
-                  class='w-full',
-                  placeholder='E-Mail',
-                  required
-                )
-              div
-                label(
-                  for='firstName',
-                  class='mb-2 block text-sm font-medium text-gray-900'
-                )
-                  | Vorname
-                input#firstName(
-                  name='firstName',
-                  type='text',
-                  class='w-full',
-                  placeholder='Vorname'
-                )
-              div
-                label(
-                  for='lastName',
-                  class='mb-2 block text-sm font-medium text-gray-900'
-                )
-                  | Nachname
-                input#lastName(
-                  name='lastName',
-                  type='text',
-                  class='w-full',
-                  placeholder='Nachname'
-                )
+          form(action='/users/', method='POST')
+            div(class='flex flex-col gap-4')
+              div(class='flex justify-between gap-8')
+                div(class='w-full rounded-lg border p-4')
+                  h2(class='mb-6 text-center text-lg font-semibold leading-normal')
+                    | Anmeldedaten
+                  div(class='flex flex-col gap-4')
+                    div
+                      label(
+                        for='userName',
+                        class='mb-1 block text-sm font-medium text-gray-900'
+                      )
+                        | Benutzername *
+                      input(
+                        id='userName',
+                        name='userName',
+                        type='text',
+                        class='w-full',
+                        placeholder='Benutzername',
+                        required
+                      )
+                    div
+                      label(
+                        for='password',
+                        class='mb-1 block text-sm font-medium text-gray-900'
+                      )
+                        | Passwort *
+                      input(
+                        id='password',
+                        name='password',
+                        type='password',
+                        class='w-full',
+                        placeholder='Passwort',
+                        required
+                      )
+                div(class='w-full rounded-lg border p-4')
+                  h2(class='mb-6 text-center text-lg font-semibold leading-normal')
+                    | Persönliche Daten
+                  div(class='flex flex-col gap-4')
+                    div
+                      label(
+                        for='email',
+                        class='mb-1 block text-sm font-medium text-gray-900'
+                      )
+                        | E-Mail Adresse *
+                      input(
+                        id='email',
+                        name='email',
+                        type='email',
+                        class='w-full',
+                        placeholder='E-Mail',
+                        required
+                      )
+                    div
+                      label(
+                        for='firstName',
+                        class='mb-1 block text-sm font-medium text-gray-900'
+                      )
+                        | Vorname
+                      input(
+                        id='firstName',
+                        name='firstName',
+                        type='text',
+                        class='w-full',
+                        placeholder='Vorname'
+                      )
+                    div
+                      label(
+                        for='lastName',
+                        class='mb-1 block text-sm font-medium text-gray-900'
+                      )
+                        | Nachname
+                      input(
+                        id='lastName',
+                        name='lastName',
+                        type='text',
+                        class='w-full',
+                        placeholder='Nachname'
+                      )
               div(class='flex justify-center')
                 button(class='button-primary', type='submit')
                   div(class='ml-2 flex')

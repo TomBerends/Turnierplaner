@@ -5,4 +5,4 @@ const homeView = (_req, res, _next) => {
   });
 };
 
-module.exports = homeView;
+export default homeView;

@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
-const crypto = require('crypto');
-const validator = require('validator');
+import mongoose from 'mongoose';
+import crypto from 'node:crypto';
+import validator from 'validator';
 
 const userSchema = new mongoose.Schema(
   {
@@ -139,4 +139,4 @@ userSchema.statics.newSince = async function newSince(date) {
   return resultArray.length ? resultArray[0].count : 0;
 };
 
-module.exports = mongoose.model('User', userSchema);
+export default mongoose.model('User', userSchema);

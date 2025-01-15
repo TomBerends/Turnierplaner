@@ -1,26 +1,27 @@
-/* eslint-disable global-require */
-/* eslint-disable import/no-dynamic-require */
-const fs = require('fs');
-const path = require('path');
-const isFileReadable = require('../lib/isFileReadable');
+import fs from 'node:fs';
+import path from 'node:path';
+import { isFolderVisible, isFileReadable } from '../lib/fs-utils.js';
 
-const modulesPath = path.join(__dirname, '..', 'modules');
+const modulesPath = path.join(import.meta.dirname, '..', 'modules');
 
 const prependedModules = ['login', 'home'];
 const appendedModules = ['errors'];
 const predefinedModules = [...prependedModules, ...appendedModules];
 
 const isCustomModule = (moduleName) => !predefinedModules.includes(moduleName);
-const customModules = fs.readdirSync(modulesPath).filter(isCustomModule);
+const customModules = fs
+  .readdirSync(modulesPath)
+  .filter(isFolderVisible)
+  .filter(isCustomModule);
 
 const initializeModule = (moduleName) => {
   const modulePath = path.join(modulesPath, moduleName);
-  const moduleStatics = path.join(modulePath, 'statics');
+  const moduleAssets = path.join(modulePath, 'assets');
   return {
     name: moduleName,
     path: modulePath,
     route: isCustomModule(moduleName) ? `/${moduleName}` : '/',
-    statics: isFileReadable(moduleStatics) ? moduleStatics : null,
+    assets: isFileReadable(moduleAssets) ? moduleAssets : null,
   };
 };
 
@@ -28,6 +29,6 @@ const modules = [...prependedModules, ...customModules, ...appendedModules].map(
   (moduleName) => initializeModule(moduleName),
 );
 
-module.exports = async (app) => {
+export default async (app) => {
   app.modules = modules;
 };

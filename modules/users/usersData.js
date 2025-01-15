@@ -1,20 +1,16 @@
-const User = require('../../models/User');
+import User from '../../models/User.js';
 
-const usersData = async (_req, res, next) => {
-  try {
-    const users = await User.find({});
-    const publicUserData = users.map((user) => ({
-      userName: user.userName,
-      avatar: user.avatar,
-      firstName: user.firstName,
-      lastName: user.lastName,
-      fullName: user.fullName,
-      profilePage: `/users/${user.userName}`,
-    }));
-    return res.json(publicUserData);
-  } catch (err) {
-    return next(err);
-  }
+const usersData = async (_req, res, _next) => {
+  const users = await User.find({});
+  const publicUserData = users.map((user) => ({
+    userName: user.userName,
+    avatar: user.avatar,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    fullName: user.fullName,
+    profilePage: `/users/${user.userName}`,
+  }));
+  return res.json(publicUserData);
 };
 
-module.exports = usersData;
+export default usersData;

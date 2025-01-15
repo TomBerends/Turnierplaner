@@ -1,7 +1,7 @@
-const helmet = require('helmet');
-const cors = require('cors');
+import helmet from 'helmet';
+import cors from 'cors';
 
-module.exports = async (app) => {
+export default async (app) => {
   app.use(
     helmet({
       contentSecurityPolicy: false,
