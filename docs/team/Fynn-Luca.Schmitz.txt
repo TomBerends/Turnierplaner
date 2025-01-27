@@ -1,0 +1,4 @@
+Vorkenntnisse Web-Entwicklung:
+- keine Vorkenntnisse in Programmiersprachen und Frameworks (bis auf die in dem Modul erlernten 
+  Inhalte)
+- einige Vorkenntnisse mit GIT
