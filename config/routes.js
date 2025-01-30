@@ -1,6 +1,7 @@
 import path from 'node:path';
 import logger from '../lib/logger.js';
 import { isFileReadable } from '../lib/fs-utils.js';
+import * as url from 'node:url';
 
 export default async (app) => {
   const { modules } = app;
@@ -18,7 +19,7 @@ export default async (app) => {
       );
       continue;
     }
-    const moduleRoutes = await import(routesPath);
+    const moduleRoutes = await import(url.pathToFileURL(routesPath).href);
     const { default: registerRoutesFn } = moduleRoutes;
     if (typeof registerRoutesFn !== 'function') {
       logger.log(
