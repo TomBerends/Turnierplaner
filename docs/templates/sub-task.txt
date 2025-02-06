@@ -1,0 +1,7 @@
+## Beschreibung
+### Sub-Task
+### Weitere Informationen
+- **Übergeordnete Task: # **
+- **Blocks: # **
+- **Blocked by: # **
+## Anhänge
