@@ -1,0 +1,7 @@
+## Beschreibung
+### Task
+### Weitere Informationen
+- **Übergeordnete Story: # **
+- **Blocks: # **
+- **Blocked by: # **
+## Anhänge
