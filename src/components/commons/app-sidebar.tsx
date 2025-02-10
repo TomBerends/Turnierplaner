@@ -70,6 +70,11 @@ const pages: PageData[] = [
     icon: LayoutDashboard,
     href: "/dashboard",
   },
+  {
+    title: "Turnier erstellen",
+    icon: LayoutDashboard,
+    href: "/turnier",
+  },
 ];
 
 const user: {
