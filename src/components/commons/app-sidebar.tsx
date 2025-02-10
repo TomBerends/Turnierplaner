@@ -8,12 +8,8 @@ import {
   Home,
   LogOut,
   LucideProps,
-  Settings,
   Sparkles,
-  TestTubeDiagonal,
   LayoutDashboard,
-  ChevronRight,
-  Medal,
 } from "lucide-react";
 
 import {
@@ -27,9 +23,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import React from "react";
 import {
@@ -42,11 +35,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
 
 type Icon = React.ForwardRefExoticComponent<
   Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
