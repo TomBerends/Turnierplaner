@@ -7,17 +7,22 @@ Im Folgenden sollen einige fachliche und organisatorische Details zum vorliegend
 Hier ist eine Kurzbeschreibung zum Projekt einzufügen.
 
 ## Code of Conduct
+
 Uns ist es wichtig ein offenes und inklusives Miteinander zu fördern, daher sollen alle Teilnehmenden den Code of Conduct beachten.
 Bei Zuwiderhandlung oder offensiven Verhalten muss mit entsprechenden Konsequenzen gerechnet werden.
 
 ## Projektmanagement
-Das Projekt wird mit der Kanban-Methode durchgeführt. Das Kanban-Board enthält Tickets, welche Elemente aus dem agilen 
+
+Das Projekt wird mit der Kanban-Methode durchgeführt. Das Kanban-Board enthält Tickets, welche Elemente aus dem agilen
 Manifesto enthält. So werden zum Teil Stories erstellt und darunter Task gegliedert. Die Struktur erlaubt auch Sub-Tasks,
 welche unter andere Tasks gegliedert werden. Hier wird nicht rigorös an Methodik festgehalten, sondern die Elemente werden so verwendet,
-wie es als organisatorisch sinnvoll erachtet wird. Die Tasks werden in Kompetenzen, wie *Design UI/UX* oder *Backend-Integration* unterteilt, um diese effizient an die Teammitglieder
+wie es als organisatorisch sinnvoll erachtet wird. Die Tasks werden in Kompetenzen, wie _Design UI/UX_ oder _Backend-Integration_ unterteilt, um diese effizient an die Teammitglieder
 zu verteilen.
+
 ### Beispiel
+
 `[Story]: Turnierbaum`
+
 ```
 ## Beschreibung
 ### Story
@@ -29,8 +34,11 @@ Ich als Turnierveranstalter möchte mir einen Turnierbaum, basierend auf einem K
 ## Anhänge
 ![Image](https://github.com/user-attachments/assets/62c590ed-af71-45a6-ab18-3f1f363b6b64)
 ```
+
 ---
+
 `[Task]: Design UI/UX | Turnierbaum Design konzipieren`
+
 ```
 ## Beschreibung
 ### Task
@@ -44,7 +52,9 @@ Es ist ein Design-Konzept für die Darstellung und Interaktivität des Turnierba
 - **Blocks: #19**
 - In der Story ist ein Design-Vorlauf zu finden.
 ```
+
 ---
+
 Es findet im Team ein Weekly statt, in dem abgeschlossene/offene Aufgaben besprochen und verteilt werden, Probleme besprochen werden,
 und auf die 'main'-Branch gemergt wird.
 
