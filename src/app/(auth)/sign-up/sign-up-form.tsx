@@ -19,13 +19,15 @@ const signUpFormSchema = z
 		email: z
 			.string({ required_error: 'Gib deine E-Mail-Adresse ein!' })
 			.trim()
-			.email('Ungültige E-Mail-Addresse!'),
+			.min(1, 'Gib deine E-Mail-Adresse ein!')
+			.email('Ungültige E-Mail-Adresse!'),
 		password: z
 			.string({ required_error: 'Gib ein Passwort ein!' })
+			.min(1, 'Gib ein Passwort ein!')
 			.min(8, 'Passwort muss aus mindestens acht Zeichen bestehen!'),
-		confirm: z.string({
-			required_error: 'Gib dein Passwort noch einmal ein!',
-		}),
+		confirm: z
+			.string({ required_error: 'Gib das Passwort nochmal ein!' })
+			.min(1, 'Gib das Passwort nochmal ein!'),
 	})
 	.refine(({ password, confirm }) => password === confirm, {
 		message: 'Passwörter stimmen nicht überein!',
@@ -53,7 +55,7 @@ const inputFieldData: InputFieldData[] = [
 		placeholder: "NICHT 'passwort123'",
 	},
 	{
-		label: 'Bestätige dein Passwort:',
+		label: 'Passwort bestätigen:',
 		name: 'confirm',
 		type: 'password',
 		placeholder: "auch NICHT 'drowssap'",

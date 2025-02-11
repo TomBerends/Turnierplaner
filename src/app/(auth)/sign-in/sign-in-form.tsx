@@ -18,8 +18,11 @@ const signInFormSchema = z.object({
 	email: z
 		.string({ required_error: 'Gib deine E-Mail-Adresse ein!' })
 		.trim()
-		.email('Ungültige E-Mail-Addresse!'),
-	password: z.string({ required_error: 'Gib ein Passwort ein!' }),
+		.min(1, 'Gib deine E-Mail-Adresse ein!')
+		.email('Ungültige E-Mail-Adresse!'),
+	password: z
+		.string({ required_error: 'Gib dein Passwort ein!' })
+		.min(1, 'Gib dein Passwort ein!'),
 });
 
 interface InputFieldData {
