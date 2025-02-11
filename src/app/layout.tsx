@@ -42,7 +42,7 @@ export default async function RootLayout({
 				<SidebarProvider defaultOpen={defaultOpen}>
 					<AppSidebar />
 					<main className="relative w-full">
-						<SidebarTrigger className="absolute top-6 left-6 z-40 text-emerald-500 hover:text-emerald-500 bg-white hover:bg-gray-300 shadow-lg" />
+						<SidebarTrigger className="absolute top-6 left-6 z-40 text-primary-500 hover:text-primary-500 bg-white hover:bg-gray-300 shadow-lg" />
 						{children}
 					</main>
 				</SidebarProvider>

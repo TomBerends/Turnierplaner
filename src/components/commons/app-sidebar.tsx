@@ -35,6 +35,7 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 type Icon = React.ForwardRefExoticComponent<
 	Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>
@@ -88,6 +89,8 @@ const user: {
 };
 
 export function AppSidebar() {
+	const isMobile = useIsMobile();
+
 	return (
 		<Sidebar collapsible="icon">
 			<SidebarHeader />
@@ -115,7 +118,7 @@ export function AppSidebar() {
 											src=""
 											alt={'Profilbild für ' + user.name}
 										/>
-										<AvatarFallback className="rounded-lg bg-emerald-400 text-primary-foreground">
+										<AvatarFallback className="rounded-lg bg-primary text-primary-foreground">
 											{user.initials}
 										</AvatarFallback>
 									</Avatar>
@@ -132,7 +135,7 @@ export function AppSidebar() {
 							</DropdownMenuTrigger>
 							<DropdownMenuContent
 								className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
-								// side={isMobile ? "bottom" : "right"}
+								side={isMobile ? 'bottom' : 'right'}
 								align="end"
 								sideOffset={4}
 							>
@@ -146,7 +149,7 @@ export function AppSidebar() {
 													user.name
 												}
 											/>
-											<AvatarFallback className="rounded-lg bg-emerald-400 text-primary-foreground">
+											<AvatarFallback className="rounded-lg bg-primary text-primary-foreground">
 												{user.initials}
 											</AvatarFallback>
 										</Avatar>

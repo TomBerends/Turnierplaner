@@ -9,7 +9,7 @@ const cardVariants = cva(
 		variants: {
 			variant: {
 				default: '',
-				fancy: 'relative after:rounded-xl after:content-[""] after:absolute after:inset-0 after:-z-10 after:bg-gradient-to-r after:from-emerald-300 after:to-emerald-500 after:-rotate-6 after:scale-105 after:overflow-hidden',
+				fancy: 'relative after:rounded-xl after:content-[""] after:absolute after:inset-0 after:-z-10 after:bg-gradient-to-r after:from-primary-300 after:to-primary-500 after:-rotate-6 after:scale-105 after:overflow-hidden',
 			},
 		},
 		defaultVariants: {

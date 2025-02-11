@@ -10,19 +10,19 @@ export default function DashboardPage() {
 			<ResizablePanel defaultSize={70}>
 				<ResizablePanelGroup direction="vertical">
 					<ResizablePanel
-						className="bg-emerald-300"
+						className="bg-primary-300"
 						defaultSize={75}
 					></ResizablePanel>
 					<ResizableHandle />
 					<ResizablePanel
-						className="bg-emerald-200"
+						className="bg-primary-400"
 						defaultSize={25}
 					></ResizablePanel>
 				</ResizablePanelGroup>
 			</ResizablePanel>
 			<ResizableHandle />
 			<ResizablePanel
-				className="bg-emerald-100"
+				className="bg-primary-500"
 				defaultSize={30}
 			></ResizablePanel>
 		</ResizablePanelGroup>

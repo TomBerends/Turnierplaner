@@ -8,8 +8,7 @@ const animatedLinkVariants = cva(
 	{
 		variants: {
 			colorVariant: {
-				primary:
-					'text-emerald-400 before:bg-emerald-400 after:bg-emerald-400',
+				primary: 'text-primary before:bg-primary after:bg-primary',
 				accent: 'text-sky-400 before:bg-sky-400 after:bg-sky-400',
 			},
 			duration: {

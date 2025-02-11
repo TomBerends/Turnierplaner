@@ -19,7 +19,7 @@ export default function SignUpPage() {
 					<AnimatedLink href="/sign-in">hier anmelden</AnimatedLink>
 					<span>.</span>
 				</CardDescription>
-				<Separator className="bg-emerald-400" />
+				<Separator />
 			</CardHeader>
 			<CardContent>
 				<SignUpForm />

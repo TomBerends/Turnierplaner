@@ -203,10 +203,7 @@ export function TurnierPopUp() {
 					<Button variant="outline" onClick={handleReset}>
 						Zurücksetzen
 					</Button>
-					<Button
-						className="bg-emerald-400 hover:bg-emerald-500"
-						onClick={() => router.push('/dashboard')}
-					>
+					<Button onClick={() => router.push('/dashboard')}>
 						Erstellen
 					</Button>
 				</CardFooter>
