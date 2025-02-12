@@ -11,6 +11,8 @@ const app = new Hono()
 		await mongoose.connect(process.env.DB_URI!);
 
 		const user = await User.findOne({ email });
+
+		// @ts-expect-error model implemented without ts
 		if (!user || !user.isPasswordValid(password)) {
 			return c.json({ success: false }, 400);
 		}
@@ -24,6 +26,7 @@ const app = new Hono()
 
 		const user = new User({ email, userName: '' });
 
+		// @ts-expect-error model implemented without ts
 		user.setPassword(password);
 
 		await user.save();
