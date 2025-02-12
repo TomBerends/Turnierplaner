@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useIsMobile } from '@/hooks/use-mobile';
+import Link from 'next/link';
 
 type Icon = React.ForwardRefExoticComponent<
 	Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>
@@ -51,10 +52,10 @@ function pageDataIntoMenuItem(data: PageData): React.ReactElement {
 	return (
 		<SidebarMenuItem key={data.title}>
 			<SidebarMenuButton asChild>
-				<a href={data.href}>
+				<Link href={data.href}>
 					{data.icon && <data.icon />}
 					<span>{data.title}</span>
-				</a>
+				</Link>
 			</SidebarMenuButton>
 		</SidebarMenuItem>
 	);

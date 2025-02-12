@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function LoginBanner({
 	id,
@@ -17,10 +18,10 @@ export default function LoginBanner({
 			)}
 		>
 			<Button asChild>
-				<a href="/sign-up">Registrieren</a>
+				<Link href="/sign-up">Registrieren</Link>
 			</Button>
 			<Button asChild>
-				<a href="/sign-in">Login</a>
+				<Link href="/sign-in">Login</Link>
 			</Button>
 		</div>
 	);
