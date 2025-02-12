@@ -1,6 +1,7 @@
 import { Separator } from '@/components/ui/separator';
 import { Button } from '../../components/ui/button';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 export function Footer({
 	id,
@@ -19,19 +20,19 @@ export function Footer({
 
 			<div className="flex justify-center items-center space-x-4 text-sm z-50 relative">
 				<Button className="z-50" asChild>
-					<a href="/Impressum">Impressum</a>
+					<Link href="/Impressum">Impressum</Link>
 				</Button>
 
 				<div className="h-9 w-[2px] bg-gray-300"></div>
 
 				<Button className="z-50" asChild>
-					<a href="/Kontakt">Kontakt</a>
+					<Link href="/Kontakt">Kontakt</Link>
 				</Button>
 
 				<div className="h-9 w-[2px] bg-gray-300"></div>
 
 				<Button className="z-50" asChild>
-					<a href="/Das sind wir!">Das sind wir!</a>
+					<Link href="/Das sind wir!">Das sind wir!</Link>
 				</Button>
 			</div>
 		</div>
