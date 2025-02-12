@@ -13,8 +13,19 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/input';
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
-import { signUpSchema } from '@/features/auth/schemas';
+import { signUpSchema as signUpSchemaBase } from '@/features/auth/schemas';
 import { useSignUp } from '@/features/auth/api/use-sign-up';
+
+const signUpSchema = signUpSchemaBase
+	.extend({
+		confirm: z
+			.string({ required_error: 'Gib das Passwort nochmal ein!' })
+			.min(1, 'Gib das Passwort nochmal ein!'),
+	})
+	.refine(({ password, confirm }) => password === confirm, {
+		message: 'Passwörter stimmen nicht überein!',
+		path: ['confirm'],
+	});
 
 interface InputFieldData {
 	label: string;

@@ -1,21 +1,30 @@
 import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { signInSchema, signUpSchema } from '@/features/auth/schemas';
+import mongoose from 'mongoose';
+import User from '../user';
 
 const app = new Hono()
 	.post('/sign-in', zValidator('json', signInSchema), async (c) => {
 		const { email, password } = c.req.valid('json');
 
-		console.log({ email, password });
+		await mongoose.connect(process.env.DB_URI!);
 
-		return c.json({ email, password });
+		const user = await User.findOne({ email });
+		if (!user || user.password !== password) {
+			return c.json({ success: false }, 400);
+		}
+
+		return c.json({ success: true });
 	})
 	.post('/sign-up', zValidator('json', signUpSchema), async (c) => {
 		const { email, password } = c.req.valid('json');
 
-		console.log({ email, password });
+		await mongoose.connect(process.env.DB_URI!);
 
-		return c.json({ email, password });
+		await new User({ email, password }).save();
+
+		return c.json({ success: true, data: { email } });
 	});
 
 export default app;
