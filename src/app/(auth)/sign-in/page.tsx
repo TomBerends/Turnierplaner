@@ -5,7 +5,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from '@/components/ui/card';
-import { SignInForm } from '@/app/(auth)/sign-in/sign-in-form';
+import { SignInForm } from '@/features/auth/components/sign-in-form';
 import { Separator } from '@/components/ui/separator';
 import { AnimatedLink } from '@/components/commons/animated-link';
 

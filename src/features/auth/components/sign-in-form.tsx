@@ -13,17 +13,8 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/input';
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
-
-const signInFormSchema = z.object({
-	email: z
-		.string({ required_error: 'Gib deine E-Mail-Adresse ein!' })
-		.trim()
-		.min(1, 'Gib deine E-Mail-Adresse ein!')
-		.email('Ungültige E-Mail-Adresse!'),
-	password: z
-		.string({ required_error: 'Gib dein Passwort ein!' })
-		.min(1, 'Gib dein Passwort ein!'),
-});
+import { signInSchema } from '@/features/auth/schemas';
+import { useSignIn } from '@/features/auth/api/use-sign-in';
 
 interface InputFieldData {
 	label: string;
@@ -48,16 +39,18 @@ const inputFieldData: InputFieldData[] = [
 ];
 
 export function SignInForm() {
-	const form = useForm<z.infer<typeof signInFormSchema>>({
-		resolver: zodResolver(signInFormSchema),
+	const { mutate } = useSignIn();
+
+	const form = useForm<z.infer<typeof signInSchema>>({
+		resolver: zodResolver(signInSchema),
 		defaultValues: {
 			email: '',
 			password: '',
 		},
 	});
 
-	const onSubmit = ({}) => {
-		console.log(signInFormSchema);
+	const onSubmit = (values: z.infer<typeof signInSchema>) => {
+		mutate({ json: values });
 	};
 
 	return (

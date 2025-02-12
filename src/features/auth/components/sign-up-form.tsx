@@ -13,26 +13,8 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/input';
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
-
-const signUpFormSchema = z
-	.object({
-		email: z
-			.string({ required_error: 'Gib deine E-Mail-Adresse ein!' })
-			.trim()
-			.min(1, 'Gib deine E-Mail-Adresse ein!')
-			.email('Ungültige E-Mail-Adresse!'),
-		password: z
-			.string({ required_error: 'Gib ein Passwort ein!' })
-			.min(1, 'Gib ein Passwort ein!')
-			.min(8, 'Passwort muss aus mindestens acht Zeichen bestehen!'),
-		confirm: z
-			.string({ required_error: 'Gib das Passwort nochmal ein!' })
-			.min(1, 'Gib das Passwort nochmal ein!'),
-	})
-	.refine(({ password, confirm }) => password === confirm, {
-		message: 'Passwörter stimmen nicht überein!',
-		path: ['confirm'],
-	});
+import { signUpSchema } from '@/features/auth/schemas';
+import { useSignUp } from '@/features/auth/api/use-sign-up';
 
 interface InputFieldData {
 	label: string;
@@ -63,16 +45,18 @@ const inputFieldData: InputFieldData[] = [
 ];
 
 export function SignUpForm() {
-	const form = useForm<z.infer<typeof signUpFormSchema>>({
-		resolver: zodResolver(signUpFormSchema),
+	const { mutate } = useSignUp();
+
+	const form = useForm<z.infer<typeof signUpSchema>>({
+		resolver: zodResolver(signUpSchema),
 		defaultValues: {
 			email: '',
 			password: '',
 		},
 	});
 
-	const onSubmit = ({}) => {
-		console.log(signUpFormSchema);
+	const onSubmit = (values: z.infer<typeof signUpSchema>) => {
+		mutate({ json: values });
 	};
 
 	return (
