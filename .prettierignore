@@ -1,4 +1,5 @@
 .gitignore
 .prettierignore
 .env
+bun.lockb
 /.husky/
