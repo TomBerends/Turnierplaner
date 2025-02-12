@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { signInSchema, signUpSchema } from '@/features/auth/schemas';
 import mongoose from 'mongoose';
-import User from '@/models/User';
+import User from '@/models//ts/user';
 
 const app = new Hono()
 	.post('/sign-in', zValidator('json', signInSchema), async (c) => {
@@ -12,7 +12,6 @@ const app = new Hono()
 
 		const user = await User.findOne({ email });
 
-		// @ts-expect-error model implemented without ts
 		if (!user || !user.isPasswordValid(password)) {
 			return c.json({ success: false }, 400);
 		}
@@ -24,9 +23,8 @@ const app = new Hono()
 
 		await mongoose.connect(process.env.DB_URI!);
 
-		const user = new User({ email, userName: '' });
+		const user = new User({ email, username: 'username' });
 
-		// @ts-expect-error model implemented without ts
 		user.setPassword(password);
 
 		await user.save();
