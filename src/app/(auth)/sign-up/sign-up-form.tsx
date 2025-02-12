@@ -68,6 +68,7 @@ export function SignUpForm() {
 		defaultValues: {
 			email: '',
 			password: '',
+			confirm: '',
 		},
 	});
 
