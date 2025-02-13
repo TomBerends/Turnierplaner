@@ -4,6 +4,7 @@ import './globals.css';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/commons/app-sidebar';
 import { cookies } from 'next/headers';
+import { QueryProvider } from '@/components/commons/query-provider';
 
 const geistSans = localFont({
 	src: './fonts/GeistVF.woff',
@@ -41,10 +42,12 @@ export default async function RootLayout({
 			>
 				<SidebarProvider defaultOpen={defaultOpen}>
 					<AppSidebar />
-					<main className="relative w-full">
-						<SidebarTrigger className="absolute top-6 left-6 z-40 text-primary-500 hover:text-primary-500 bg-white hover:bg-gray-300 shadow-lg" />
-						{children}
-					</main>
+					<QueryProvider>
+						<main className="relative w-full">
+							<SidebarTrigger className="absolute top-6 left-6 z-40 text-primary-500 hover:text-primary-500 bg-white hover:bg-gray-300 shadow-lg" />
+							{children}
+						</main>
+					</QueryProvider>
 				</SidebarProvider>
 			</body>
 		</html>

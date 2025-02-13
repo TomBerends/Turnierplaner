@@ -13,21 +13,23 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/input';
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
+import { signUpSchema as signUpSchemaBase } from '@/features/auth/schemas';
+import { useSignUp } from '@/features/auth/api/use-sign-up';
 
-const signInFormSchema = z.object({
-	email: z
-		.string({ required_error: 'Gib deine E-Mail-Adresse ein!' })
-		.trim()
-		.min(1, 'Gib deine E-Mail-Adresse ein!')
-		.email('Ungültige E-Mail-Adresse!'),
-	password: z
-		.string({ required_error: 'Gib dein Passwort ein!' })
-		.min(1, 'Gib dein Passwort ein!'),
-});
+const signUpSchema = signUpSchemaBase
+	.extend({
+		confirm: z
+			.string({ required_error: 'Gib das Passwort nochmal ein!' })
+			.min(1, 'Gib das Passwort nochmal ein!'),
+	})
+	.refine(({ password, confirm }) => password === confirm, {
+		message: 'Passwörter stimmen nicht überein!',
+		path: ['confirm'],
+	});
 
 interface InputFieldData {
 	label: string;
-	name: 'email' | 'password';
+	name: 'email' | 'password' | 'confirm';
 	type: string;
 	placeholder: string;
 }
@@ -45,19 +47,28 @@ const inputFieldData: InputFieldData[] = [
 		type: 'password',
 		placeholder: "NICHT 'passwort123'",
 	},
+	{
+		label: 'Passwort bestätigen:',
+		name: 'confirm',
+		type: 'password',
+		placeholder: "auch NICHT 'drowssap'",
+	},
 ];
 
-export function SignInForm() {
-	const form = useForm<z.infer<typeof signInFormSchema>>({
-		resolver: zodResolver(signInFormSchema),
+export function SignUpForm() {
+	const { mutate } = useSignUp();
+
+	const form = useForm<z.infer<typeof signUpSchema>>({
+		resolver: zodResolver(signUpSchema),
 		defaultValues: {
 			email: '',
 			password: '',
+			confirm: '',
 		},
 	});
 
-	const onSubmit = ({}) => {
-		console.log(signInFormSchema);
+	const onSubmit = (values: z.infer<typeof signUpSchema>) => {
+		mutate({ json: values });
 	};
 
 	return (
@@ -87,7 +98,7 @@ export function SignInForm() {
 				))}
 				<div className="w-full pt-4">
 					<InteractiveHoverButton type="submit" className="w-full">
-						Anmelden
+						Registrieren
 					</InteractiveHoverButton>
 				</div>
 			</form>
