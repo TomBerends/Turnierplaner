@@ -62,21 +62,16 @@ export function SignUpForm() {
 	});
 
 	const email = useWatch({ control: form.control, name: 'email' });
-	const username = useWatch({ control: form.control, name: 'username' });
 
 	useEffect(() => {
-		const usernameFieldState = form.getFieldState('username');
-		if (
-			!(usernameFieldState.isTouched && !username) &&
-			!usernameFieldState.isDirty
-		) {
+		if (!form.getFieldState('username').isDirty) {
 			if (!email) {
 				form.setValue('username', '');
 			} else {
 				form.setValue('username', generateUsername(email));
 			}
 		}
-	});
+	}, [form, email]);
 
 	const onSubmit = (values: z.infer<typeof signUpSchema>) => {
 		mutate({ json: values });
@@ -170,7 +165,6 @@ export function SignUpForm() {
 						Registrieren
 					</InteractiveHoverButton>
 				</div>
-				<div></div>
 			</form>
 		</Form>
 	);
