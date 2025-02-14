@@ -71,7 +71,8 @@ export function SignUpForm() {
 				form.setValue('username', generateUsername(email));
 			}
 		}
-	}, [form, email]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [email]);
 
 	const onSubmit = (values: z.infer<typeof signUpSchema>) => {
 		mutate({ json: values });
