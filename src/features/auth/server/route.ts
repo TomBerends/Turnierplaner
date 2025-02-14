@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { signInSchema, signUpSchema } from '@/features/auth/schemas';
 import mongoose from 'mongoose';
-import User from '@/models//ts/user';
+import User from '@/models/user';
 
 const app = new Hono()
 	.post('/sign-in', zValidator('json', signInSchema), async (c) => {
