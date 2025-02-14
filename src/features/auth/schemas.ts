@@ -17,6 +17,14 @@ export const signUpSchema = z.object({
 		.trim()
 		.min(1, 'Gib deine E-Mail-Adresse ein!')
 		.email('Ungültige E-Mail-Adresse!'),
+	username: z
+		.string({ required_error: 'Gib einen Benutzernamen ein!' })
+		.trim()
+		.min(1, 'Gib einen Benutzernamen ein!')
+		.regex(
+			/^[\w-]+$/,
+			'Benutzername muss auch Buchstaben, Zahlen, Unterstrichen oder Bindestrichen bestehen!',
+		),
 	password: z
 		.string({ required_error: 'Gib ein Passwort ein!' })
 		.min(1, 'Gib ein Passwort ein!')
