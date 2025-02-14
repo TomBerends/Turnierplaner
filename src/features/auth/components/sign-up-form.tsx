@@ -62,7 +62,7 @@ export function SignUpForm() {
 	});
 
 	const email = useWatch({ control: form.control, name: 'email' });
-	const username = useWatch({ control: form.control, name: 'email' });
+	const username = useWatch({ control: form.control, name: 'username' });
 
 	useEffect(() => {
 		const usernameFieldState = form.getFieldState('username');
