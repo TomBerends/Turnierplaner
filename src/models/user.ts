@@ -35,7 +35,11 @@ const userSchema: Schema<IUser, UserModel, UserMethods, {}, UserVirtuals> =
 				lowercase: true,
 				trim: true,
 			},
-
+			username: {
+				type: String,
+				required: true,
+				trim: true,
+			},
 			firstName: {
 				type: String,
 				lowercase: true,

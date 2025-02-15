@@ -1,30 +1,11 @@
-import {
-	ResizableHandle,
-	ResizablePanel,
-	ResizablePanelGroup,
-} from '@/components/ui/resizable';
+import { redirect } from 'next/navigation';
 
 export default function DashboardPage() {
-	return (
-		<ResizablePanelGroup direction="horizontal" className="w-full h-full">
-			<ResizablePanel defaultSize={70}>
-				<ResizablePanelGroup direction="vertical">
-					<ResizablePanel
-						className="bg-primary-300"
-						defaultSize={75}
-					></ResizablePanel>
-					<ResizableHandle />
-					<ResizablePanel
-						className="bg-primary-400"
-						defaultSize={25}
-					></ResizablePanel>
-				</ResizablePanelGroup>
-			</ResizablePanel>
-			<ResizableHandle />
-			<ResizablePanel
-				className="bg-primary-500"
-				defaultSize={30}
-			></ResizablePanel>
-		</ResizablePanelGroup>
-	);
+	const tournaments: string[] = ['67ae967626ea3f4414db81d9'];
+
+	if (tournaments.length === 0) {
+		redirect('/dashboard/create');
+	} else {
+		redirect(`/dashboard/${tournaments[0]}`);
+	}
 }

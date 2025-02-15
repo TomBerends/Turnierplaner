@@ -19,11 +19,11 @@ const app = new Hono()
 		return c.json({ success: true });
 	})
 	.post('/sign-up', zValidator('json', signUpSchema), async (c) => {
-		const { email, password } = c.req.valid('json');
+		const { email, password, username } = c.req.valid('json');
 
 		await mongoose.connect(process.env.DB_URI!);
 
-		const user = new User({ email, username: 'username' });
+		const user = new User({ email, username });
 
 		user.setPassword(password);
 
