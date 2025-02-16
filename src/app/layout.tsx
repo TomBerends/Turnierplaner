@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/commons/app-sidebar';
+import { Footer } from '@/components/commons/footer';
 import { cookies } from 'next/headers';
 import { QueryProvider } from '@/components/commons/query-provider';
 
@@ -49,6 +50,7 @@ export default async function RootLayout({
 						</main>
 					</QueryProvider>
 				</SidebarProvider>
+				<Footer/>
 			</body>
 		</html>
 	);

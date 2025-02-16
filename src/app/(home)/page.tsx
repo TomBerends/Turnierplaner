@@ -1,4 +1,3 @@
-import { Footer } from '@/app/(home)/footer';
 import LoginBanner from './login-banner';
 
 export default function HomePage() {
@@ -8,7 +7,6 @@ export default function HomePage() {
 			<section className="sticky top-0 h-screen z-10">
 				<LoginBanner className="sticky top-0 z-30 shadow-lg bottom-0" />
 			</section>
-			<Footer />
 		</div>
 	);
 }
