@@ -15,7 +15,8 @@ import { Input } from '@/components/ui/input';
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
 import { signUpSchema as signUpSchemaBase } from '@/features/auth/schemas';
 import { useSignUp } from '@/features/auth/api/use-sign-up';
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 
 function generateUsername(email: string): string {
 	const match = email.match(/^([^@]+)/);
@@ -50,8 +51,10 @@ const signUpSchema = signUpSchemaBase
 
 export function SignUpForm() {
 	const { mutate } = useSignUp();
+	const [showPassword, setShowPassword] = useState(false);
+	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-	const { ...form } = useForm<z.infer<typeof signUpSchema>>({
+	const form = useForm<z.infer<typeof signUpSchema>>({
 		resolver: zodResolver(signUpSchema),
 		defaultValues: {
 			email: '',
@@ -71,8 +74,7 @@ export function SignUpForm() {
 				form.setValue('username', generateUsername(email));
 			}
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [email]);
+	}, [email, form]);
 
 	const onSubmit = (values: z.infer<typeof signUpSchema>) => {
 		mutate({ json: values });
@@ -93,7 +95,6 @@ export function SignUpForm() {
 								<Input
 									type="email"
 									placeholder="z.B.: maxi.musterfrau@gmail.com"
-									aria-required={true}
 									{...field}
 								/>
 							</FormControl>
@@ -113,7 +114,6 @@ export function SignUpForm() {
 								<Input
 									type="text"
 									placeholder="z.B.: maxi_musterfrau"
-									aria-required={false}
 									{...field}
 								/>
 							</FormControl>
@@ -130,12 +130,28 @@ export function SignUpForm() {
 								Passwort:
 							</FormLabel>
 							<FormControl>
-								<Input
-									type="password"
-									placeholder="NICHT 'passwort123'"
-									aria-required={true}
-									{...field}
-								/>
+								<div className="relative">
+									<Input
+										type={
+											showPassword ? 'text' : 'password'
+										}
+										placeholder="NICHT 'passwort123'"
+										{...field}
+									/>
+									<button
+										type="button"
+										onClick={() =>
+											setShowPassword(!showPassword)
+										}
+										className="absolute inset-y-0 right-3 flex items-center"
+									>
+										{showPassword ? (
+											<EyeOff size={20} />
+										) : (
+											<Eye size={20} />
+										)}
+									</button>
+								</div>
 							</FormControl>
 							<FormMessage />
 						</FormItem>
@@ -150,12 +166,32 @@ export function SignUpForm() {
 								Passwort bestätigen:
 							</FormLabel>
 							<FormControl>
-								<Input
-									type="password"
-									placeholder="auch NICHT 'drowssap'"
-									aria-required={true}
-									{...field}
-								/>
+								<div className="relative">
+									<Input
+										type={
+											showConfirmPassword
+												? 'text'
+												: 'password'
+										}
+										placeholder="auch NICHT 'drowssap'"
+										{...field}
+									/>
+									<button
+										type="button"
+										onClick={() =>
+											setShowConfirmPassword(
+												!showConfirmPassword,
+											)
+										}
+										className="absolute inset-y-0 right-3 flex items-center"
+									>
+										{showConfirmPassword ? (
+											<EyeOff size={20} />
+										) : (
+											<Eye size={20} />
+										)}
+									</button>
+								</div>
 							</FormControl>
 							<FormMessage />
 						</FormItem>

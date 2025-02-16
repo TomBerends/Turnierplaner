@@ -15,6 +15,8 @@ import { Input } from '@/components/ui/input';
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
 import { signInSchema } from '@/features/auth/schemas';
 import { useSignIn } from '@/features/auth/api/use-sign-in';
+import { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 
 interface InputFieldData {
 	label: string;
@@ -40,6 +42,7 @@ const inputFieldData: InputFieldData[] = [
 
 export function SignInForm() {
 	const { mutate } = useSignIn();
+	const [showPassword, setShowPassword] = useState(false);
 
 	const form = useForm<z.infer<typeof signInSchema>>({
 		resolver: zodResolver(signInSchema),
@@ -67,11 +70,35 @@ export function SignInForm() {
 									{label}
 								</FormLabel>
 								<FormControl>
-									<Input
-										type={type}
-										placeholder={placeholder}
-										{...field}
-									/>
+									<div className="relative">
+										<Input
+											type={
+												name === 'password' &&
+												showPassword
+													? 'text'
+													: type
+											}
+											placeholder={placeholder}
+											{...field}
+										/>
+										{name === 'password' && (
+											<button
+												type="button"
+												onClick={() =>
+													setShowPassword(
+														!showPassword,
+													)
+												}
+												className="absolute inset-y-0 right-3 flex items-center"
+											>
+												{showPassword ? (
+													<EyeOff size={20} />
+												) : (
+													<Eye size={20} />
+												)}
+											</button>
+										)}
+									</div>
 								</FormControl>
 								<FormMessage />
 							</FormItem>
