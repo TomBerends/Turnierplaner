@@ -20,19 +20,19 @@ export function Footer({
 
 			<div className="flex justify-center items-center space-x-4 text-sm z-50 relative">
 				<Button className="z-50" asChild>
-					<Link href="/Impressum">Impressum</Link>
+					<Link href="/impressum">Impressum</Link>
 				</Button>
 
 				<div className="h-9 w-[2px] bg-gray-300"></div>
 
 				<Button className="z-50" asChild>
-					<Link href="/Kontakt">Kontakt</Link>
+					<Link href="/kontakt">Kontakt</Link>
 				</Button>
 
 				<div className="h-9 w-[2px] bg-gray-300"></div>
 
 				<Button className="z-50" asChild>
-					<Link href="/Das sind wir!">Das sind wir!</Link>
+					<Link href="/das sind wir!">Das sind wir!</Link>
 				</Button>
 			</div>
 		</div>

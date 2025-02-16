@@ -10,6 +10,8 @@ import {
 	LucideProps,
 	Sparkles,
 	LayoutDashboard,
+	FileText,
+	PlusCircle,
 } from 'lucide-react';
 
 import {
@@ -74,8 +76,13 @@ const pages: PageData[] = [
 	},
 	{
 		title: 'Turnier erstellen',
-		icon: LayoutDashboard,
+		icon: PlusCircle,
 		href: '/turnier',
+	},
+	{
+		title: 'Impressum',
+		icon: FileText,
+		href: '/impressum',
 	},
 ];
 
