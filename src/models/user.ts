@@ -1,4 +1,11 @@
-import { Schema, Model, model, Types, HydratedDocument } from 'mongoose';
+import {
+	Schema,
+	Model,
+	models,
+	model,
+	Types,
+	HydratedDocument,
+} from 'mongoose';
 import { createSalt, createSaltedHash } from '@/lib/auth';
 
 interface IUser {
@@ -97,5 +104,6 @@ userSchema.virtual('fullName', function (this: UserDocument) {
 	return this.username;
 });
 
-const User: UserModel = model<IUser, UserModel>('User', userSchema);
+const User: UserModel =
+	models.User || model<IUser, UserModel>('User', userSchema);
 export default User;

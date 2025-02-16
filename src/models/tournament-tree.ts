@@ -1,4 +1,11 @@
-import { Schema, Model, model, Types, HydratedDocument } from 'mongoose';
+import {
+	Schema,
+	Model,
+	models,
+	model,
+	Types,
+	HydratedDocument,
+} from 'mongoose';
 
 interface ITournamentTree {
 	match?: Types.ObjectId;
@@ -26,8 +33,10 @@ const tournamentTreeSchema: Schema<ITournamentTree, TournamentTreeModel> =
 		},
 	});
 
-const TournamentTree: TournamentTreeModel = model<
-	ITournamentTree,
-	TournamentTreeModel
->('TournamentTree', tournamentTreeSchema);
+const TournamentTree: TournamentTreeModel =
+	models.TournamentTree ||
+	model<ITournamentTree, TournamentTreeModel>(
+		'TournamentTree',
+		tournamentTreeSchema,
+	);
 export default TournamentTree;

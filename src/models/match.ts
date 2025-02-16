@@ -1,4 +1,11 @@
-import { Schema, Model, model, Types, HydratedDocument } from 'mongoose';
+import {
+	Schema,
+	Model,
+	models,
+	model,
+	Types,
+	HydratedDocument,
+} from 'mongoose';
 
 interface IMatch {
 	participantA: Types.ObjectId;
@@ -60,5 +67,6 @@ matchSchema.virtual('winner', function (this: MatchDocument) {
 	return undefined;
 });
 
-const Match: MatchModel = model<IMatch, MatchModel>('Match', matchSchema);
+const Match: MatchModel =
+	models.Match || model<IMatch, MatchModel>('Match', matchSchema);
 export default Match;

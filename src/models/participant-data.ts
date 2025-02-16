@@ -1,4 +1,4 @@
-import { Schema, Model, model, HydratedDocument } from 'mongoose';
+import { Schema, Model, models, model, HydratedDocument } from 'mongoose';
 
 interface IParticipantData {
 	name: string;
@@ -21,8 +21,10 @@ const participantDataSchema: Schema<IParticipantData, ParticipantDataModel> =
 		},
 	});
 
-const ParticipantData: ParticipantDataModel = model<
-	IParticipantData,
-	ParticipantDataModel
->('ParticipantData', participantDataSchema);
+const ParticipantData: ParticipantDataModel =
+	models.ParticipantData ||
+	model<IParticipantData, ParticipantDataModel>(
+		'ParticipantData',
+		participantDataSchema,
+	);
 export default ParticipantData;

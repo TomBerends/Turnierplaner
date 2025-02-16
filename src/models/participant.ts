@@ -1,4 +1,11 @@
-import { Schema, Model, model, Types, HydratedDocument } from 'mongoose';
+import {
+	Schema,
+	Model,
+	models,
+	model,
+	Types,
+	HydratedDocument,
+} from 'mongoose';
 
 interface IParticipant {
 	user?: Types.ObjectId;
@@ -20,8 +27,7 @@ const participantSchema: Schema<IParticipant, ParticipantModel> = new Schema({
 	},
 });
 
-const Participant: ParticipantModel = model<IParticipant, ParticipantModel>(
-	'Participant',
-	participantSchema,
-);
+const Participant: ParticipantModel =
+	models.Participant ||
+	model<IParticipant, ParticipantModel>('Participant', participantSchema);
 export default Participant;

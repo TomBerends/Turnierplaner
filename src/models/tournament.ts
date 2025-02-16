@@ -1,4 +1,11 @@
-import { Schema, Model, model, Types, HydratedDocument } from 'mongoose';
+import {
+	Schema,
+	Model,
+	models,
+	model,
+	Types,
+	HydratedDocument,
+} from 'mongoose';
 
 enum ApplicationType {
 	ADMIN_ONLY = 'adminOnly',
@@ -58,8 +65,7 @@ const tournamentSchema: Schema<ITournament, TournamentModel> = new Schema(
 	},
 );
 
-const Tournament: TournamentModel = model<ITournament, TournamentModel>(
-	'Tournament',
-	tournamentSchema,
-);
+const Tournament: TournamentModel =
+	models.Tournament ||
+	model<ITournament, TournamentModel>('Tournament', tournamentSchema);
 export default Tournament;
