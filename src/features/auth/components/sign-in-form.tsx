@@ -14,7 +14,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/input';
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
 import { signInSchema } from '@/features/auth/schemas';
-import { useSignIn } from '@/features/auth/api/use-sign-in';
+import { useLogin } from '@/features/auth/api/use-login';
 import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
@@ -41,7 +41,7 @@ const inputFieldData: InputFieldData[] = [
 ];
 
 export function SignInForm() {
-	const { mutate } = useSignIn();
+	const { mutate: login } = useLogin();
 	const [showPassword, setShowPassword] = useState(false);
 
 	const form = useForm<z.infer<typeof signInSchema>>({
@@ -53,7 +53,7 @@ export function SignInForm() {
 	});
 
 	const onSubmit = (values: z.infer<typeof signInSchema>) => {
-		mutate({ json: values });
+		login({ json: values });
 	};
 
 	return (

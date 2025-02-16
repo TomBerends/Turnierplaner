@@ -14,8 +14,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/input';
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
 import { signUpSchema as signUpSchemaBase } from '@/features/auth/schemas';
-import { useSignUp } from '@/features/auth/api/use-sign-up';
-import { useState, useEffect } from 'react';
+import { useRegister } from '@/features/auth/api/use-register';
+import { useEffect, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
 function generateUsername(email: string): string {
@@ -50,11 +50,11 @@ const signUpSchema = signUpSchemaBase
 	});
 
 export function SignUpForm() {
-	const { mutate } = useSignUp();
+	const { mutate: register } = useRegister();
 	const [showPassword, setShowPassword] = useState(false);
-	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+	const [showConfirm, setShowConfirm] = useState(false);
 
-	const form = useForm<z.infer<typeof signUpSchema>>({
+	const { ...form } = useForm<z.infer<typeof signUpSchema>>({
 		resolver: zodResolver(signUpSchema),
 		defaultValues: {
 			email: '',
@@ -74,10 +74,11 @@ export function SignUpForm() {
 				form.setValue('username', generateUsername(email));
 			}
 		}
-	}, [email, form]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [email]);
 
 	const onSubmit = (values: z.infer<typeof signUpSchema>) => {
-		mutate({ json: values });
+		register({ json: values });
 	};
 
 	return (
@@ -95,6 +96,7 @@ export function SignUpForm() {
 								<Input
 									type="email"
 									placeholder="z.B.: maxi.musterfrau@gmail.com"
+									aria-required={true}
 									{...field}
 								/>
 							</FormControl>
@@ -114,6 +116,7 @@ export function SignUpForm() {
 								<Input
 									type="text"
 									placeholder="z.B.: maxi_musterfrau"
+									aria-required={false}
 									{...field}
 								/>
 							</FormControl>
@@ -168,24 +171,18 @@ export function SignUpForm() {
 							<FormControl>
 								<div className="relative">
 									<Input
-										type={
-											showConfirmPassword
-												? 'text'
-												: 'password'
-										}
+										type={showConfirm ? 'text' : 'password'}
 										placeholder="auch NICHT 'drowssap'"
 										{...field}
 									/>
 									<button
 										type="button"
 										onClick={() =>
-											setShowConfirmPassword(
-												!showConfirmPassword,
-											)
+											setShowConfirm(!showConfirm)
 										}
 										className="absolute inset-y-0 right-3 flex items-center"
 									>
-										{showConfirmPassword ? (
+										{showConfirm ? (
 											<EyeOff size={20} />
 										) : (
 											<Eye size={20} />
