@@ -10,15 +10,11 @@ const minDate = new Date(
 export const turnierSchema = z.object({
 	name: z.string().trim().min(1, 'Turniername ist erforderlich!'),
 
-	admins: z
-		.array(z.string().trim())
-		.min(1, 'Mindestens ein Admin ist erforderlich!'),
-
-	startDate: z
+	startDate: z.coerce
 		.date({ required_error: 'Gib das Startdatum ein!' })
 		.min(minDate, 'Das Datum muss in der Zukunft liegen!'),
 
-	endDate: z.date({ required_error: 'Gib das Enddatum ein!' }),
+	endDate: z.coerce.date({ required_error: 'Gib das Enddatum ein!' }),
 	// .refine
 
 	maxNumberOfParticipants: z

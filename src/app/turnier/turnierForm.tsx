@@ -24,7 +24,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from '@/components/ui/card';
-import { useRouter } from 'next/navigation';
 import { UseTournament } from '@/features/tournament/api/use-tournament';
 
 export function TurnierForm() {
@@ -34,7 +33,6 @@ export function TurnierForm() {
 		resolver: zodResolver(turnierSchema),
 		defaultValues: {
 			name: '',
-			admins: [''],
 			startDate: new Date(),
 			endDate: new Date(),
 			maxNumberOfParticipants: 2,
@@ -43,12 +41,9 @@ export function TurnierForm() {
 		},
 	});
 
-	const router = useRouter();
-
 	const onSubmit = (values: z.infer<typeof turnierSchema>) => {
 		console.log(values);
 		mutate({ json: values });
-		router.push('/dashboard'); // Navigiere nach dem Absenden zum Dashboard
 	};
 
 	return (
@@ -76,50 +71,6 @@ export function TurnierForm() {
 										<Input
 											{...field}
 											placeholder="Turniernamen eingeben"
-										/>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-
-						{/* Admins */}
-						<FormField
-							name="admins"
-							control={form.control}
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Admins</FormLabel>
-									<FormControl>
-										<Input
-											{...field}
-											placeholder="Admin-E-Mail eingeben"
-											onChange={(e) =>
-												field.onChange([e.target.value])
-											}
-										/>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-
-						{/* Maximale Teilnehmer */}
-						<FormField
-							name="maxNumberOfParticipants"
-							control={form.control}
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Maximale Teilnehmer</FormLabel>
-									<FormControl>
-										<Input
-											type="number"
-											{...field}
-											onChange={(e) =>
-												field.onChange(
-													Number(e.target.value),
-												)
-											}
 										/>
 									</FormControl>
 									<FormMessage />
@@ -216,6 +167,29 @@ export function TurnierForm() {
 												Freier Link
 											</option>
 										</select>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						{/* Maximale Teilnehmer */}
+						<FormField
+							name="maxNumberOfParticipants"
+							control={form.control}
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Maximale Teilnehmer</FormLabel>
+									<FormControl>
+										<Input
+											type="number"
+											{...field}
+											onChange={(e) =>
+												field.onChange(
+													Number(e.target.value),
+												)
+											}
+										/>
 									</FormControl>
 									<FormMessage />
 								</FormItem>
