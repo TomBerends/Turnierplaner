@@ -27,8 +27,9 @@ export const tournamentRegistrationSchema = z.object({
 	name: z
 		.string({ required_error: 'Gib deinen vollen Namen ein!' })
 		.trim()
-		.min(1, 'Gib deinen vollen Namen ein!'),
-	lk: z
+		.min(1, 'Gib deinen vollen Namen ein!')
+		.optional(),
+	lk: z.coerce
 		.number()
 		.int('Gib bitte eine Nummer ein!')
 		.min(1, 'Gib deine Leistungsklasse ein!')

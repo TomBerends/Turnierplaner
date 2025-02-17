@@ -15,6 +15,7 @@ interface IUser {
 	lastName?: string;
 	avatarSrc?: string;
 	avatarData?: Types.Buffer;
+	lk?: number;
 	hash: string;
 	salt: string;
 }
@@ -64,6 +65,9 @@ const userSchema: Schema<IUser, UserModel, UserMethods, {}, UserVirtuals> =
 			avatarData: {
 				data: Buffer,
 				contentType: String,
+			},
+			lk: {
+				type: Number,
 			},
 			hash: {
 				type: String,

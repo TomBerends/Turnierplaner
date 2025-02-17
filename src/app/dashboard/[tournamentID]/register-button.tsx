@@ -1,0 +1,32 @@
+'use client';
+import { Button } from '@/components/ui/button';
+import { useRegisterForTournament } from '@/features/tournament/api/use-register-for-tournament';
+import Link from 'next/link';
+
+export function RegisterButton({
+	sessionToken,
+	tournamentID,
+}: {
+	sessionToken: string | null;
+	tournamentID: string;
+}) {
+	const { mutate: registerForTournament } = useRegisterForTournament();
+	if (sessionToken) {
+		return (
+			<Button
+				onClick={() => {
+					registerForTournament({ json: {} });
+				}}
+			>
+				Anmelden
+			</Button>
+		);
+	} else
+		return (
+			<Button asChild>
+				<Link href={`/dashboard/${tournamentID}/register`}>
+					Anmelden
+				</Link>
+			</Button>
+		);
+}
