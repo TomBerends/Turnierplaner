@@ -1,4 +1,3 @@
-import { Footer } from '@/app/(home)/footer';
 import LoginBanner from './login-banner';
 import { getUser } from '@/features/auth/actions';
 import { UserDocument } from '@/models/user';
@@ -30,7 +29,6 @@ export default async function HomePage() {
 					<LoginBanner className="sticky top-0 z-30 shadow-lg bottom-0" />
 				)}
 			</section>
-			<Footer className="z-10" />
 		</div>
 	);
 }
