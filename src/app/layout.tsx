@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
-import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/commons/app-sidebar';
+import { SidebarProvider } from '@/components/ui/sidebar';
 import { Footer } from '@/components/commons/footer';
+import { Header } from '@/components/commons/header';
 import { cookies } from 'next/headers';
 import { QueryProvider } from '@/components/commons/query-provider';
 
@@ -41,16 +41,13 @@ export default async function RootLayout({
 			<body
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
+				<Header />
 				<SidebarProvider defaultOpen={defaultOpen}>
-					<AppSidebar />
 					<QueryProvider>
-						<main className="relative w-full">
-							<SidebarTrigger className="absolute top-6 left-6 z-40 text-primary-500 hover:text-primary-500 bg-white hover:bg-gray-300 shadow-lg" />
-							{children}
-						</main>
+						<main className="relative w-full">{children}</main>
 					</QueryProvider>
 				</SidebarProvider>
-				<Footer/>
+				<Footer />
 			</body>
 		</html>
 	);
