@@ -1,9 +1,9 @@
-import { TurnierForm } from '@/app/turnier/turnierForm';
+import { TournamentForm } from '@/features/tournament/components/tournament-form';
 
-export default function HomePage() {
+export default function TournamentCreationPage() {
 	return (
 		<div className="h-screen flex justify-center items-center">
-			<TurnierForm />
+			<TournamentForm />
 		</div>
 	);
 }

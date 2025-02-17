@@ -7,24 +7,31 @@ const minDate = new Date(
 	today.getDate(),
 );
 
-export const turnierSchema = z.object({
+export const tournamentCreationSchema = z.object({
 	name: z.string().trim().min(1, 'Turniername ist erforderlich!'),
-
 	startDate: z.coerce
 		.date({ required_error: 'Gib das Startdatum ein!' })
 		.min(minDate, 'Das Datum muss in der Zukunft liegen!'),
-
 	endDate: z.coerce.date({ required_error: 'Gib das Enddatum ein!' }),
-	// .refine
-
-	maxNumberOfParticipants: z
+	maxNumberOfParticipants: z.coerce
 		.number({ required_error: 'Gib die maximale Teilnehmeranzahl an!' })
-		.min(2, 'Mindestens 2 Teilnehmer!')
-		.int('Gib bitte eine ganze Zahl ein!'),
-
-	requirePlayerLicense: z.boolean().default(false),
-
+		.int('Gib bitte eine ganze Zahl ein!')
+		.min(2, 'Mindestens 2 Teilnehmer!'),
+	requirePlayerLicense: z.coerce.boolean(),
 	applicationType: z.enum(['adminOnly', 'linkRequest', 'link'], {
 		required_error: 'Wähle eine Bewerbungsart!',
 	}),
+});
+
+export const tournamentRegistrationSchema = z.object({
+	name: z
+		.string({ required_error: 'Gib deinen vollen Namen ein!' })
+		.trim()
+		.min(1, 'Gib deinen vollen Namen ein!'),
+	lk: z
+		.number()
+		.int('Gib bitte eine Nummer ein!')
+		.min(1, 'Gib deine Leistungsklasse ein!')
+		.max(25, 'Bitte trage eine gültige Leistungsklasse ein!')
+		.optional(),
 });

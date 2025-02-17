@@ -3,9 +3,6 @@
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-
-import { turnierSchema } from '@/features/tournament/schemas';
-
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Datepicker } from '@/components/commons/datepicker';
@@ -24,13 +21,21 @@ import {
 	CardHeader,
 	CardTitle,
 } from '@/components/ui/card';
-import { UseTournament } from '@/features/tournament/api/use-tournament';
+import { useCreateTournament } from '@/features/tournament/api/use-create-tournament';
+import { tournamentCreationSchema } from '@/features/tournament/schemas';
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from '@/components/ui/select';
 
-export function TurnierForm() {
-	const { mutate } = UseTournament();
+export function TournamentForm() {
+	const { mutate: createTournament } = useCreateTournament();
 
-	const form = useForm<z.infer<typeof turnierSchema>>({
-		resolver: zodResolver(turnierSchema),
+	const form = useForm<z.infer<typeof tournamentCreationSchema>>({
+		resolver: zodResolver(tournamentCreationSchema),
 		defaultValues: {
 			name: '',
 			startDate: new Date(),
@@ -41,9 +46,8 @@ export function TurnierForm() {
 		},
 	});
 
-	const onSubmit = (values: z.infer<typeof turnierSchema>) => {
-		console.log(values);
-		mutate({ json: values });
+	const onSubmit = (values: z.infer<typeof tournamentCreationSchema>) => {
+		createTournament({ json: values });
 	};
 
 	return (
@@ -60,7 +64,6 @@ export function TurnierForm() {
 						onSubmit={form.handleSubmit(onSubmit)}
 						className="grid grid-cols-2 gap-4"
 					>
-						{/* Turniername */}
 						<FormField
 							name="name"
 							control={form.control}
@@ -77,8 +80,6 @@ export function TurnierForm() {
 								</FormItem>
 							)}
 						/>
-
-						{/* Startdatum */}
 						<Controller
 							name="startDate"
 							control={form.control}
@@ -95,8 +96,6 @@ export function TurnierForm() {
 								</FormItem>
 							)}
 						/>
-
-						{/* Enddatum */}
 						<Controller
 							name="endDate"
 							control={form.control}
@@ -113,8 +112,6 @@ export function TurnierForm() {
 								</FormItem>
 							)}
 						/>
-
-						{/* Turnierlizenz */}
 						<FormField
 							name="requirePlayerLicense"
 							control={form.control}
@@ -123,57 +120,64 @@ export function TurnierForm() {
 									<FormLabel>
 										Spielerlizenz erforderlich?
 									</FormLabel>
-									<FormControl>
-										<select
-											{...field}
-											className="border rounded px-3 py-2 w-full bg-white text-black"
-											value={
-												field.value ? 'true' : 'false'
-											} // Setzt den Wert als String 'true' oder 'false'
-											onChange={(e) =>
-												field.onChange(
-													e.target.value === 'true',
-												)
-											} // Umwandlung in Boolean
-										>
-											<option value="true">Ja</option>
-											<option value="false">Nein</option>
-										</select>
-									</FormControl>
+									<Select
+										onValueChange={field.onChange}
+										defaultValue={
+											field.value ? 'true' : 'false'
+										}
+										{...field}
+										value={field.value ? 'true' : 'false'}
+									>
+										<FormControl>
+											<SelectTrigger>
+												<SelectValue placeholder="Wähle Ja/Nein aus" />
+											</SelectTrigger>
+										</FormControl>
+										<SelectContent>
+											<SelectItem value="true">
+												Ja
+											</SelectItem>
+											<SelectItem value="false">
+												Nein
+											</SelectItem>
+										</SelectContent>
+									</Select>
 									<FormMessage />
 								</FormItem>
 							)}
 						/>
-
-						{/* Bewerbungsart */}
 						<FormField
 							name="applicationType"
 							control={form.control}
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel>Bewerbungsart</FormLabel>
-									<FormControl>
-										<select
-											{...field}
-											className="border rounded px-3 py-2 w-full bg-white text-black"
-										>
-											<option value="adminOnly">
+									<Select
+										onValueChange={field.onChange}
+										defaultValue={field.value}
+										{...field}
+									>
+										<FormControl>
+											<SelectTrigger>
+												<SelectValue placeholder="Wähle eine Bewerbungsart aus" />
+											</SelectTrigger>
+										</FormControl>
+										<SelectContent>
+											<SelectItem value="adminOnly">
 												Nur Admin
-											</option>
-											<option value="linkRequest">
-												Link mit Anfrage
-											</option>
-											<option value="link">
-												Freier Link
-											</option>
-										</select>
-									</FormControl>
+											</SelectItem>
+											<SelectItem value="linkRequest">
+												Beantragung durch Link
+											</SelectItem>
+											<SelectItem value="link">
+												Registrierung durch Link
+											</SelectItem>
+										</SelectContent>
+									</Select>
 									<FormMessage />
 								</FormItem>
 							)}
 						/>
-
-						{/* Maximale Teilnehmer */}
 						<FormField
 							name="maxNumberOfParticipants"
 							control={form.control}
@@ -181,22 +185,12 @@ export function TurnierForm() {
 								<FormItem>
 									<FormLabel>Maximale Teilnehmer</FormLabel>
 									<FormControl>
-										<Input
-											type="number"
-											{...field}
-											onChange={(e) =>
-												field.onChange(
-													Number(e.target.value),
-												)
-											}
-										/>
+										<Input type="number" {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
 							)}
 						/>
-
-						{/* Button */}
 						<div className="col-span-2">
 							<Button type="submit" className="w-full mt-4">
 								Turnier erstellen
