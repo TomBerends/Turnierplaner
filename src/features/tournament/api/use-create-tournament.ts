@@ -16,9 +16,10 @@ export function useCreateTournament() {
 			});
 			return await response.json();
 		},
-		onSuccess: (data) => {
-			if (data.success) {
-				router.push('/dashboard');
+		onSuccess: (response) => {
+			if (response.success) {
+				const { _id: tournamentID } = response.data;
+				router.push(`/dashboard/${tournamentID}`);
 			}
 		},
 	});

@@ -19,19 +19,19 @@ export function Footer({
 			<Separator className="my-5 border-gray-500 dark:border-gray-500 pointer-events-none" />
 
 			<div className="flex justify-center items-center space-x-4 text-sm z-50 relative">
-				<Button className="z-50" asChild>
+				<Button asChild>
 					<Link href="/impressum">Impressum</Link>
 				</Button>
 
 				<div className="h-9 w-[2px] bg-gray-300"></div>
 
-				<Button className="z-50" asChild>
+				<Button asChild>
 					<Link href="/kontakt">Kontakt</Link>
 				</Button>
 
 				<div className="h-9 w-[2px] bg-gray-300"></div>
 
-				<Button className="z-50" asChild>
+				<Button asChild>
 					<Link href="/das sind wir!">Das sind wir!</Link>
 				</Button>
 			</div>

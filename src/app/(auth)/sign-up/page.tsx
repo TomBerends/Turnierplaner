@@ -8,8 +8,15 @@ import {
 import { SignUpForm } from '@/features/auth/components/sign-up-form';
 import { Separator } from '@/components/ui/separator';
 import { AnimatedLink } from '@/components/commons/animated-link';
+import { getSessionToken } from '@/features/auth/actions';
+import { redirect } from 'next/navigation';
 
-export default function SignUpPage() {
+export default async function SignUpPage() {
+	const session = await getSessionToken();
+	if (session) {
+		redirect('/');
+	}
+
 	return (
 		<Card variant="fancy">
 			<CardHeader className="items-center">
