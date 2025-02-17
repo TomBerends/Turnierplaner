@@ -12,7 +12,9 @@ type RequestType = InferRequestType<
 export function useSelfApplication() {
 	return useMutation<ResponseType, Error, RequestType>({
 		mutationFn: async ({ json }) => {
-			const response = await client.api.tournamentregistration['self-application']['$post']({
+			const response = await client.api.tournamentregistration[
+				'self-application'
+			]['$post']({
 				json,
 			});
 			return await response.json();

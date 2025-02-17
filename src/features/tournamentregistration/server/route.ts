@@ -5,21 +5,24 @@ import mongoose from 'mongoose';
 import ParticipantData from '@/models/participant-data';
 import Participant from '@/models/participant';
 
-const app = new Hono()
-.post('/self-application', zValidator('json', participantDataSchema), async (c) => {
-    const { name, lk } = c.req.valid('json');
+const app = new Hono().post(
+	'/self-application',
+	zValidator('json', participantDataSchema),
+	async (c) => {
+		const { name, lk } = c.req.valid('json');
 
-    await mongoose.connect(process.env.DB_URI!);
+		await mongoose.connect(process.env.DB_URI!);
 
-    const participantData = new ParticipantData({ name, lk });
+		const participantData = new ParticipantData({ name, lk });
 
-    await participantData.save();
+		await participantData.save();
 
-    const participant = new Participant({ data: participantData._id});
+		const participant = new Participant({ data: participantData._id });
 
-    await participant.save();
+		await participant.save();
 
-    return c.json({ success: true });
-});
+		return c.json({ success: true });
+	},
+);
 
 export default app;
