@@ -18,8 +18,10 @@ interface ITournament {
 	admins: Types.ObjectId[];
 	startDate?: Date;
 	endDate?: Date;
+	city: string;
+	postalCode: number;
+	street: string;
 	maxNumberOfParticipants?: number;
-	requirePlayerLicense: boolean;
 	applicationType: ApplicationType;
 }
 
@@ -48,10 +50,14 @@ const tournamentSchema: Schema<ITournament, TournamentModel> = new Schema(
 		maxNumberOfParticipants: {
 			type: Number,
 		},
-		requirePlayerLicense: {
-			type: Boolean,
-			default: false,
-			required: true,
+		city: {
+			type: String,
+		},
+		postalCode: {
+			type: Number,
+		},
+		street: {
+			type: String,
 		},
 		applicationType: {
 			type: String,

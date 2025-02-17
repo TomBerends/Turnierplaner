@@ -17,7 +17,9 @@ export const tournamentCreationSchema = z.object({
 		.number({ required_error: 'Gib die maximale Teilnehmeranzahl an!' })
 		.int('Gib bitte eine ganze Zahl ein!')
 		.min(2, 'Mindestens 2 Teilnehmer!'),
-	requirePlayerLicense: z.coerce.boolean(),
+	city: z.string().trim().min(1, 'Ort ist erforderlich!'),
+	postalCode: z.string().trim().min(4, 'PLZ ist erforderlich!'),
+	street: z.string().trim().min(1, 'Strasse erforderlich!'),
 	applicationType: z.enum(['adminOnly', 'linkRequest', 'link'], {
 		required_error: 'Wähle eine Bewerbungsart!',
 	}),

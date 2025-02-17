@@ -41,8 +41,10 @@ export function TournamentForm() {
 			startDate: new Date(),
 			endDate: new Date(),
 			maxNumberOfParticipants: 2,
-			requirePlayerLicense: false,
 			applicationType: 'adminOnly',
+			city: '',
+			postalCode: '',
+			street: '',
 		},
 	});
 
@@ -113,40 +115,6 @@ export function TournamentForm() {
 							)}
 						/>
 						<FormField
-							name="requirePlayerLicense"
-							control={form.control}
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>
-										Spielerlizenz erforderlich?
-									</FormLabel>
-									<Select
-										onValueChange={field.onChange}
-										defaultValue={
-											field.value ? 'true' : 'false'
-										}
-										{...field}
-										value={field.value ? 'true' : 'false'}
-									>
-										<FormControl>
-											<SelectTrigger>
-												<SelectValue placeholder="Wähle Ja/Nein aus" />
-											</SelectTrigger>
-										</FormControl>
-										<SelectContent>
-											<SelectItem value="true">
-												Ja
-											</SelectItem>
-											<SelectItem value="false">
-												Nein
-											</SelectItem>
-										</SelectContent>
-									</Select>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-						<FormField
 							name="applicationType"
 							control={form.control}
 							render={({ field }) => (
@@ -186,6 +154,54 @@ export function TournamentForm() {
 									<FormLabel>Maximale Teilnehmer</FormLabel>
 									<FormControl>
 										<Input type="number" {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							name="street"
+							control={form.control}
+							render={({ field }) => (
+								<FormItem className="col-span-2">
+									<FormLabel>Straße</FormLabel>
+									<FormControl>
+										<Input
+											{...field}
+											placeholder="Straße eingeben"
+										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							name="postalCode"
+							control={form.control}
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>PLZ</FormLabel>
+									<FormControl>
+										<Input
+											{...field}
+											placeholder="Postleitzahl eingeben"
+										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							name="city"
+							control={form.control}
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Ort</FormLabel>
+									<FormControl>
+										<Input
+											{...field}
+											placeholder="Ort eingeben"
+										/>
 									</FormControl>
 									<FormMessage />
 								</FormItem>

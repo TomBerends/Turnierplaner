@@ -23,7 +23,9 @@ const app = new Hono()
 				startDate,
 				endDate,
 				maxNumberOfParticipants,
-				requirePlayerLicense,
+				city,
+				postalCode,
+				street,
 				applicationType,
 			} = c.req.valid('json');
 			const admin = c.get('user');
@@ -36,7 +38,9 @@ const app = new Hono()
 				startDate,
 				endDate,
 				maxNumberOfParticipants,
-				requirePlayerLicense,
+				city,
+				postalCode,
+				street,
 				applicationType,
 			});
 			await tournament.save();
