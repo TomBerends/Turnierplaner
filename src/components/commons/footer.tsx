@@ -58,7 +58,7 @@ export function Footer() {
 								</li>
 								<li>
 									<Link
-										href="#"
+										href="/privacy"
 										className="hover:text-primary-300"
 									>
 										Datenschutzerklärung
@@ -66,10 +66,10 @@ export function Footer() {
 								</li>
 								<li>
 									<Link
-										href="#"
+										href="/termsofservice"
 										className="hover:text-primary-300"
 									>
-										Kontakt
+										Nutzungsbedingungen
 									</Link>
 								</li>
 							</ul>

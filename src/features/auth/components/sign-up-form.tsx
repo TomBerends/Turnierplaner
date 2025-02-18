@@ -17,6 +17,7 @@ import { signUpSchema as signUpSchemaBase } from '@/features/auth/schemas';
 import { useRegister } from '@/features/auth/api/use-register';
 import { useEffect, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
 
 function generateUsername(email: string): string {
 	const match = email.match(/^([^@]+)/);
@@ -36,6 +37,9 @@ const signUpSchema = signUpSchemaBase
 		confirm: z
 			.string({ required_error: 'Gib das Passwort nochmal ein!' })
 			.min(1, 'Gib das Passwort nochmal ein!'),
+		acceptToS: z.boolean({
+			required_error: 'Du musst die Nutzungsbedingungen annehmen!',
+		}),
 	})
 	.transform(({ email, username, ...fields }) => {
 		return {
@@ -47,6 +51,10 @@ const signUpSchema = signUpSchemaBase
 	.refine(({ password, confirm }) => password === confirm, {
 		message: 'Passwörter stimmen nicht überein!',
 		path: ['confirm'],
+	})
+	.refine(({ acceptToS }) => acceptToS, {
+		message: 'Du musst die Nutzungsbedingungen annehmen!',
+		path: ['acceptToS'],
 	});
 
 export function SignUpForm() {
@@ -61,6 +69,7 @@ export function SignUpForm() {
 			username: '',
 			password: '',
 			confirm: '',
+			acceptToS: false,
 		},
 	});
 
@@ -191,6 +200,28 @@ export function SignUpForm() {
 								</div>
 							</FormControl>
 							<FormMessage />
+						</FormItem>
+					)}
+				/>
+				<FormField
+					name="acceptToS"
+					control={form.control}
+					render={({ field }) => (
+						<FormItem className="flex flex-row items-start space-x-3 space-y-0 mx-2">
+							<FormControl>
+								<Checkbox
+									className="mt-1 mr-1"
+									checked={field.value}
+									onCheckedChange={field.onChange}
+								/>
+							</FormControl>
+							<div className="space-y-1 leading-none">
+								<FormLabel>
+									Mit der Registrierung stimme ich den
+									Nutzungsbedingungen zu.
+								</FormLabel>
+								<FormMessage />
+							</div>
 						</FormItem>
 					)}
 				/>
