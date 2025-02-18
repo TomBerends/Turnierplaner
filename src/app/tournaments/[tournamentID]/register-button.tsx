@@ -24,7 +24,7 @@ export function RegisterButton({
 	} else
 		return (
 			<Button asChild>
-				<Link href={`/dashboard/${tournamentID}/register`}>
+				<Link href={`/tournaments/${tournamentID}/register`}>
 					Anmelden
 				</Link>
 			</Button>

@@ -27,7 +27,7 @@ export function Header() {
 								Dashboard
 							</Link>
 							<Link
-								href="/turnier"
+								href="/dashboard/tournaments"
 								className="text-primary-foreground hover:text-primary-400"
 							>
 								Turniere

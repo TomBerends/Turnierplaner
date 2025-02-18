@@ -1,4 +1,3 @@
-import { TournamentCmd } from '@/app/(home)/tournamentCmd';
 import { getUser } from '@/features/auth/actions';
 import { UserDocument } from '@/models/user';
 
@@ -6,7 +5,7 @@ export default async function HomePage() {
 	const user: UserDocument | null = await getUser();
 
 	return (
-		<div className="relative bg-primary-600">
+		<div className="relative bg-primary-600 text-primary-foreground">
 			<div className="absolute bottom-0 left-0 w-full">
 				<svg
 					viewBox="0 0 224 12"
@@ -19,32 +18,24 @@ export default async function HomePage() {
 			</div>
 			<div className="mx-auto px-4 py-4 sm:max-w-xl md:max-w-full md:px-24 lg:max-w-screen-xl lg:px-8 lg:py-8">
 				<div className="relative max-w-2xl sm:mx-auto sm:max-w-xl sm:text-center md:max-w-2xl">
-					<div className="justify-items-center align-middle sticky top-0">
+					<div className="justify-items-center align-middle">
 						{user && (
 							<div className="text-6xl font-extrabold w-full text-center pb-8">
-								<span className="text-primary-foreground">
-									Hallo{' '}
-								</span>
+								<span>Hallo </span>
 								<span className="text-primary-300">
 									{user.username}
 								</span>
-
-								<span className="text-primary-foreground">
-									!
-								</span>
+								<span>!</span>
 							</div>
 						)}
 					</div>
-					<h2 className="mb-6 text-center font-sans text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl sm:leading-none">
+					<h2 className="mb-6 text-center font-sans text-3xl font-bold tracking-tight sm:text-4xl sm:leading-none">
 						Turniere schnell und einfach erstellen!
 					</h2>
-					<p className="mb-8 text-center text-base text-primary-foreground md:text-lg">
+					<p className="mb-8 text-center text-base md:text-lg">
 						Wenn du Turniere erstellen und verwalten willst bist du
 						hier genau richtig!
 					</p>
-					<div className="bg-white shadow-lg rounded-lg p-4 w-3/4 md:w-1/2 lg:w-1/3 text-center z-20">
-						<TournamentCmd />
-					</div>
 				</div>
 			</div>
 		</div>
