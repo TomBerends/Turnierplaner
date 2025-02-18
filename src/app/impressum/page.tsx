@@ -28,7 +28,13 @@ export default function Impressum() {
 				<h2 style={{ color: '#444', fontSize: '1.5em' }}>
 					Kontaktdaten:
 				</h2>
-				<p style={{ fontSize: '1.1em', lineHeight: '1.6' }}>
+				<p
+					style={{
+						color: '#444',
+						fontSize: '1.1em',
+						lineHeight: '1.6',
+					}}
+				>
 					Berufsakademie für IT & Wirtschaft Oldenburg in Trägerschaft
 					des
 					<br />
@@ -51,7 +57,13 @@ export default function Impressum() {
 				<h2 style={{ color: '#444', fontSize: '1.5em' }}>
 					Vertretungsberechtigter Vorstand:
 				</h2>
-				<p style={{ fontSize: '1.1em', lineHeight: '1.6' }}>
+				<p
+					style={{
+						color: '#444',
+						fontSize: '1.1em',
+						lineHeight: '1.6',
+					}}
+				>
 					Masen Al Bayati
 				</p>
 			</div>
@@ -60,7 +72,13 @@ export default function Impressum() {
 				<h2 style={{ color: '#444', fontSize: '1.5em' }}>
 					Registergericht:
 				</h2>
-				<p style={{ fontSize: '1.1em', lineHeight: '1.6' }}>
+				<p
+					style={{
+						color: '#444',
+						fontSize: '1.1em',
+						lineHeight: '1.6',
+					}}
+				>
 					Amtsgericht Oldenburg
 				</p>
 			</div>
@@ -69,7 +87,13 @@ export default function Impressum() {
 				<h2 style={{ color: '#444', fontSize: '1.5em' }}>
 					Verantwortlich im Sinne der Presse:
 				</h2>
-				<p style={{ fontSize: '1.1em', lineHeight: '1.6' }}>
+				<p
+					style={{
+						color: '#444',
+						fontSize: '1.1em',
+						lineHeight: '1.6',
+					}}
+				>
 					Masen Al Bayati
 					<br />
 					IBS IT & Business School Oldenburg e. V.
