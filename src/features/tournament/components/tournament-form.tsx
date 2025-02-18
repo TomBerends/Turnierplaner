@@ -121,13 +121,18 @@ export function TournamentForm() {
 								<FormItem>
 									<FormLabel>Bewerbungsart</FormLabel>
 									<Select
-										onValueChange={field.onChange}
+										name={field.name}
 										defaultValue={field.value}
-										{...field}
+										value={field.value}
+										onValueChange={field.onChange}
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Wähle eine Bewerbungsart aus" />
+												<SelectValue
+													onBlur={field.onBlur}
+													ref={field.ref}
+													placeholder="Wähle eine Bewerbungsart aus"
+												/>
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
