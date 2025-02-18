@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
-import { SidebarProvider } from '@/components/ui/sidebar';
 import { Footer } from '@/components/commons/footer';
 import { Header } from '@/components/commons/header';
-import { cookies } from 'next/headers';
 import { QueryProvider } from '@/components/commons/query-provider';
 
 const geistSans = localFont({
@@ -33,20 +31,17 @@ export default async function RootLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	const cookieStore = await cookies();
-	const defaultOpen = cookieStore.get('sidebar_state')?.value === 'true';
-
 	return (
 		<html lang="de-DE">
 			<body
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
 				<Header />
-				<SidebarProvider defaultOpen={defaultOpen}>
-					<QueryProvider>
-						<main className="relative w-full">{children}</main>
-					</QueryProvider>
-				</SidebarProvider>
+				<QueryProvider>
+					<main className="relative w-full min-h-screen">
+						{children}
+					</main>
+				</QueryProvider>
 				<Footer />
 			</body>
 		</html>
