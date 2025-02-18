@@ -4,6 +4,7 @@ import './globals.css';
 import { Footer } from '@/components/commons/footer';
 import { Header } from '@/components/commons/header';
 import { QueryProvider } from '@/components/commons/query-provider';
+import { ReactNode } from 'react';
 
 const geistSans = localFont({
 	src: './fonts/GeistVF.woff',
@@ -29,7 +30,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({
 	children,
 }: Readonly<{
-	children: React.ReactNode;
+	children: ReactNode;
 }>) {
 	return (
 		<html lang="de-DE">

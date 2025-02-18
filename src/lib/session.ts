@@ -1,7 +1,10 @@
 import 'server-only';
 
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
-import { AUTH_COOKIE } from '@/features/auth/constants';
+import {
+	AUTH_COOKIE,
+	SESSION_EXPIRATION_TIME_SECONDS,
+} from '@/features/auth/constants';
 import { Context } from 'hono';
 import { sign, verify } from 'hono/jwt';
 import { SignatureAlgorithm } from 'hono/utils/jwt/jwa';
@@ -27,7 +30,7 @@ export async function setSessionCookie(c: Context, token: string) {
 		httpOnly: true,
 		secure: true,
 		sameSite: 'strict',
-		maxAge: 60 * 60 * 24 * 7,
+		maxAge: SESSION_EXPIRATION_TIME_SECONDS,
 	});
 }
 

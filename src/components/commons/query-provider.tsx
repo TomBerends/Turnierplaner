@@ -5,6 +5,7 @@ import {
 	QueryClient,
 	QueryClientProvider,
 } from '@tanstack/react-query';
+import { ReactNode } from 'react';
 
 function makeQueryClient() {
 	return new QueryClient({
@@ -28,7 +29,7 @@ function getQueryClient() {
 }
 
 interface QueryProviderProps {
-	children: React.ReactNode;
+	children: ReactNode;
 }
 
 export function QueryProvider({ children }: QueryProviderProps) {

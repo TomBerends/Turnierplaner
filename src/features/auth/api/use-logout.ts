@@ -12,8 +12,8 @@ export function useLogout() {
 			const response = await client.api.auth.logout.$post();
 			return await response.json();
 		},
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['session'] });
+		onSuccess: async () => {
+			await queryClient.invalidateQueries({ queryKey: ['session'] });
 		},
 	});
 }
