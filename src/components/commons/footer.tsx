@@ -48,7 +48,7 @@ export function Footer() {
 								</li>
 								<li>
 									<a
-										href="http://localhost:3000/impressum"
+										href="/impressum"
 										className="hover:text-primary-300"
 									>
 										Impressum
