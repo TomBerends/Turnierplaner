@@ -19,11 +19,19 @@ import {
 	CardHeader,
 	CardTitle,
 } from '@/components/ui/card';
-import { tournamentRegistrationSchema } from '@/features/tournament/schemas';
+import { tournamentRegistrationSchema as tournamentRegistrationSchemaBase } from '@/features/tournament/schemas';
 import { useForm } from 'react-hook-form';
 import { useRegisterForTournament } from '../api/use-register-for-tournament';
 
-export function TournamentRegistrationForm() {
+const tournamentRegistrationSchema = tournamentRegistrationSchemaBase.omit({
+	tournamentID: true,
+});
+
+export function TournamentRegistrationForm({
+	tournamentID,
+}: {
+	tournamentID: string;
+}) {
 	const { mutate: registerForTournament } = useRegisterForTournament();
 
 	const form = useForm<z.infer<typeof tournamentRegistrationSchema>>({
@@ -35,7 +43,12 @@ export function TournamentRegistrationForm() {
 	});
 
 	const onSubmit = (values: z.infer<typeof tournamentRegistrationSchema>) => {
-		registerForTournament({ json: values });
+		registerForTournament({
+			json: {
+				tournamentID,
+				...values,
+			},
+		});
 	};
 
 	return (

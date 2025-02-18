@@ -15,7 +15,7 @@ export function RegisterButton({
 		return (
 			<Button
 				onClick={() => {
-					registerForTournament({ json: {} });
+					registerForTournament({ json: { tournamentID } });
 				}}
 			>
 				Anmelden

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import mongoose from 'mongoose';
 
 const today = new Date();
 const minDate = new Date(
@@ -26,6 +27,9 @@ export const tournamentCreationSchema = z.object({
 });
 
 export const tournamentRegistrationSchema = z.object({
+	tournamentID: z
+		.string({ required_error: 'Turnier-ID fehlt!' })
+		.refine((val) => mongoose.Types.ObjectId.isValid(val)),
 	name: z
 		.string({ required_error: 'Gib deinen vollen Namen ein!' })
 		.trim()

@@ -6,6 +6,7 @@ import {
 	Types,
 	HydratedDocument,
 } from 'mongoose';
+import { ParticipantDocument } from '@/models/participant';
 
 enum ApplicationType {
 	ADMIN_ONLY = 'adminOnly',
@@ -21,15 +22,29 @@ interface ITournament {
 	city: string;
 	postalCode: number;
 	street: string;
-	maxNumberOfParticipants?: number;
+	maxNumberOfParticipants: number;
 	applicationType: ApplicationType;
+	participants: Types.ObjectId[];
+	participantRequests: Types.ObjectId[];
 }
 
-type TournamentModel = Model<ITournament>;
+type TournamentModel = Model<ITournament, {}, TournamentMethods>;
 
-export type TournamentDocument = HydratedDocument<ITournament>;
+interface TournamentMethods {
+	leftCapacity: () => number;
+	addParticipant: (participant: Types.ObjectId) => void;
+}
 
-const tournamentSchema: Schema<ITournament, TournamentModel> = new Schema(
+export type TournamentDocument = HydratedDocument<
+	ITournament,
+	TournamentMethods
+>;
+
+const tournamentSchema: Schema<
+	ITournament,
+	TournamentModel,
+	TournamentMethods
+> = new Schema(
 	{
 		name: {
 			type: String,
@@ -49,6 +64,8 @@ const tournamentSchema: Schema<ITournament, TournamentModel> = new Schema(
 		},
 		maxNumberOfParticipants: {
 			type: Number,
+			required: true,
+			default: 16,
 		},
 		city: {
 			type: String,
@@ -65,9 +82,34 @@ const tournamentSchema: Schema<ITournament, TournamentModel> = new Schema(
 			required: true,
 			enum: ApplicationType,
 		},
+		participants: {
+			type: [Schema.Types.ObjectId],
+			ref: 'Participant',
+			required: true,
+			default: [],
+		},
+		participantRequests: {
+			type: [Schema.Types.ObjectId],
+			ref: 'Participant',
+			required: true,
+			default: [],
+		},
 	},
 	{
 		timestamps: true,
+	},
+);
+
+tournamentSchema.method('leftCapacity', function (this: TournamentDocument):
+	| number
+	| undefined {
+	return this.maxNumberOfParticipants - this.participants.length;
+});
+
+tournamentSchema.method(
+	'addParticipant',
+	function (this: TournamentDocument, participant: Types.ObjectId): void {
+		this.participants.push(participant);
 	},
 );
 

@@ -4,7 +4,7 @@ import {
 	tournamentCreationSchema,
 	tournamentRegistrationSchema,
 } from '@/features/tournament/schemas';
-import Tournament from '@/models/tournament';
+import Tournament, { TournamentDocument } from '@/models/tournament';
 import { sessionMiddleware } from '@/lib/session-middleware';
 import { dbConnection } from '@/lib/db-connection';
 import ParticipantData from '@/models/participant-data';
@@ -52,18 +52,26 @@ const app = new Hono()
 		'/registration',
 		zValidator('json', tournamentRegistrationSchema),
 		async (c) => {
-			const { name, lk } = c.req.valid('json');
-			if (name) {
-				await dbConnection();
+			const { tournamentID, name, lk } = c.req.valid('json');
 
-				const participantData = new ParticipantData({ name, lk });
-				await participantData.save();
+			await dbConnection();
 
-				const participant = new Participant({
-					data: participantData._id,
-				});
-				await participant.save();
-			} else {
+			const tournament: TournamentDocument | null =
+				await Tournament.findById(tournamentID);
+			if (!tournament) {
+				return c.json({ message: 'Tournament not found!' }, 404);
+			}
+
+			if (tournament.leftCapacity() < 1) {
+				return c.json(
+					{ message: 'Tournament participant capacity reached!' },
+					406,
+				);
+			}
+
+			let participant;
+
+			if (!name) {
 				const sessionToken = getSessionCookie(c);
 
 				if (!sessionToken) {
@@ -79,25 +87,29 @@ const app = new Hono()
 				}
 
 				const { userID } = sessionPayload;
-
-				await dbConnection();
-
 				const user: UserDocument | null = await User.findById(userID);
 				if (!user) {
 					return c.json({ message: 'Invalid session data!' }, 401);
 				}
-				const participantData = new ParticipantData({
-					name: user.username,
-					lk: user.lk,
+
+				participant = new Participant({
+					user,
 				});
+				await participant.save();
+			} else {
+				const participantData = new ParticipantData({ name, lk });
 				await participantData.save();
 
-				const participant = new Participant({
-					data: participantData._id,
+				participant = new Participant({
+					data: participantData,
 				});
 				await participant.save();
 			}
-			return c.json({ success: true });
+
+			tournament.addParticipant(participant._id);
+			await tournament.save();
+
+			return c.json({ success: true, data: participant });
 		},
 	);
 
