@@ -40,7 +40,7 @@ export function TournamentRegistrationForm({
 		resolver: zodResolver(tournamentRegistrationSchema),
 		defaultValues: {
 			name: '',
-			lk: 20,
+			lk: undefined,
 		},
 	});
 
@@ -61,13 +61,12 @@ export function TournamentRegistrationForm({
 					<span className="text-black">
 						Melde Dich auf unserer Website an.
 					</span>
-					<Separator className="my-4" />
-					<div className="flex gap-4">
+					<div className="flex gap-4 mt-4">
 						<Button asChild className="w-1/2">
 							<Link href="/sign-in">Login</Link>
 						</Button>
 						<Button asChild className="w-1/2">
-							<Link href="/sign-in">Registrieren</Link>
+							<Link href="/sign-up">Registrieren</Link>
 						</Button>
 					</div>
 					<Separator className="my-4" />
