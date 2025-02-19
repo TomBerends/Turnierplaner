@@ -45,7 +45,7 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 		cell: ({ row }) => {
 			return (
 				<Link
-					href={`/tournaments/${row.original._id}`}
+					href={`/tournament/${row.original._id}`}
 					className="text-[1rem] hover:underline"
 				>
 					{row.getValue('name')}
@@ -88,7 +88,7 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 					<DropdownMenuContent align="end">
 						<DropdownMenuLabel>Aktionen</DropdownMenuLabel>
 						<DropdownMenuItem asChild>
-							<Link href={`/tournaments/${tournament._id}`}>
+							<Link href={`/tournament/${tournament._id}`}>
 								Ansehen
 							</Link>
 						</DropdownMenuItem>

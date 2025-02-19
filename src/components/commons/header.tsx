@@ -36,7 +36,7 @@ export async function Header() {
 								Turniere
 							</Link>
 							<Link
-								href="/turnier"
+								href="#"
 								className="text-primary-foreground hover:text-primary-400"
 							>
 								Über uns

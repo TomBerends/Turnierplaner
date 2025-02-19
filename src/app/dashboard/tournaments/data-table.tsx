@@ -129,7 +129,7 @@ export function DataTable<TData, TValue>({
 								className="text-center"
 							>
 								<Button asChild>
-									<Link href="/turnier">
+									<Link href="/tournament/create">
 										<Plus />
 										Neues Turnier
 									</Link>

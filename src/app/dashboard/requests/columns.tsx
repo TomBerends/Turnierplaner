@@ -13,7 +13,7 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 		cell: ({ row }) => {
 			return (
 				<Link
-					href={`/tournaments/${row.original._id}`}
+					href={`/tournament/${row.original._id}`}
 					className="text-[1rem] hover:underline"
 				>
 					{row.getValue('name')}
