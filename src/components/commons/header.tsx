@@ -71,7 +71,7 @@ function HeaderComponentLoggedIn() {
 	return (
 		<div className="flex space-x-4">
 			<Button asChild>
-				<Link href="#">
+				<Link href="/profile">
 					<User />
 				</Link>
 			</Button>
