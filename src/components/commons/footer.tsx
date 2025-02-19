@@ -50,6 +50,14 @@ export function Footer() {
 								</li>
 								<li>
 									<Link
+										href="/kontakt"
+										className="hover:text-primary-300"
+									>
+										Kontakt
+									</Link>
+								</li>
+								<li>
+									<Link
 										href="/impressum"
 										className="hover:text-primary-300"
 									>
@@ -111,6 +119,14 @@ export function Footer() {
 										className="hover:text-primary-300"
 									>
 										zod
+									</Link>
+								</li>
+								<li>
+									<Link
+										href="https://magicui.design/"
+										className="hover:text-primary-300"
+									>
+										magic/ui
 									</Link>
 								</li>
 							</ul>
