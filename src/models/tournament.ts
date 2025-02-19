@@ -28,11 +28,27 @@ interface ITournament {
 	participantRequests: Types.ObjectId[];
 }
 
+export interface TournamentDTO {
+	_id: string;
+	name: string;
+	admins: string[];
+	startDate?: Date;
+	endDate?: Date;
+	city: string;
+	postalCode: number;
+	street: string;
+	maxNumberOfParticipants: number;
+	applicationType: string;
+	participants: string[];
+	participantRequests: string[];
+}
+
 type TournamentModel = Model<ITournament, {}, TournamentMethods>;
 
 interface TournamentMethods {
 	leftCapacity: () => number;
 	addParticipant: (participant: Types.ObjectId) => void;
+	toDTO: () => TournamentDTO;
 }
 
 export type TournamentDocument = HydratedDocument<
@@ -110,6 +126,28 @@ tournamentSchema.method(
 	'addParticipant',
 	function (this: TournamentDocument, participant: Types.ObjectId): void {
 		this.participants.push(participant);
+	},
+);
+
+tournamentSchema.method(
+	'toDTO',
+	function (this: TournamentDocument): TournamentDTO {
+		return {
+			_id: this._id.toString(),
+			name: this.name,
+			admins: this.admins.map((id) => id.toString()),
+			startDate: this.startDate,
+			endDate: this.endDate,
+			city: this.city,
+			postalCode: this.postalCode,
+			street: this.street,
+			maxNumberOfParticipants: this.maxNumberOfParticipants,
+			applicationType: this.applicationType.toString(),
+			participants: this.participants.map((id) => id.toString()),
+			participantRequests: this.participantRequests.map((id) =>
+				id.toString(),
+			),
+		};
 	},
 );
 
