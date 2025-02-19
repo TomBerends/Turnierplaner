@@ -11,8 +11,16 @@ import ParticipantData from '@/models/participant-data';
 import Participant from '@/models/participant';
 import { decodeSession, getSessionCookie } from '@/lib/session';
 import User, { UserDocument } from '@/models/user';
+import { getTournament } from './actions';
 
 const app = new Hono()
+	.get('/:tournamentID', async (c) => {
+		const { tournamentID } = c.req.param();
+
+		const tournament = getTournament(tournamentID);
+
+		return c.json({ succes: true, data: tournament });
+	})
 	.post(
 		'/',
 		sessionMiddleware,
