@@ -20,11 +20,25 @@ interface IUser {
 	salt: string;
 }
 
+export interface UserDTO {
+	_id: string;
+	email: string;
+	username: string;
+	firstName?: string;
+	lastName?: string;
+	avatarSrc?: string;
+	avatarData?: string;
+	lk?: number;
+	hash: string;
+	salt: string;
+}
+
 type UserModel = Model<IUser, {}, UserMethods, UserVirtuals>;
 
 interface UserMethods {
 	setPassword: (password: string) => void;
 	isPasswordValid: (password: string) => boolean;
+	toDTO: () => UserDTO;
 }
 
 interface UserVirtuals {
@@ -108,6 +122,22 @@ userSchema.virtual('fullName', function (this: UserDocument) {
 	return this.username;
 });
 
+userSchema.method('toDTO', function (this: UserDocument): UserDTO {
+	return {
+		_id: this._id.toString(),
+		email: this.email,
+		username: this.username,
+		firstName: this.firstName,
+		lastName: this.lastName,
+		avatarSrc: this.avatarSrc,
+		avatarData: this.avatarData?.toString(),
+		lk: this.lk,
+		hash: this.hash,
+		salt: this.salt,
+	};
+});
+
 const User: UserModel =
 	models.User || model<IUser, UserModel>('User', userSchema);
+
 export default User;
