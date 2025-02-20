@@ -3,3 +3,4 @@
 .env*
 bun.lockb
 /.husky/
+/src/app/_fonts/
