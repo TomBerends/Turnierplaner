@@ -14,7 +14,7 @@ enum ApplicationType {
 	LINK = 'link',
 }
 
-interface ITournament {
+interface TournamentAttributes {
 	name: string;
 	admins: Types.ObjectId[];
 	startDate?: Date;
@@ -43,7 +43,7 @@ export interface TournamentDTO {
 	participantRequests: string[];
 }
 
-type TournamentModel = Model<ITournament, {}, TournamentMethods>;
+type TournamentModel = Model<TournamentAttributes, {}, TournamentMethods>;
 
 interface TournamentMethods {
 	leftCapacity: () => number;
@@ -52,12 +52,12 @@ interface TournamentMethods {
 }
 
 export type TournamentDocument = HydratedDocument<
-	ITournament,
+	TournamentAttributes,
 	TournamentMethods
 >;
 
 const tournamentSchema: Schema<
-	ITournament,
+	TournamentAttributes,
 	TournamentModel,
 	TournamentMethods
 > = new Schema(
@@ -153,5 +153,8 @@ tournamentSchema.method(
 
 const Tournament: TournamentModel =
 	models.Tournament ||
-	model<ITournament, TournamentModel>('Tournament', tournamentSchema);
+	model<TournamentAttributes, TournamentModel>(
+		'Tournament',
+		tournamentSchema,
+	);
 export default Tournament;
