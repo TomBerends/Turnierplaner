@@ -25,7 +25,7 @@ export function Nav({ className, ...props }: { className?: string }) {
 	return (
 		<nav
 			className={cn(
-				'inline-flex items-center space-x-2 bg-primary-500 p-1.5 rounded-sm shadow-lg',
+				'inline-flex items-center space-x-2 bg-primary-500 p-1.5 rounded-sm shadow-lg text-primary-foreground',
 				className,
 			)}
 			{...props}

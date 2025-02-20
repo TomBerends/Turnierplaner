@@ -35,7 +35,7 @@ export default async function RootLayout({
 	return (
 		<html lang="de-DE">
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased text-primary-foreground`}
+				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
 				<Header />
 				<QueryProvider>
