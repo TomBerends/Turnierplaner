@@ -6,21 +6,15 @@ import {
 	Types,
 	HydratedDocument,
 } from 'mongoose';
-import { ParticipantDocument } from '@/models/participant';
+import { ApplicationType } from '@/models/attributes/application-type';
 
-enum ApplicationType {
-	ADMIN_ONLY = 'adminOnly',
-	LINK_REQUEST = 'linkRequest',
-	LINK = 'link',
-}
-
-interface TournamentAttributes {
+export interface TournamentAttributes {
 	name: string;
 	admins: Types.ObjectId[];
 	startDate?: Date;
 	endDate?: Date;
 	city: string;
-	postalCode: number;
+	postalCode: string;
 	street: string;
 	maxNumberOfParticipants: number;
 	applicationType: ApplicationType;
@@ -35,7 +29,7 @@ export interface TournamentDTO {
 	startDate?: Date;
 	endDate?: Date;
 	city: string;
-	postalCode: number;
+	postalCode: string;
 	street: string;
 	maxNumberOfParticipants: number;
 	applicationType: string;
@@ -87,7 +81,7 @@ const tournamentSchema: Schema<
 			type: String,
 		},
 		postalCode: {
-			type: Number,
+			type: String,
 		},
 		street: {
 			type: String,
