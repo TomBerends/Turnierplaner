@@ -30,6 +30,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from '@/components/ui/select';
+import { ApplicationType } from '@/models/attributes/application-type';
 
 export function TournamentForm() {
 	const { mutate: createTournament } = useCreateTournament();
@@ -41,7 +42,7 @@ export function TournamentForm() {
 			startDate: new Date(),
 			endDate: new Date(),
 			maxNumberOfParticipants: 2,
-			applicationType: 'adminOnly',
+			applicationType: ApplicationType.ADMIN_ONLY,
 			city: '',
 			postalCode: '',
 			street: '',

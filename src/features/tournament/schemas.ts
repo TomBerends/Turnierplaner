@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import mongoose from 'mongoose';
+import { ApplicationType } from '@/models/attributes/application-type';
 
 const today = new Date();
 const minDate = new Date(
@@ -19,10 +20,15 @@ export const tournamentCreationSchema = z.object({
 		.int('Gib bitte eine ganze Zahl ein!')
 		.min(2, 'Mindestens 2 Teilnehmer!'),
 	city: z.string().trim().min(1, 'Ort ist erforderlich!'),
-	postalCode: z.string().trim().min(4, 'PLZ ist erforderlich!'),
+	postalCode: z
+		.string()
+		.trim()
+		.min(1, 'PLZ ist erforderlich!')
+		.refine((val) => val.length == 5, 'Ungültige PLZ!'),
 	street: z.string().trim().min(1, 'Strasse erforderlich!'),
-	applicationType: z.enum(['adminOnly', 'linkRequest', 'link'], {
+	applicationType: z.nativeEnum(ApplicationType, {
 		required_error: 'Wähle eine Bewerbungsart!',
+		message: 'Ungültige Bewerbungsart!',
 	}),
 });
 
