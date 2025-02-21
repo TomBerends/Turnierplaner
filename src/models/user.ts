@@ -146,6 +146,6 @@ userSchema.method('toDTO', function (this: UserDocument): UserDTO {
 });
 
 const User: UserModel =
-	models.User || model<UserAttributes, UserModel>('User', userSchema);
+	models?.User || model<UserAttributes, UserModel>('User', userSchema);
 
 export default User;

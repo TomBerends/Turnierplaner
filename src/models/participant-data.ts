@@ -52,7 +52,7 @@ participantDataSchema.method(
 	},
 );
 const ParticipantData: ParticipantDataModel =
-	models.ParticipantData ||
+	models?.ParticipantData ||
 	model<OarticipantDataAttributes, ParticipantDataModel>(
 		'ParticipantData',
 		participantDataSchema,

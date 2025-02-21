@@ -82,7 +82,7 @@ participantSchema.method(
 );
 
 const Participant: ParticipantModel =
-	models.Participant ||
+	models?.Participant ||
 	model<ParticipantAttributes, ParticipantModel>(
 		'Participant',
 		participantSchema,

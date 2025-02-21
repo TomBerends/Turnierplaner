@@ -146,7 +146,7 @@ tournamentSchema.method(
 );
 
 const Tournament: TournamentModel =
-	models.Tournament ||
+	models?.Tournament ||
 	model<TournamentAttributes, TournamentModel>(
 		'Tournament',
 		tournamentSchema,

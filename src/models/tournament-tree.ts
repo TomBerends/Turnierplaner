@@ -36,7 +36,7 @@ const tournamentTreeSchema: Schema<
 });
 
 const TournamentTree: TournamentTreeModel =
-	models.TournamentTree ||
+	models?.TournamentTree ||
 	model<TournamentTreeAttributes, TournamentTreeModel>(
 		'TournamentTree',
 		tournamentTreeSchema,

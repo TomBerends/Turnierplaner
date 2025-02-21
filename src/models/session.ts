@@ -38,6 +38,6 @@ const sessionSchema: Schema<SessionAttributes, SessionModel> = new Schema(
 );
 
 const Session: SessionModel =
-	models.Session ||
+	models?.Session ||
 	model<SessionAttributes, SessionModel>('Session', sessionSchema);
 export default Session;

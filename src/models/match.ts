@@ -73,5 +73,5 @@ matchSchema.virtual('winner', function (this: MatchDocument) {
 });
 
 const Match: MatchModel =
-	models.Match || model<MatchAttributes, MatchModel>('Match', matchSchema);
+	models?.Match || model<MatchAttributes, MatchModel>('Match', matchSchema);
 export default Match;
