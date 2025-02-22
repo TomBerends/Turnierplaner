@@ -8,10 +8,17 @@ import Tournament, { TournamentDocument } from '@/models/tournament';
 import { sessionMiddleware } from '@/lib/session-middleware';
 import { dbConnection } from '@/lib/db-connection';
 import ParticipantData from '@/models/participant-data';
-import Participant from '@/models/participant';
+import Participant, { ParticipantDocument } from '@/models/participant';
 import { decodeSession, getSessionCookie } from '@/lib/session';
 import User, { UserDocument } from '@/models/user';
 import { getTournament } from './actions';
+import {
+	clearRevisionedTreeLayers,
+	createEmptyTree,
+	genFirstLayer,
+	populateFirstLayer,
+} from '@/features/tournament/server/tree-generation';
+import Tree from '@/models/tree';
 
 const app = new Hono()
 	.get('/:tournamentID', async (c) => {
@@ -115,6 +122,26 @@ const app = new Hono()
 			}
 
 			tournament.addParticipant(participant._id);
+
+			const participants: ParticipantDocument[] = [];
+			for (let i = 0; i < tournament.participants.length; i++) {
+				const participant = await Participant.findById(
+					tournament.participants[i],
+				);
+				if (!participant) {
+					continue;
+				}
+				participants.push(participant);
+			}
+
+			const firstLayer = await genFirstLayer(participants);
+
+			const tree =
+				(await Tree.findById(tournament.tree)) ||
+				(await createEmptyTree(tournament.maxNumberOfParticipants));
+			await populateFirstLayer(tree, firstLayer);
+			await clearRevisionedTreeLayers(tree);
+
 			await tournament.save();
 
 			return c.json({ success: true, data: participant });
