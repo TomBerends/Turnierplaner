@@ -11,7 +11,7 @@ import ParticipantData from '@/models/participant-data';
 import Participant, { ParticipantDocument } from '@/models/participant';
 import { decodeSession, getSessionCookie } from '@/lib/session';
 import User, { UserDocument } from '@/models/user';
-import { getTournament } from './actions';
+import { createTournament, getTournament } from './actions';
 import {
 	clearRevisionedTreeLayers,
 	createEmptyTree,
@@ -33,32 +33,12 @@ const app = new Hono()
 		sessionMiddleware,
 		zValidator('json', tournamentCreationSchema),
 		async (c) => {
-			const {
-				name,
-				startDate,
-				endDate,
-				maxNumberOfParticipants,
-				city,
-				postalCode,
-				street,
-				applicationType,
-			} = c.req.valid('json');
-			const admin = c.get('user');
-
-			await dbConnection();
-
-			const tournament = new Tournament({
-				name,
-				admins: [admin],
-				startDate,
-				endDate,
-				maxNumberOfParticipants,
-				city,
-				postalCode,
-				street,
-				applicationType,
-			});
-			await tournament.save();
+			const tournamentAttributes = c.req.valid('json');
+			const user = c.get('user');
+			const tournament = await createTournament(
+				user,
+				tournamentAttributes,
+			);
 
 			return c.json({ success: true, data: tournament });
 		},
