@@ -11,14 +11,19 @@ import ParticipantData from '@/models/participant-data';
 import Participant, { ParticipantDocument } from '@/models/participant';
 import { decodeSession, getSessionCookie } from '@/lib/session';
 import User, { UserDocument } from '@/models/user';
-import { createTournament, getTournament } from './actions';
+import {
+	createTournament,
+	getTournament,
+	getTournamentTree,
+	processTreeDocumentForFrontendConsumption,
+} from './actions';
 import {
 	clearRevisionedTreeLayers,
 	createEmptyTree,
 	genFirstLayer,
 	populateFirstLayer,
 } from '@/features/tournament/server/tree-generation';
-import Tree from '@/models/tree';
+import Tree, { TreeDocument } from '@/models/tree';
 
 const app = new Hono()
 	.get('/:tournamentID', async (c) => {
@@ -27,6 +32,19 @@ const app = new Hono()
 		const tournament = getTournament(tournamentID);
 
 		return c.json({ succes: true, data: tournament });
+	})
+	.get('/:tournamentID/tree', async (c) => {
+		const { tournamentID } = c.req.param();
+
+		const tree: TreeDocument | null = await getTournamentTree(tournamentID);
+		if (!tree) {
+			return c.json({ success: false }, 404);
+		}
+
+		const processedTree =
+			await processTreeDocumentForFrontendConsumption(tree);
+
+		return c.json({ success: true, data: processedTree });
 	})
 	.post(
 		'/',
