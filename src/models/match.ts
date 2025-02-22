@@ -6,6 +6,8 @@ import {
 	Types,
 	HydratedDocument,
 } from 'mongoose';
+import { dbConnection } from '@/lib/db-connection';
+import Participant, { ParticipantDocument } from '@/models/participant';
 
 export interface MatchAttributes {
 	participantA: Types.ObjectId;
@@ -18,6 +20,8 @@ type MatchModel = Model<MatchAttributes, {}, MatchMethods, MatchVirtuals>;
 
 interface MatchMethods {
 	isGameOver: () => boolean;
+	getWinner: () => Promise<ParticipantDocument | undefined>;
+	lk: () => Promise<ParticipantDocument | undefined>;
 }
 
 interface MatchVirtuals {
@@ -70,6 +74,16 @@ matchSchema.virtual('winner', function (this: MatchDocument) {
 		return this.participantB;
 	}
 	return undefined;
+});
+
+matchSchema.method('getWinner', async function (this: MatchDocument) {
+	await dbConnection();
+
+	return Participant.findById(this.winner);
+});
+
+matchSchema.method('lk', async function (this: MatchDocument) {
+	return (await this.getWinner())?.lk();
 });
 
 const Match: MatchModel =

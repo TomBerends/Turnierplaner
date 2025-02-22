@@ -27,6 +27,9 @@ type ParticipantModel = Model<ParticipantAttributes, {}, ParticipantMethods>;
 
 interface ParticipantMethods {
 	toDTO: () => Promise<ParticipantDTO | undefined>;
+	getUser: () => Promise<UserDocument | undefined>;
+	getData: () => Promise<ParticipantDataDocument | undefined>;
+	lk: () => Promise<number | undefined>;
 }
 
 export type ParticipantDocument = HydratedDocument<
@@ -80,6 +83,22 @@ participantSchema.method(
 		return undefined;
 	},
 );
+
+participantSchema.method('getUser', async function (this: ParticipantDocument) {
+	await dbConnection();
+
+	return this.user ? User.findById(this.user) : undefined;
+});
+
+participantSchema.method('getData', async function (this: ParticipantDocument) {
+	await dbConnection();
+
+	return this.data ? ParticipantData.findById(this.data) : undefined;
+});
+
+participantSchema.method('lk', async function (this: ParticipantDocument) {
+	return (await this.getUser())?.lk || (await this.getData())?.lk;
+});
 
 const Participant: ParticipantModel =
 	models?.Participant ||
