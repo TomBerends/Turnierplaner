@@ -1,19 +1,24 @@
-import React from 'react';
+import { ReactNode } from 'react';
 
 export default function Layout({
 	children,
+	modal,
 	tree,
 	participants,
 }: {
-	children: React.ReactNode;
-	tree: React.ReactNode;
-	participants: React.ReactNode;
+	children: ReactNode;
+	modal: ReactNode;
+	tree: ReactNode;
+	participants: ReactNode;
 }) {
 	return (
-		<div className="flex justify-between">
-			{children}
-			<div className="flex flex-initial">{tree}</div>
-			{participants}
-		</div>
+		<>
+			<div className="absolute">{modal}</div>
+			<div className="flex justify-between">
+				{children}
+				<div className="flex flex-initial">{tree}</div>
+				{participants}
+			</div>
+		</>
 	);
 }

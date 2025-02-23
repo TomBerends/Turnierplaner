@@ -29,8 +29,10 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({
 	children,
+	modal,
 }: Readonly<{
 	children: ReactNode;
+	modal: ReactNode;
 }>) {
 	return (
 		<html lang="de-DE">
@@ -40,7 +42,10 @@ export default async function RootLayout({
 				<div className="flex flex-col min-h-screen">
 					<Header />
 					<QueryProvider>
-						<main className="flex flex-col flex-1">{children}</main>
+						<main className="flex flex-col flex-1">
+							{children}
+							{modal}
+						</main>
 					</QueryProvider>
 				</div>
 				<Footer />
