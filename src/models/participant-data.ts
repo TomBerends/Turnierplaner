@@ -1,6 +1,6 @@
 import { Schema, Model, models, model, HydratedDocument } from 'mongoose';
 
-interface IParticipantData {
+export interface OarticipantDataAttributes {
 	name: string;
 	lk?: number;
 }
@@ -11,19 +11,23 @@ export interface ParticipantDataDTO {
 	lk?: number;
 }
 
-type ParticipantDataModel = Model<IParticipantData, {}, ParticipantDataMethods>;
+type ParticipantDataModel = Model<
+	OarticipantDataAttributes,
+	{},
+	ParticipantDataMethods
+>;
 
 interface ParticipantDataMethods {
 	toDTO: () => ParticipantDataDTO;
 }
 
 export type ParticipantDataDocument = HydratedDocument<
-	IParticipantData,
+	OarticipantDataAttributes,
 	ParticipantDataMethods
 >;
 
 const participantDataSchema: Schema<
-	IParticipantData,
+	OarticipantDataAttributes,
 	ParticipantDataModel,
 	ParticipantDataMethods
 > = new Schema({
@@ -48,8 +52,8 @@ participantDataSchema.method(
 	},
 );
 const ParticipantData: ParticipantDataModel =
-	models.ParticipantData ||
-	model<IParticipantData, ParticipantDataModel>(
+	models?.ParticipantData ||
+	model<OarticipantDataAttributes, ParticipantDataModel>(
 		'ParticipantData',
 		participantDataSchema,
 	);

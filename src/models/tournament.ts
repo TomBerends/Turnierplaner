@@ -6,21 +6,15 @@ import {
 	Types,
 	HydratedDocument,
 } from 'mongoose';
-import { ParticipantDocument } from '@/models/participant';
+import { ApplicationType } from '@/models/attributes/application-type';
 
-enum ApplicationType {
-	ADMIN_ONLY = 'adminOnly',
-	LINK_REQUEST = 'linkRequest',
-	LINK = 'link',
-}
-
-interface ITournament {
+export interface TournamentAttributes {
 	name: string;
 	admins: Types.ObjectId[];
 	startDate?: Date;
 	endDate?: Date;
 	city: string;
-	postalCode: number;
+	postalCode: string;
 	street: string;
 	maxNumberOfParticipants: number;
 	applicationType: ApplicationType;
@@ -35,7 +29,7 @@ export interface TournamentDTO {
 	startDate?: Date;
 	endDate?: Date;
 	city: string;
-	postalCode: number;
+	postalCode: string;
 	street: string;
 	maxNumberOfParticipants: number;
 	applicationType: string;
@@ -43,7 +37,7 @@ export interface TournamentDTO {
 	participantRequests: string[];
 }
 
-type TournamentModel = Model<ITournament, {}, TournamentMethods>;
+type TournamentModel = Model<TournamentAttributes, {}, TournamentMethods>;
 
 interface TournamentMethods {
 	leftCapacity: () => number;
@@ -52,12 +46,12 @@ interface TournamentMethods {
 }
 
 export type TournamentDocument = HydratedDocument<
-	ITournament,
+	TournamentAttributes,
 	TournamentMethods
 >;
 
 const tournamentSchema: Schema<
-	ITournament,
+	TournamentAttributes,
 	TournamentModel,
 	TournamentMethods
 > = new Schema(
@@ -87,7 +81,7 @@ const tournamentSchema: Schema<
 			type: String,
 		},
 		postalCode: {
-			type: Number,
+			type: String,
 		},
 		street: {
 			type: String,
@@ -152,6 +146,9 @@ tournamentSchema.method(
 );
 
 const Tournament: TournamentModel =
-	models.Tournament ||
-	model<ITournament, TournamentModel>('Tournament', tournamentSchema);
+	models?.Tournament ||
+	model<TournamentAttributes, TournamentModel>(
+		'Tournament',
+		tournamentSchema,
+	);
 export default Tournament;

@@ -13,7 +13,7 @@ import ParticipantData, {
 } from './participant-data';
 import { dbConnection } from '@/lib/db-connection';
 
-interface IParticipant {
+export interface ParticipantAttributes {
 	user?: Types.ObjectId;
 	data?: Types.ObjectId;
 }
@@ -23,19 +23,19 @@ export interface ParticipantDTO {
 	data?: ParticipantDataDTO;
 }
 
-type ParticipantModel = Model<IParticipant, {}, ParticipantMethods>;
+type ParticipantModel = Model<ParticipantAttributes, {}, ParticipantMethods>;
 
 interface ParticipantMethods {
 	toDTO: () => Promise<ParticipantDTO | undefined>;
 }
 
 export type ParticipantDocument = HydratedDocument<
-	IParticipant,
+	ParticipantAttributes,
 	ParticipantMethods
 >;
 
 const participantSchema: Schema<
-	IParticipant,
+	ParticipantAttributes,
 	ParticipantModel,
 	ParticipantMethods
 > = new Schema({
@@ -82,6 +82,9 @@ participantSchema.method(
 );
 
 const Participant: ParticipantModel =
-	models.Participant ||
-	model<IParticipant, ParticipantModel>('Participant', participantSchema);
+	models?.Participant ||
+	model<ParticipantAttributes, ParticipantModel>(
+		'Participant',
+		participantSchema,
+	);
 export default Participant;

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import mongoose from 'mongoose';
+import { ApplicationType } from '@/models/attributes/application-type';
 
 const today = new Date();
 const minDate = new Date(
@@ -19,10 +20,15 @@ export const tournamentCreationSchema = z.object({
 		.int('Gib bitte eine ganze Zahl ein!')
 		.min(2, 'Mindestens 2 Teilnehmer!'),
 	city: z.string().trim().min(1, 'Ort ist erforderlich!'),
-	postalCode: z.string().trim().min(4, 'PLZ ist erforderlich!'),
+	postalCode: z
+		.string()
+		.trim()
+		.min(1, 'PLZ ist erforderlich!')
+		.refine((val) => val.length == 5, 'Ungültige PLZ!'),
 	street: z.string().trim().min(1, 'Strasse erforderlich!'),
-	applicationType: z.enum(['adminOnly', 'linkRequest', 'link'], {
+	applicationType: z.nativeEnum(ApplicationType, {
 		required_error: 'Wähle eine Bewerbungsart!',
+		message: 'Ungültige Bewerbungsart!',
 	}),
 });
 
@@ -39,6 +45,23 @@ export const tournamentRegistrationSchema = z.object({
 		.number()
 		.int('Gib bitte eine Nummer ein!')
 		.min(1, 'Gib deine Leistungsklasse ein!')
+		.max(25, 'Bitte trage eine gültige Leistungsklasse ein!')
+		.optional(),
+});
+
+export const addParticipantSchema = z.object({
+	tournamentID: z
+		.string({ required_error: 'Turnier-ID fehlt!' })
+		.refine((val) => mongoose.Types.ObjectId.isValid(val)),
+	name: z
+		.string({ required_error: 'Gib den vollen Namen des Spielers ein!' })
+		.trim()
+		.min(1, 'Gib einen vollen Namen ein!')
+		.optional(),
+	lk: z.coerce
+		.number()
+		.int('Gib bitte eine Nummer ein!')
+		.min(1, 'Gib die Leistungsklasse des Spielers!')
 		.max(25, 'Bitte trage eine gültige Leistungsklasse ein!')
 		.optional(),
 });

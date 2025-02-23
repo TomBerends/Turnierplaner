@@ -5,7 +5,7 @@ import React from 'react';
 
 export default function Privacy() {
 	return (
-		<div className="bg-gradient-to-r from-gray-50 to-gray-100 min-h-screen py-12">
+		<div className="bg-gradient-to-r from-gray-50 to-gray-100 py-12">
 			<div className="container mx-auto max-w-5xl px-6">
 				<div className="bg-white rounded-lg shadow-xl p-8">
 					<h1 className="text-4xl font-extrabold text-gray-800 text-center mb-10">

@@ -3,10 +3,9 @@ export default async function TreePage({
 }: {
 	searchParams: Promise<{ n: number }>;
 }) {
-	const { n } = await searchParams;
+	const {} = await searchParams;
 
-	const N = n; // number of participants
-	// const M = N - 1; // number of matches
+	const N = 16; // number of participants
 	const R = Math.log2(N); // number of rounds
 	const GR = N / 2; // number of grid rows
 	const GC = 2 * R - 1; // number of grid columns
@@ -30,9 +29,7 @@ export default async function TreePage({
 
 		for (let round = 1; round <= R; round++) {
 			const bracketsInRound = N >> round;
-
-			const rowInc = 1 << (round - 1); // GR/bracketsInRound
-
+			const rowInc = 1 << (round - 1);
 			const colStart = 2 * round - 1;
 			const colEnd = colStart + 1;
 
@@ -40,16 +37,22 @@ export default async function TreePage({
 			for (let i = 0; i < bracketsInRound; i++) {
 				const rowEnd = rowStart + rowInc;
 
-				const style = {
-					gridArea: `${rowStart} / ${colStart} / ${rowEnd} / ${colEnd}`,
-				};
-
 				elements.push(
 					<div
-						className="border-2 border-blue-400"
-						style={style}
 						key={elements.length}
-					/>,
+						style={{
+							gridArea: `${rowStart} / ${colStart} / ${rowEnd} / ${colEnd}`,
+						}}
+						className="flex justify-between items-center bg-emerald-400 border-2 border-white text-white p-2 rounded-md"
+					>
+						<div className="bg-white text-black text-center p-1 rounded-sm">
+							Player A
+						</div>
+						<div className="text-white font-bold">0:0</div>
+						<div className="bg-white text-black text-center p-1 rounded-sm">
+							Player B
+						</div>
+					</div>,
 				);
 
 				rowStart = rowEnd;
@@ -61,16 +64,13 @@ export default async function TreePage({
 
 	function generateBracketConnectionElements() {
 		const elements = [];
-
 		const maxBracketsInRound = N >> 2;
 		const baseSVGWidth = 100;
 		const baseSVGHeight = 2 * baseSVGWidth;
 
 		for (let round = 2; round <= R; round++) {
 			const bracketsInRound = N >> round;
-
-			const rowInc = 1 << (round - 1); // GR/bracketsInRound
-
+			const rowInc = 1 << (round - 1);
 			const colStart = 2 * round - 2;
 			const colEnd = colStart + 1;
 
@@ -83,12 +83,7 @@ export default async function TreePage({
 				};
 
 				const ratioAdjustedHeight =
-					(maxBracketsInRound / bracketsInRound) * baseSVGHeight; // maintain equal aspect ratio for height-scaled svg
-				console.log(maxBracketsInRound);
-				console.log(bracketsInRound);
-				console.log(maxBracketsInRound / bracketsInRound);
-				console.log(ratioAdjustedHeight);
-				console.log();
+					(maxBracketsInRound / bracketsInRound) * baseSVGHeight;
 
 				elements.push(
 					<div style={style} key={elements.length}>
@@ -133,9 +128,15 @@ export default async function TreePage({
 	}
 
 	return (
-		<div className="h-[60vh]" style={generateTreeContainerStyle()}>
-			{generateBracketElements().map((element) => element)}
-			{generateBracketConnectionElements().map((element) => element)}
+		<div className="flex justify-center items-start h-screen">
+			<div className="border-4 border-emerald-600 p-4 rounded-lg shadow-lg">
+				<div className="h-[70vh]" style={generateTreeContainerStyle()}>
+					{generateBracketElements().map((element) => element)}
+					{generateBracketConnectionElements().map(
+						(element) => element,
+					)}
+				</div>
+			</div>
 		</div>
 	);
 }

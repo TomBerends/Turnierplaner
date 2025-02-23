@@ -8,7 +8,7 @@ import {
 } from 'mongoose';
 import { createSalt, createSaltedHash } from '@/lib/auth';
 
-interface IUser {
+export interface UserAttributes {
 	email: string;
 	username: string;
 	firstName?: string;
@@ -33,7 +33,7 @@ export interface UserDTO {
 	salt: string;
 }
 
-type UserModel = Model<IUser, {}, UserMethods, UserVirtuals>;
+type UserModel = Model<UserAttributes, {}, UserMethods, UserVirtuals>;
 
 interface UserMethods {
 	setPassword: (password: string) => void;
@@ -45,57 +45,65 @@ interface UserVirtuals {
 	fullName: string;
 }
 
-export type UserDocument = HydratedDocument<IUser, UserMethods & UserVirtuals>;
+export type UserDocument = HydratedDocument<
+	UserAttributes,
+	UserMethods & UserVirtuals
+>;
 
-const userSchema: Schema<IUser, UserModel, UserMethods, {}, UserVirtuals> =
-	new Schema(
-		{
-			email: {
-				type: String,
-				unique: true,
-				required: true,
-				lowercase: true,
-				trim: true,
-			},
-			username: {
-				type: String,
-				required: true,
-				trim: true,
-			},
-			firstName: {
-				type: String,
-				lowercase: true,
-				trim: true,
-			},
-			lastName: {
-				type: String,
-				lowercase: true,
-				trim: true,
-			},
-			avatarSrc: {
-				type: String,
-				trim: true,
-			},
-			avatarData: {
-				data: Buffer,
-				contentType: String,
-			},
-			lk: {
-				type: Number,
-			},
-			hash: {
-				type: String,
-				required: true,
-			},
-			salt: {
-				type: String,
-				required: true,
-			},
+const userSchema: Schema<
+	UserAttributes,
+	UserModel,
+	UserMethods,
+	{},
+	UserVirtuals
+> = new Schema(
+	{
+		email: {
+			type: String,
+			unique: true,
+			required: true,
+			lowercase: true,
+			trim: true,
 		},
-		{
-			timestamps: true,
+		username: {
+			type: String,
+			required: true,
+			trim: true,
 		},
-	);
+		firstName: {
+			type: String,
+			lowercase: true,
+			trim: true,
+		},
+		lastName: {
+			type: String,
+			lowercase: true,
+			trim: true,
+		},
+		avatarSrc: {
+			type: String,
+			trim: true,
+		},
+		avatarData: {
+			data: Buffer,
+			contentType: String,
+		},
+		lk: {
+			type: Number,
+		},
+		hash: {
+			type: String,
+			required: true,
+		},
+		salt: {
+			type: String,
+			required: true,
+		},
+	},
+	{
+		timestamps: true,
+	},
+);
 
 userSchema.method(
 	'setPassword',
@@ -138,6 +146,6 @@ userSchema.method('toDTO', function (this: UserDocument): UserDTO {
 });
 
 const User: UserModel =
-	models.User || model<IUser, UserModel>('User', userSchema);
+	models?.User || model<UserAttributes, UserModel>('User', userSchema);
 
 export default User;

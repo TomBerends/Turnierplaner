@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { Nav } from '@/app/dashboard/components/nav';
+import { Nav } from '@/app/dashboard/_components/nav';
 
 export default function DashboardLayout({
 	children,

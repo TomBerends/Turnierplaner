@@ -67,12 +67,18 @@ const app = new Hono()
 			const tournament: TournamentDocument | null =
 				await Tournament.findById(tournamentID);
 			if (!tournament) {
-				return c.json({ message: 'Tournament not found!' }, 404);
+				return c.json(
+					{ success: false, message: 'Tournament not found!' },
+					404,
+				);
 			}
 
 			if (tournament.leftCapacity() < 1) {
 				return c.json(
-					{ message: 'Tournament participant capacity reached!' },
+					{
+						success: false,
+						message: 'Tournament participant capacity reached!',
+					},
 					406,
 				);
 			}
@@ -83,13 +89,19 @@ const app = new Hono()
 				const sessionToken = getSessionCookie(c);
 
 				if (!sessionToken) {
-					return c.json({ message: 'Unauthorized!' }, 401);
+					return c.json(
+						{ success: false, message: 'Unauthorized!' },
+						401,
+					);
 				}
 
 				const sessionPayload = await decodeSession(sessionToken);
 				if (!sessionPayload) {
 					return c.json(
-						{ message: 'Failed to verify session!' },
+						{
+							success: false,
+							message: 'Failed to verify session!',
+						},
 						401,
 					);
 				}
@@ -97,7 +109,10 @@ const app = new Hono()
 				const { userID } = sessionPayload;
 				const user: UserDocument | null = await User.findById(userID);
 				if (!user) {
-					return c.json({ message: 'Invalid session data!' }, 401);
+					return c.json(
+						{ success: false, message: 'Invalid session data!' },
+						401,
+					);
 				}
 
 				participant = new Participant({

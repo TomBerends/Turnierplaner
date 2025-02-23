@@ -7,17 +7,17 @@ import {
 	HydratedDocument,
 } from 'mongoose';
 
-interface ISession {
+export interface SessionAttributes {
 	token: string;
 	user: Types.ObjectId;
 	expirationDate: Date;
 }
 
-type SessionModel = Model<ISession>;
+type SessionModel = Model<SessionAttributes>;
 
-export type SessionDocument = HydratedDocument<ISession>;
+export type SessionDocument = HydratedDocument<SessionAttributes>;
 
-const sessionSchema: Schema<ISession, SessionModel> = new Schema(
+const sessionSchema: Schema<SessionAttributes, SessionModel> = new Schema(
 	{
 		token: {
 			type: String,
@@ -38,5 +38,6 @@ const sessionSchema: Schema<ISession, SessionModel> = new Schema(
 );
 
 const Session: SessionModel =
-	models.Session || model<ISession, SessionModel>('Session', sessionSchema);
+	models?.Session ||
+	model<SessionAttributes, SessionModel>('Session', sessionSchema);
 export default Session;

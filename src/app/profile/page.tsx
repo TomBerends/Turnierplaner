@@ -6,25 +6,24 @@ import { redirect } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { UserDocument } from '@/models/user';
 import { dbConnection } from '@/lib/db-connection';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'; // Import Avatar-Komponente
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { LogoutButton } from './logout-button';
 
 export default async function ProfilePage() {
 	await dbConnection();
 
-	// Nutzer-Session abrufen
 	const session = await getSessionToken();
 	if (!session) {
 		redirect('/sign-in');
 	}
 
-	// Benutzerdaten abrufen
 	const user: UserDocument | null = await getUser();
 	if (!user) {
-		redirect('/sign-in'); // Falls kein Benutzer gefunden wird
+		redirect('/sign-in');
 	}
 
 	return (
-		<div className="min-h-screen flex items-center justify-center">
+		<div className="flex items-center justify-center">
 			<Card variant="fancy" className="w-full max-w-md p-6 shadow-lg">
 				<CardHeader className="items-center text-center">
 					<CardTitle className="text-xl font-semibold">
@@ -51,13 +50,11 @@ export default async function ProfilePage() {
 						<Button variant="default" className="px-6 py-2">
 							Profil bearbeiten
 						</Button>
-						<AnimatedLink
-							href="/"
-							className="px-6 py-2 text-blue-500 hover:underline"
-						>
+						<AnimatedLink href="/">
 							Zurück zur Startseite
 						</AnimatedLink>
 					</div>
+					<LogoutButton />
 				</CardContent>
 			</Card>
 		</div>

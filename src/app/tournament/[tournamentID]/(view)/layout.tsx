@@ -13,10 +13,13 @@ export default function Layout({
 }) {
 	return (
 		<>
-			{children}
 			{modal}
-			{tree}
-			{participants}
+			<div className="flex justify-between">
+				{children}
+				<div className="flex flex-initial">{tree}</div>
+				{tree}
+				{participants}
+			</div>
 		</>
 	);
 }

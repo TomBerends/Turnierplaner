@@ -7,12 +7,12 @@ import { QueryProvider } from '@/components/commons/query-provider';
 import { ReactNode } from 'react';
 
 const geistSans = localFont({
-	src: './fonts/GeistVF.woff',
+	src: './_fonts/GeistVF.woff',
 	variable: '--font-geist-sans',
 	weight: '100 900',
 });
 const geistMono = localFont({
-	src: './fonts/GeistMonoVF.woff',
+	src: './_fonts/GeistMonoVF.woff',
 	variable: '--font-geist-mono',
 	weight: '100 900',
 });
@@ -37,15 +37,18 @@ export default async function RootLayout({
 	return (
 		<html lang="de-DE">
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased text-primary-foreground`}
+				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
+				<div className="flex flex-col min-h-screen">
+					<Header />
+					<QueryProvider>
+						<main className="flex flex-col flex-1">
+							{children}
+							{modal}
+						</main>
+					</QueryProvider>
+				</div>
 				<Header />
-				<QueryProvider>
-					<main className="relative w-full min-h-screen">
-						{children}
-						{modal}
-					</main>
-				</QueryProvider>
 				<Footer />
 			</body>
 		</html>
