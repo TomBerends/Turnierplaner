@@ -7,6 +7,9 @@ import {
 // @ts-expect-error types in backend needed
 export function TreeView({ tree }) {
 	const M = tree.nodes.length; // number of matches
+	if (M === 0) {
+		return undefined;
+	}
 	const N = M + 1; // number of participants
 	const R = Math.log2(N); // number of rounds
 	const GR = N / 2; // number of grid rows
@@ -50,7 +53,9 @@ export function TreeView({ tree }) {
 							rowEnd={rowEnd}
 							colEnd={colEnd}
 						>
-							<MatchBracketContent node={node} />
+							<MatchBracketContent
+								node={{ treeID: tree.id, treeIdx, ...node }}
+							/>
 						</Bracket>,
 					);
 				} else if (node && node.type === 'bye') {

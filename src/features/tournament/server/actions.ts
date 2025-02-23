@@ -140,6 +140,7 @@ export async function processTreeDocumentForFrontendConsumption(
 	);
 
 	return {
+		id: tree._id,
 		nodes,
 	};
 }

@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { ScoreInput } from '@/app/tournament/[tournamentID]/(view)/@tree/_components/score-input';
 
 export function Bracket({
 	children,
@@ -30,42 +31,13 @@ export function Bracket({
 
 // @ts-expect-error asdkjands
 export function MatchBracketContent({ node }) {
-	const matchOver = node.wonSetsA >= 2 || node.wonSetsB >= 2;
-	const setsATextColor = matchOver
-		? node.wonSetsA >= 2
-			? 'text-red-600'
-			: 'text-green-500'
-		: undefined;
-	const setsBTextColor = matchOver
-		? node.wonSetsB >= 2
-			? 'text-red-600'
-			: 'text-green-500'
-		: undefined;
-
 	return (
 		<>
 			<div className="bg-white text-black border-primary-800 border text-center p-1 rounded-sm">
 				{node.participantA.name}
 			</div>
 			<div className="text-primary-foreground py-1 px-2 rounded-sm font-semibold">
-				<form className="space-x-1 flex items-center">
-					<input
-						type="number"
-						name="wonSetsA"
-						className={`w-10 text-center border border-gray-300 rounded p-1 ${setsATextColor} [&::-webkit-inner-spin-button]:appearance-none 
-         [&::-webkit-outer-spin-button]:appearance-none`}
-						placeholder="0"
-					/>
-					<span className="font-bold">:</span>
-					<input
-						type="number"
-						name="wonSetsB"
-						className={`w-10 text-center border border-gray-300 rounded p-1 ${setsBTextColor} [&::-webkit-inner-spin-button]:appearance-none 
-         [&::-webkit-outer-spin-button]:appearance-none`}
-						placeholder="0"
-					/>
-					<button type="submit" className="invisible"></button>
-				</form>
+				<ScoreInput node={node} />
 			</div>
 			<div className="bg-white text-black border-primary-800 border text-center p-1 rounded-sm">
 				{node.participantB.name}

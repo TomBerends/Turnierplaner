@@ -1,0 +1,22 @@
+import { InferRequestType, InferResponseType } from 'hono';
+import { client } from '@/lib/rpc';
+import { useMutation } from '@tanstack/react-query';
+
+type ResponseType = InferResponseType<
+	(typeof client.api.match)[':matchID']['$patch']
+>;
+type RequestType = InferRequestType<
+	(typeof client.api.match)[':matchID']['$patch']
+>;
+
+export function useSubmitScore() {
+	return useMutation<ResponseType, Error, RequestType>({
+		mutationFn: async ({ json, param }) => {
+			const response = await client.api.match[':matchID']['$patch']({
+				json,
+				param,
+			});
+			return await response.json();
+		},
+	});
+}
