@@ -20,6 +20,7 @@ export interface TournamentAttributes {
 	applicationType: ApplicationType;
 	participants: Types.ObjectId[];
 	participantRequests: Types.ObjectId[];
+	tree?: Types.ObjectId;
 }
 
 export interface TournamentDTO {
@@ -35,6 +36,7 @@ export interface TournamentDTO {
 	applicationType: string;
 	participants: string[];
 	participantRequests: string[];
+	tree?: string;
 }
 
 type TournamentModel = Model<TournamentAttributes, {}, TournamentMethods>;
@@ -104,6 +106,10 @@ const tournamentSchema: Schema<
 			required: true,
 			default: [],
 		},
+		tree: {
+			type: Schema.Types.ObjectId,
+			ref: 'Tree',
+		},
 	},
 	{
 		timestamps: true,
@@ -141,6 +147,7 @@ tournamentSchema.method(
 			participantRequests: this.participantRequests.map((id) =>
 				id.toString(),
 			),
+			tree: this.tree?.toString(),
 		};
 	},
 );

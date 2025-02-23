@@ -8,10 +8,22 @@ import Tournament, { TournamentDocument } from '@/models/tournament';
 import { sessionMiddleware } from '@/lib/session-middleware';
 import { dbConnection } from '@/lib/db-connection';
 import ParticipantData from '@/models/participant-data';
-import Participant from '@/models/participant';
+import Participant, { ParticipantDocument } from '@/models/participant';
 import { decodeSession, getSessionCookie } from '@/lib/session';
 import User, { UserDocument } from '@/models/user';
-import { getTournament } from './actions';
+import {
+	createTournament,
+	getTournament,
+	getTournamentTree,
+	processTreeDocumentForFrontendConsumption,
+} from './actions';
+import {
+	clearRevisionedTreeLayers,
+	createEmptyTree,
+	genFirstLayer,
+	populateFirstLayer,
+} from '@/features/tournament/server/tree-generation';
+import Tree, { TreeDocument } from '@/models/tree';
 
 const app = new Hono()
 	.get('/:tournamentID', async (c) => {
@@ -21,37 +33,30 @@ const app = new Hono()
 
 		return c.json({ succes: true, data: tournament });
 	})
+	.get('/:tournamentID/tree', async (c) => {
+		const { tournamentID } = c.req.param();
+
+		const tree: TreeDocument | null = await getTournamentTree(tournamentID);
+		if (!tree) {
+			return c.json({ success: false }, 404);
+		}
+
+		const processedTree =
+			await processTreeDocumentForFrontendConsumption(tree);
+
+		return c.json({ success: true, data: processedTree });
+	})
 	.post(
 		'/',
 		sessionMiddleware,
 		zValidator('json', tournamentCreationSchema),
 		async (c) => {
-			const {
-				name,
-				startDate,
-				endDate,
-				maxNumberOfParticipants,
-				city,
-				postalCode,
-				street,
-				applicationType,
-			} = c.req.valid('json');
-			const admin = c.get('user');
-
-			await dbConnection();
-
-			const tournament = new Tournament({
-				name,
-				admins: [admin],
-				startDate,
-				endDate,
-				maxNumberOfParticipants,
-				city,
-				postalCode,
-				street,
-				applicationType,
-			});
-			await tournament.save();
+			const tournamentAttributes = c.req.valid('json');
+			const user = c.get('user');
+			const tournament = await createTournament(
+				user,
+				tournamentAttributes,
+			);
 
 			return c.json({ success: true, data: tournament });
 		},
@@ -130,6 +135,26 @@ const app = new Hono()
 			}
 
 			tournament.addParticipant(participant._id);
+
+			const participants: ParticipantDocument[] = [];
+			for (let i = 0; i < tournament.participants.length; i++) {
+				const participant = await Participant.findById(
+					tournament.participants[i],
+				);
+				if (!participant) {
+					continue;
+				}
+				participants.push(participant);
+			}
+
+			const firstLayer = await genFirstLayer(participants);
+
+			const tree =
+				(await Tree.findById(tournament.tree)) ||
+				(await createEmptyTree(tournament.maxNumberOfParticipants));
+			await populateFirstLayer(tree, firstLayer);
+			await clearRevisionedTreeLayers(tree);
+
 			await tournament.save();
 
 			return c.json({ success: true, data: participant });
