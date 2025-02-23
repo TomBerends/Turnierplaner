@@ -10,13 +10,16 @@ import {
 } from '@/components/ui/dialog';
 import { ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
+import { DialogProps } from '@radix-ui/react-dialog';
 
 export function Modal({
 	children,
 	className,
+	...props
 }: {
 	children: ReactNode;
 	className?: string;
+	props?: DialogProps;
 }) {
 	const router = useRouter();
 
@@ -24,6 +27,7 @@ export function Modal({
 		<Dialog
 			defaultOpen={true}
 			onOpenChange={(open) => (!open ? router.back() : undefined)}
+			{...props}
 		>
 			<DialogContent className={className}>{children}</DialogContent>
 		</Dialog>
