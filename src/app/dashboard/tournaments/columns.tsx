@@ -13,6 +13,10 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Checkbox } from '@/components/ui/checkbox';
+import {
+	DeleteTournamentDialog,
+	DeleteTournamentTrigger,
+} from './delete-Tournament-Dialog';
 
 export const columns: ColumnDef<TournamentDTO>[] = [
 	{
@@ -77,30 +81,68 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 		cell: ({ row }) => {
 			const tournament = row.original;
 
+			const handleDelete = async () => {
+				try {
+					const response = await fetch(
+						`/api/tournament/${tournament._id}`,
+						{
+							method: 'DELETE',
+						},
+					);
+
+					if (!response.ok) {
+						const errorMessage = await response.text();
+						console.error('Fehler beim Löschen:', errorMessage);
+						//alert(`Fehler: ${errorMessage || 'Turnier konnte nicht gelöscht werden'}`);
+						return;
+					}
+
+					//alert('Turnier erfolgreich gelöscht');
+				} catch (error) {
+					console.error('Löschfehler:', error);
+					//alert('Es gab ein Problem beim Löschen des Turniers. Bitte versuche es später erneut.');
+				}
+			};
+
 			return (
-				<DropdownMenu>
-					<DropdownMenuTrigger asChild>
-						<Button variant="ghost" className="h-8 w-8 p-0">
-							<span className="sr-only">Aktionsmenü öffnen</span>
-							<MoreHorizontal className="h-4 w-4" />
-						</Button>
-					</DropdownMenuTrigger>
-					<DropdownMenuContent align="end">
-						<DropdownMenuLabel>Aktionen</DropdownMenuLabel>
-						<DropdownMenuItem asChild>
-							<Link href={`/tournament/${tournament._id}`}>
-								Ansehen
-							</Link>
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() =>
-								navigator.clipboard.writeText(tournament._id)
-							}
-						>
-							Turnier-ID kopieren
-						</DropdownMenuItem>
-					</DropdownMenuContent>
-				</DropdownMenu>
+				<DeleteTournamentDialog>
+					<DropdownMenu>
+						<DropdownMenuTrigger asChild>
+							<Button variant="ghost" className="h-8 w-8 p-0">
+								<span className="sr-only">
+									Aktionsmenü öffnen
+								</span>
+								<MoreHorizontal className="h-4 w-4" />
+							</Button>
+						</DropdownMenuTrigger>
+						<DropdownMenuContent align="end">
+							<DropdownMenuLabel>Aktionen</DropdownMenuLabel>
+							<DropdownMenuItem asChild>
+								<Link href={`/tournament/${tournament._id}`}>
+									Ansehen
+								</Link>
+							</DropdownMenuItem>
+							<DropdownMenuItem
+								onClick={() =>
+									navigator.clipboard.writeText(
+										tournament._id,
+									)
+								}
+							>
+								Turnier-ID kopieren
+							</DropdownMenuItem>
+
+							<DeleteTournamentTrigger>
+								<DropdownMenuItem
+									onClick={handleDelete}
+									className="text-red-600"
+								>
+									Turnier löschen
+								</DropdownMenuItem>
+							</DeleteTournamentTrigger>
+						</DropdownMenuContent>
+					</DropdownMenu>
+				</DeleteTournamentDialog>
 			);
 		},
 	},

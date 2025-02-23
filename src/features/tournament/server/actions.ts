@@ -165,6 +165,24 @@ export async function getParticipants(tournamentID: string) {
 	);
 }
 
+export async function deleteTournament(
+	tournamentId: string,
+	user: UserDocument,
+) {
+	await dbConnection();
+
+	const tournament = await Tournament.findById(tournamentId);
+	if (!tournament) {
+		throw new Error('Turnier nicht gefunden');
+	}
+
+	if (!tournament.admins.includes(user._id)) {
+		throw new Error('Nicht autorisiert, dieses Turnier zu löschen');
+	}
+
+	await Tournament.findByIdAndDelete(tournamentId);
+}
+
 export async function createTournament(
 	owner: UserDocument,
 	tournamentAttributes: Omit<

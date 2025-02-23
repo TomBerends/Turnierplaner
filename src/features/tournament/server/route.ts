@@ -16,6 +16,7 @@ import {
 	getTournament,
 	getTournamentTree,
 	processTreeDocumentForFrontendConsumption,
+	deleteTournament,
 } from './actions';
 import {
 	clearRevisionedTreeLayers,
@@ -33,6 +34,28 @@ const app = new Hono()
 
 		return c.json({ succes: true, data: tournament });
 	})
+
+	.delete('/:tournamentID', sessionMiddleware, async (c) => {
+		try {
+			const user = c.get('user');
+			const { tournamentID } = c.req.param();
+
+			await deleteTournament(tournamentID, user);
+			return c.json({
+				success: true,
+				message: 'Turnier erfolgreich gelöscht',
+			});
+		} catch (error) {
+			return c.json(
+				{
+					success: false,
+					message: error instanceof Error ? error.message : 'Fehler',
+				},
+				400,
+			);
+		}
+	})
+
 	.get('/:tournamentID/tree', async (c) => {
 		const { tournamentID } = c.req.param();
 
