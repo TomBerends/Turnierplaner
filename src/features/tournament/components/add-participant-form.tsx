@@ -48,10 +48,6 @@ export function AddParticipantForm({ tournamentID }: { tournamentID: string }) {
 				onSubmit={form.handleSubmit(onSubmit)}
 				className="grid-2 grid-cols-2 gap-2"
 			>
-				<span className="text-black">
-					Oder fülle die Felder aus, um ein Spieler für das Turnier
-					anzumelden.
-				</span>
 				<Separator className="my-2" />
 				<FormField
 					name="name"
