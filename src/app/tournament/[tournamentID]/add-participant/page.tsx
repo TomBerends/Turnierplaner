@@ -1,4 +1,6 @@
-import { TournamentRegistrationForm } from '@/features/tournament/components/tournament-registration-form';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+import { AddParticipantForm } from '@/features/tournament/components/add-participant-form';
 
 export default async function Page({
 	params,
@@ -7,5 +9,14 @@ export default async function Page({
 }) {
 	const { tournamentID } = await params;
 
-	return <TournamentRegistrationForm tournamentID={tournamentID} />;
+	return (
+		<Card className="w-[700px] mx-auto mt-10">
+			<CardHeader>
+				<CardTitle>Teilnehmer anmelden</CardTitle>
+			</CardHeader>
+			<CardContent>
+				<AddParticipantForm tournamentID={tournamentID} />
+			</CardContent>
+		</Card>
+	);
 }

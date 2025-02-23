@@ -48,3 +48,20 @@ export const tournamentRegistrationSchema = z.object({
 		.max(25, 'Bitte trage eine gültige Leistungsklasse ein!')
 		.optional(),
 });
+
+export const addParticipantSchema = z.object({
+	tournamentID: z
+		.string({ required_error: 'Turnier-ID fehlt!' })
+		.refine((val) => mongoose.Types.ObjectId.isValid(val)),
+	name: z
+		.string({ required_error: 'Gib den vollen Namen des Spielers ein!' })
+		.trim()
+		.min(1, 'Gib einen vollen Namen ein!')
+		.optional(),
+	lk: z.coerce
+		.number()
+		.int('Gib bitte eine Nummer ein!')
+		.min(1, 'Gib die Leistungsklasse des Spielers!')
+		.max(25, 'Bitte trage eine gültige Leistungsklasse ein!')
+		.optional(),
+});

@@ -1,7 +1,5 @@
 'use client';
 
-'use client';
-
 import {
 	ColumnDef,
 	flexRender,
@@ -19,17 +17,21 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { useState } from 'react';
 
 interface DataTableProps<TData, TValue> {
 	columns: ColumnDef<TData, TValue>[];
 	data: TData[];
+	tournamentID: string;
 }
 
 export function DataTable<TData, TValue>({
 	columns,
 	data,
+	tournamentID,
 }: DataTableProps<TData, TValue>) {
+	const [isOpen, setIsOpen] = useState(true);
 	const table = useReactTable({
 		data,
 		columns,
@@ -37,69 +39,80 @@ export function DataTable<TData, TValue>({
 	});
 
 	return (
-		<div className="rounded-md border">
-			<Table>
-				<TableHeader>
-					{table.getHeaderGroups().map((headerGroup) => (
-						<TableRow key={headerGroup.id}>
-							{headerGroup.headers.map((header) => {
-								return (
-									<TableHead key={header.id}>
-										{header.isPlaceholder
-											? null
-											: flexRender(
-													header.column.columnDef
-														.header,
-													header.getContext(),
-												)}
-									</TableHead>
-								);
-							})}
-						</TableRow>
-					))}
-				</TableHeader>
-				<TableBody>
-					{table.getRowModel().rows?.length ? (
-						table.getRowModel().rows.map((row) => (
-							<TableRow
-								key={row.id}
-								data-state={row.getIsSelected() && 'ausgewählt'}
-							>
-								{row.getVisibleCells().map((cell) => (
-									<TableCell key={cell.id}>
-										{flexRender(
-											cell.column.columnDef.cell,
-											cell.getContext(),
-										)}
-									</TableCell>
-								))}
+		<div className="flex flex-col items-start">
+			<Button className="" onClick={() => setIsOpen(!isOpen)}>
+				{isOpen ? <ChevronRight /> : <ChevronLeft />}
+			</Button>
+			<div
+				className={`transition-all duration-300 ${isOpen ? 'block' : 'hidden'}`}
+			>
+				<Table>
+					<TableHeader>
+						{table.getHeaderGroups().map((headerGroup) => (
+							<TableRow key={headerGroup.id}>
+								{headerGroup.headers.map((header) => {
+									return (
+										<TableHead key={header.id}>
+											{header.isPlaceholder
+												? null
+												: flexRender(
+														header.column.columnDef
+															.header,
+														header.getContext(),
+													)}
+										</TableHead>
+									);
+								})}
 							</TableRow>
-						))
-					) : (
-						<TableRow>
+						))}
+					</TableHeader>
+					<TableBody>
+						{table.getRowModel().rows?.length ? (
+							table.getRowModel().rows.map((row) => (
+								<TableRow
+									key={row.id}
+									data-state={
+										row.getIsSelected() && 'ausgewählt'
+									}
+								>
+									{row.getVisibleCells().map((cell) => (
+										<TableCell key={cell.id}>
+											{flexRender(
+												cell.column.columnDef.cell,
+												cell.getContext(),
+											)}
+										</TableCell>
+									))}
+								</TableRow>
+							))
+						) : (
+							<TableRow>
+								<TableCell
+									colSpan={columns.length}
+									className="h-24 text-center"
+								>
+									No results.
+								</TableCell>
+							</TableRow>
+						)}
+						<TableRow style={{ background: 'unset' }}>
 							<TableCell
 								colSpan={columns.length}
-								className="h-24 text-center"
+								className="text-center"
 							>
-								No results.
+								<Button asChild>
+									<Link
+										href={`/tournament/${tournamentID}/add-participant`}
+									>
+										<Plus />
+										Teilnehmer hinzufügen
+									</Link>
+								</Button>
 							</TableCell>
 						</TableRow>
-					)}
-					<TableRow style={{ background: 'unset' }}>
-						<TableCell
-							colSpan={columns.length}
-							className="text-center"
-						>
-							<Button asChild>
-								<Link href="#">
-									<Plus />
-									Teilnehmer hinzufügen
-								</Link>
-							</Button>
-						</TableCell>
-					</TableRow>
-				</TableBody>
-			</Table>
+					</TableBody>
+				</Table>
+			</div>
 		</div>
 	);
 }

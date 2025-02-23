@@ -37,12 +37,12 @@ export default async function RootLayout({
 			<body
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
-				<Header />
-				<QueryProvider>
-					<main className="relative w-full min-h-screen">
-						{children}
-					</main>
-				</QueryProvider>
+				<div className="flex flex-col min-h-screen">
+					<Header />
+					<QueryProvider>
+						<main className="flex flex-col flex-1">{children}</main>
+					</QueryProvider>
+				</div>
 				<Footer />
 			</body>
 		</html>

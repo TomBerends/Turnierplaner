@@ -23,7 +23,7 @@ export default async function ProfilePage() {
 	}
 
 	return (
-		<div className="min-h-screen flex items-center justify-center">
+		<div className="flex items-center justify-center">
 			<Card variant="fancy" className="w-full max-w-md p-6 shadow-lg">
 				<CardHeader className="items-center text-center">
 					<CardTitle className="text-xl font-semibold">

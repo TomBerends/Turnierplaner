@@ -13,8 +13,12 @@ export default async function Page({
 	const data = participants.filter((value) => value != undefined);
 
 	return (
-		<div className="container mx-auto py-10 text-black">
-			<DataTable columns={columns} data={data}></DataTable>
+		<div className="flex py-10 text-black justify-between">
+			<DataTable
+				columns={columns}
+				data={data}
+				tournamentID={tournamentID}
+			></DataTable>
 		</div>
 	);
 }

@@ -10,10 +10,10 @@ export default function Layout({
 	participants: React.ReactNode;
 }) {
 	return (
-		<>
+		<div className="flex justify-between">
 			{children}
-			{tree}
+			<div className="flex flex-initial">{tree}</div>
 			{participants}
-		</>
+		</div>
 	);
 }
