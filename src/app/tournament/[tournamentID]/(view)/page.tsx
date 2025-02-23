@@ -18,17 +18,21 @@ export default async function Page({
 	});
 
 	return (
-		<div>
-			<div>Turniername: {tournament?.name}</div>
-			<RegisterButton
-				sessionToken={sessionToken}
-				tournamentID={tournamentID}
-			/>
-			<Button asChild>
-				<Link href={`/tournament/${tournamentID}/qr`}>
-					QR-Code generieren
-				</Link>
-			</Button>
+		<div className="flex justify-between">
+			<h1 className="font-bold text-xl">
+				Turniername: {tournament?.name}
+			</h1>
+			<div className="space-x-2">
+				<Button asChild>
+					<Link href={`/tournament/${tournamentID}/qr`}>
+						QR-Code anzeigen
+					</Link>
+				</Button>
+				<RegisterButton
+					sessionToken={sessionToken}
+					tournamentID={tournamentID}
+				/>
+			</div>
 		</div>
 	);
 }
