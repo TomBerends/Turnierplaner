@@ -201,3 +201,17 @@ export async function createTournament(
 	)._id;
 	return await tournament.save();
 }
+
+export async function lockTournament(tournamentId: string) {
+	await dbConnection();
+
+	const tournament = await Tournament.findById(tournamentId);
+	if (!tournament) {
+		throw new Error('Turnier nicht gefunden');
+	}
+
+	tournament.locked = true;
+	await tournament.save();
+
+	return tournament;
+}

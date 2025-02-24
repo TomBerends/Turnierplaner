@@ -7,6 +7,7 @@ import {
 	HydratedDocument,
 } from 'mongoose';
 import { ApplicationType } from '@/models/attributes/application-type';
+import { boolean } from 'zod';
 
 export interface TournamentAttributes {
 	name: string;
@@ -21,6 +22,7 @@ export interface TournamentAttributes {
 	participants: Types.ObjectId[];
 	participantRequests: Types.ObjectId[];
 	tree?: Types.ObjectId;
+	locked: boolean;
 }
 
 export interface TournamentDTO {
@@ -37,6 +39,7 @@ export interface TournamentDTO {
 	participants: string[];
 	participantRequests: string[];
 	tree?: string;
+	locked: boolean;
 }
 
 type TournamentModel = Model<TournamentAttributes, {}, TournamentMethods>;
@@ -110,6 +113,10 @@ const tournamentSchema: Schema<
 			type: Schema.Types.ObjectId,
 			ref: 'Tree',
 		},
+		locked: {
+			type: Boolean,
+			default: false,
+		},
 	},
 	{
 		timestamps: true,
@@ -148,6 +155,7 @@ tournamentSchema.method(
 				id.toString(),
 			),
 			tree: this.tree?.toString(),
+			locked: this.locked,
 		};
 	},
 );
