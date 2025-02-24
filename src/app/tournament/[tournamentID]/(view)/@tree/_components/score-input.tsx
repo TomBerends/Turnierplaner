@@ -1,22 +1,31 @@
 'use client';
 
 import { ScoreInputForm } from '@/features/match/components/score-input-form';
+import { useTournamentStatus } from '@/features/tournament/api/use-tournament-status';
 
-// @ts-expect-error asdasd
-export function ScoreInput({ node }) {
+export function ScoreInput({
+	node,
+	tournamentID,
+}: {
+	node: { wonSetsA: number; wonSetsB: number };
+	sessionToken: string | null;
+	tournamentID: string;
+}) {
 	const matchOver = node.wonSetsA >= 2 || node.wonSetsB >= 2;
 	const setsATextColor = matchOver
 		? node.wonSetsA >= 2
 			? 'text-green-600'
 			: 'text-red-500'
-		: undefined;
+		: '';
 	const setsBTextColor = matchOver
 		? node.wonSetsB >= 2
 			? 'text-green-600'
 			: 'text-red-500'
-		: undefined;
+		: '';
 
-	if (matchOver) {
+	const { data: status } = useTournamentStatus(tournamentID);
+
+	if (matchOver || (status && !status.isLocked)) {
 		return (
 			<div className="space-x-1 flex items-center">
 				<span

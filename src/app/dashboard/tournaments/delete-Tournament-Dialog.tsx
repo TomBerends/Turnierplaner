@@ -47,14 +47,10 @@ export function DeleteTournamentTrigger({ children }: { children: ReactNode }) {
 			if (!response.ok) {
 				const errorMessage = await response.text();
 				console.error('Fehler beim Löschen:', errorMessage);
-				//alert(`Fehler: ${errorMessage || 'Turnier konnte nicht gelöscht werden'}`);
 				return;
 			}
-
-			//alert('Turnier erfolgreich gelöscht');
 		} catch (error) {
 			console.error('Löschfehler:', error);
-			//alert('Es gab ein Problem beim Löschen des Turniers. Bitte versuche es später erneut.');
 		}
 	};
 

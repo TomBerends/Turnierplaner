@@ -72,7 +72,7 @@ export function TournamentForm() {
 					name="startDate"
 					control={form.control}
 					render={({ field }) => (
-						<FormItem className="w-32">
+						<FormItem>
 							<FormLabel>Turnierdatum</FormLabel>
 							<FormControl>
 								<Datepicker
