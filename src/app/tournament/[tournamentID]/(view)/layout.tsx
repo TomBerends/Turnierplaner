@@ -31,6 +31,7 @@ export default async function Layout({
 			<div className="flex justify-between">
 				<div className="flex flex-col flex-initial">
 					<div className="flex-initial">{tree}</div>
+
 					<div className="flex-initial mx-4 mt-3">{children}</div>
 				</div>
 				{participants}
