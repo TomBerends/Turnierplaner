@@ -11,7 +11,6 @@ import {
 	AlertDialogTitle,
 	AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import tournament from '@/models/tournament';
 import { ReactNode } from 'react';
 
 export function DeleteTournamentDialog({ children }: { children: ReactNode }) {
@@ -37,10 +36,16 @@ export function DeleteTournamentDialog({ children }: { children: ReactNode }) {
 	);
 }
 
-export function DeleteTournamentTrigger({ children }: { children: ReactNode }) {
+export function DeleteTournamentTrigger({
+	children,
+	tournamentID,
+}: {
+	children: ReactNode;
+	tournamentID: string;
+}) {
 	const handleDelete = async () => {
 		try {
-			const response = await fetch(`/api/tournament/${tournament._id}`, {
+			const response = await fetch(`/api/tournament/${tournamentID}`, {
 				method: 'DELETE',
 			});
 

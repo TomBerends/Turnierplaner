@@ -24,6 +24,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ChevronDown, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { useState } from 'react';
+import { useTournamentContext } from '../tournament-context';
 import { Input } from '@/components/ui/input';
 import {
 	DropdownMenu,
@@ -43,6 +44,7 @@ export function DataTable<TData, TValue>({
 	data,
 	tournamentID,
 }: DataTableProps<TData, TValue>) {
+	const tournamentContext = useTournamentContext();
 	const [sorting, setSorting] = useState<SortingState>([]);
 	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 	const [rowSelection, setRowSelection] = useState({});
@@ -165,21 +167,24 @@ export function DataTable<TData, TValue>({
 									</TableCell>
 								</TableRow>
 							)}
-							<TableRow style={{ background: 'unset' }}>
-								<TableCell
-									colSpan={columns.length}
-									className="text-center"
-								>
-									<Button asChild>
-										<Link
-											href={`/tournament/${tournamentID}/add-participant`}
+							{tournamentContext &&
+								tournamentContext.role === 'admin' && (
+									<TableRow style={{ background: 'unset' }}>
+										<TableCell
+											colSpan={columns.length}
+											className="text-center"
 										>
-											<Plus />
-											Teilnehmer hinzufügen
-										</Link>
-									</Button>
-								</TableCell>
-							</TableRow>
+											<Button asChild>
+												<Link
+													href={`/tournament/${tournamentID}/add-participant`}
+												>
+													<Plus />
+													Teilnehmer hinzufügen
+												</Link>
+											</Button>
+										</TableCell>
+									</TableRow>
+								)}
 						</TableBody>
 					</Table>
 				</div>
