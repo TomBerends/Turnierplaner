@@ -40,7 +40,7 @@ export function DeleteTournamentDialog({ children }: { children: ReactNode }) {
 export function DeleteTournamentTrigger({ children }: { children: ReactNode }) {
 	const handleDelete = async () => {
 		try {
-			const response = await fetch(`/api/tournament/${tournament._id}`, {
+			const response = await fetch(`/api/tournament/${tournament}`, {
 				method: 'DELETE',
 			});
 

@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { useState } from 'react';
+import { useTournamentStatus } from '@/features/tournament/api/use-tournament-status';
 
 interface DataTableProps<TData, TValue> {
 	columns: ColumnDef<TData, TValue>[];
@@ -37,6 +38,7 @@ export function DataTable<TData, TValue>({
 		columns,
 		getCoreRowModel: getCoreRowModel(),
 	});
+	const { data: status } = useTournamentStatus(tournamentID);
 
 	return (
 		<div className="flex flex-col items-start">
@@ -95,21 +97,24 @@ export function DataTable<TData, TValue>({
 								</TableCell>
 							</TableRow>
 						)}
-						<TableRow style={{ background: 'unset' }}>
-							<TableCell
-								colSpan={columns.length}
-								className="text-center"
-							>
-								<Button asChild>
-									<Link
-										href={`/tournament/${tournamentID}/add-participant`}
-									>
-										<Plus />
-										Teilnehmer hinzufügen
-									</Link>
-								</Button>
-							</TableCell>
-						</TableRow>
+
+						{status && !status.isLocked && (
+							<TableRow style={{ background: 'unset' }}>
+								<TableCell
+									colSpan={columns.length}
+									className="text-center"
+								>
+									<Button asChild>
+										<Link
+											href={`/tournament/${tournamentID}/add-participant`}
+										>
+											<Plus />
+											Teilnehmer hinzufügen
+										</Link>
+									</Button>
+								</TableCell>
+							</TableRow>
+						)}
 					</TableBody>
 				</Table>
 			</div>

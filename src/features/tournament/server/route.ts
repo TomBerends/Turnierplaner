@@ -32,7 +32,7 @@ const app = new Hono()
 
 		const tournament = getTournament(tournamentID);
 
-		return c.json({ success: true, data: tournament }); // "succes" zu "success" geändert
+		return c.json({ success: true, data: tournament });
 	})
 	.delete('/:tournamentID', sessionMiddleware, async (c) => {
 		try {
@@ -194,11 +194,23 @@ const app = new Hono()
 			);
 		}
 
-		// Setze das locked-Feld auf true
 		tournament.locked = true;
 		await tournament.save();
 
 		return c.json({ success: true, message: 'Turnier wurde gesperrt' });
+	})
+	.get('/:tournamentID/status', async (c) => {
+		const { tournamentID } = c.req.param();
+		const tournament = await Tournament.findById(tournamentID);
+
+		if (!tournament) {
+			return c.json(
+				{ success: false, message: 'Turnier nicht gefunden' },
+				404,
+			);
+		}
+
+		return c.json({ success: true, isLocked: tournament.locked });
 	});
 
 export default app;

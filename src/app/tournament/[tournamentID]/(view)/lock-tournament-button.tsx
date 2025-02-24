@@ -1,7 +1,7 @@
 'use client';
 
 import { useLockTournament } from '@/features/tournament/api/use-lock-tournament';
-import { Button } from 'react-day-picker';
+import { Button } from '@/components/ui/button';
 
 export function LockTournamentButton({
 	tournamentID,

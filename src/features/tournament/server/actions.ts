@@ -187,7 +187,7 @@ export async function createTournament(
 	owner: UserDocument,
 	tournamentAttributes: Omit<
 		TournamentAttributes,
-		'admins' | 'participants' | 'participantRequests'
+		'admins' | 'participants' | 'participantRequests' | 'locked'
 	>,
 ) {
 	const tournament = new Tournament({
