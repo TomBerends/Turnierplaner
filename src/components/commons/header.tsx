@@ -16,8 +16,8 @@ export async function Header() {
 					>
 						<Image
 							src="/images/logo.png"
-							width={187}
-							height={10}
+							width={50}
+							height={3}
 							alt="IBS-Turnierplaner Logo"
 						/>
 					</Link>
