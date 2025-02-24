@@ -72,7 +72,7 @@ export function TournamentForm() {
 					name="startDate"
 					control={form.control}
 					render={({ field }) => (
-						<FormItem>
+						<FormItem className="col-span-2 flex flex-col">
 							<FormLabel>Turnierdatum</FormLabel>
 							<FormControl>
 								<Datepicker
@@ -88,7 +88,7 @@ export function TournamentForm() {
 					name="endDate"
 					control={form.control}
 					render={({ field }) => (
-						<FormItem>
+						<FormItem className="col-span-2 flex flex-col">
 							<FormLabel>Ende der Anmeldefrist</FormLabel>
 							<FormControl>
 								<Datepicker
