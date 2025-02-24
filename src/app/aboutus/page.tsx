@@ -1,5 +1,6 @@
 import React from 'react';
 import { AnimatedLink } from '@/components/commons/animated-link';
+import Image from 'next/image';
 
 export default function AboutUs() {
 	return (
@@ -102,9 +103,11 @@ export default function AboutUs() {
 									key={index}
 									className="flex items-center space-x-4 bg-gray-100 p-4 rounded-lg shadow-md"
 								>
-									<img
+									<Image
 										src={person.img}
 										alt={person.name}
+										width={64}
+										height={64}
 										className="w-16 h-16 rounded-full object-cover border-2 border-primary"
 									/>
 									<div>
