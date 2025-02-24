@@ -1,9 +1,13 @@
 'use client';
 
 import { ScoreInputForm } from '@/features/match/components/score-input-form';
+import { useTournamentContext } from '@/app/tournament/[tournamentID]/(view)/tournament-context';
 
 // @ts-expect-error asdasd
 export function ScoreInput({ node }) {
+	const tournamentContext = useTournamentContext();
+	const role = tournamentContext?.role;
+
 	const matchOver = node.wonSetsA >= 2 || node.wonSetsB >= 2;
 	const setsATextColor = matchOver
 		? node.wonSetsA >= 2
@@ -16,7 +20,7 @@ export function ScoreInput({ node }) {
 			: 'text-red-500'
 		: undefined;
 
-	if (matchOver) {
+	if (role !== 'admin' || matchOver) {
 		return (
 			<div className="space-x-1 flex items-center">
 				<span

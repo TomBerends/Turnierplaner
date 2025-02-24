@@ -1,59 +1,40 @@
-'use client';
-
 import { ReactNode } from 'react';
 import React from 'react';
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
-import { Button } from '@/components/ui/button';
+import { TournamentContextProvider } from '@/app/tournament/[tournamentID]/(view)/tournament-context';
+import { getUser } from '@/features/auth/actions';
+import Tournament from '@/models/tournament';
 
-export default function Layout({
+export default async function Layout({
+	params,
 	children,
 	modal,
 	tree,
 	participants,
 }: {
+	params: Promise<{ tournamentID: string }>;
 	children: ReactNode;
 	modal: ReactNode;
 	tree: ReactNode;
 	participants: ReactNode;
 }) {
-	const printRef = React.useRef<HTMLDivElement | null>(null);
+	const { tournamentID } = await params;
+	const user = await getUser();
+	const tournament = await Tournament.findById(tournamentID);
+	const role =
+		tournament && user && tournament.admins.includes(user._id)
+			? 'admin'
+			: 'participant';
 
-	const handleDownloadPdf = async () => {
-		const element = printRef.current;
-		if (!element) {
-			console.error('Das Element ist null oder nicht vorhanden');
-			return;
-		}
-		const canvas = await html2canvas(element);
-		const data = canvas.toDataURL('image/png');
-
-		const pdf = new jsPDF();
-		const imgProperties = pdf.getImageProperties(data);
-		const pdfWidth = pdf.internal.pageSize.getWidth();
-		const pdfHeight =
-			(imgProperties.height * pdfWidth) / imgProperties.width;
-
-		pdf.addImage(data, 'PNG', 0, 0, pdfWidth, pdfHeight);
-		pdf.save('print.pdf');
-	};
 	return (
-		<>
+		<TournamentContextProvider context={{ role }}>
 			<div className="absolute">{modal}</div>
 			<div className="flex justify-between">
 				<div className="flex flex-col flex-initial">
-					<div ref={printRef}>
-						<div className="flex-initial">{tree}</div>
-					</div>
-					<div className="flex-initial mx-4 mt-3">
-						{children}
-						<Button onClick={handleDownloadPdf}>
-							als PDF herunterladen
-						</Button>
-					</div>
+					<div className="flex-initial">{tree}</div>
+					<div className="flex-initial mx-4 mt-3">{children}</div>
 				</div>
 				{participants}
 			</div>
-		</>
+		</TournamentContextProvider>
 	);
 }

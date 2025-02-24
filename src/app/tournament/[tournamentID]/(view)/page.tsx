@@ -4,6 +4,7 @@ import { RegisterButton } from './register-button';
 import { getSessionToken } from '@/features/auth/actions';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { ToPDFButton } from '@/app/tournament/[tournamentID]/(view)/to-pdf-button';
 
 export default async function Page({
 	params,
@@ -32,6 +33,7 @@ export default async function Page({
 					sessionToken={sessionToken}
 					tournamentID={tournamentID}
 				/>
+				<ToPDFButton>Als PDF exportieren</ToPDFButton>
 			</div>
 		</div>
 	);

@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { useState } from 'react';
+import { useTournamentContext } from '../tournament-context';
 
 interface DataTableProps<TData, TValue> {
 	columns: ColumnDef<TData, TValue>[];
@@ -31,6 +32,7 @@ export function DataTable<TData, TValue>({
 	data,
 	tournamentID,
 }: DataTableProps<TData, TValue>) {
+	const tournamentContext = useTournamentContext();
 	const [isOpen, setIsOpen] = useState(true);
 	const table = useReactTable({
 		data,
@@ -95,21 +97,24 @@ export function DataTable<TData, TValue>({
 								</TableCell>
 							</TableRow>
 						)}
-						<TableRow style={{ background: 'unset' }}>
-							<TableCell
-								colSpan={columns.length}
-								className="text-center"
-							>
-								<Button asChild>
-									<Link
-										href={`/tournament/${tournamentID}/add-participant`}
+						{tournamentContext &&
+							tournamentContext.role === 'admin' && (
+								<TableRow style={{ background: 'unset' }}>
+									<TableCell
+										colSpan={columns.length}
+										className="text-center"
 									>
-										<Plus />
-										Teilnehmer hinzufügen
-									</Link>
-								</Button>
-							</TableCell>
-						</TableRow>
+										<Button asChild>
+											<Link
+												href={`/tournament/${tournamentID}/add-participant`}
+											>
+												<Plus />
+												Teilnehmer hinzufügen
+											</Link>
+										</Button>
+									</TableCell>
+								</TableRow>
+							)}
 					</TableBody>
 				</Table>
 			</div>
