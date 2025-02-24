@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { getSessionToken } from '@/features/auth/actions';
 import { User } from 'lucide-react';
+import Image from 'next/image';
 
 export async function Header() {
 	const sessionToken = await getSessionToken();
@@ -13,7 +14,12 @@ export async function Header() {
 						href="/"
 						className="self-center text-xl font-semibold whitespace-nowrap text-primary-foreground"
 					>
-						IBS Turnierplaner
+						<Image
+							src="/images/logo.png"
+							width={187}
+							height={10}
+							alt="IBS-Turnierplaner Logo"
+						/>
 					</Link>
 					<div className="flex-grow justify-center hidden md:flex">
 						<ul className="flex space-x-8 font-medium">
