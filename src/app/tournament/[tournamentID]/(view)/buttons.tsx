@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { LockTournamentButton } from './lock-tournament-button';
 import { useTournamentStatus } from '@/features/tournament/api/use-tournament-status';
+import { ToPDFButton } from './to-pdf-button';
 
 export function Buttons({
 	sessionToken,
@@ -32,6 +33,7 @@ export function Buttons({
 					></LockTournamentButton>
 				</>
 			)}
+			<ToPDFButton>Als PDF exportieren</ToPDFButton>
 		</div>
 	);
 }

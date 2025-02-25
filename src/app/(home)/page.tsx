@@ -57,8 +57,8 @@ export default async function HomePage() {
 function HomeComponentLoggedIn() {
 	return (
 		<div className="relative flex flex-col justify-center overflow-hidden bg-white py-6 sm:py-12">
-			<div className="flex justify-center gap-4">
-				<div className="group relative cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
+			<div className="flex flex-wrap justify-center gap-6 md:flex-nowrap">
+				<div className="group relative w-full cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
 					<span className="absolute top-10 z-0 h-20 w-20 rounded-full bg-primary-500 transition-all duration-300 group-hover:scale-[10]"></span>
 					<div className="relative z-10 mx-auto max-w-md">
 						<span className="grid h-20 w-20 place-items-center rounded-full bg-primary-500 transition-all duration-300 group-hover:bg-primary-400">
@@ -69,9 +69,9 @@ function HomeComponentLoggedIn() {
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="white"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
 								className="lucide lucide-medal"
 							>
 								<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" />
@@ -84,7 +84,7 @@ function HomeComponentLoggedIn() {
 						</span>
 						<div className="space-y-4 pt-4 text-base leading-7 text-gray-600 transition-all duration-300 group-hover:text-white/90">
 							<p>
-								Erstelle ein Turnier und finde heraus wer der
+								Erstelle ein Turnier und finde heraus, wer der
 								beste Spieler in deinem Umkreis ist!
 							</p>
 						</div>
@@ -95,8 +95,7 @@ function HomeComponentLoggedIn() {
 						</p>
 					</div>
 				</div>
-
-				<div className="group relative cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
+				<div className="group relative w-full cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
 					<span className="absolute top-10 z-0 h-20 w-20 rounded-full bg-primary-500 transition-all duration-300 group-hover:scale-[10]"></span>
 					<div className="relative z-10 mx-auto max-w-md">
 						<span className="grid h-20 w-20 place-items-center rounded-full bg-primary-500 transition-all duration-300 group-hover:bg-primary-400">
@@ -107,9 +106,9 @@ function HomeComponentLoggedIn() {
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="white"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
 								className="lucide lucide-users-round"
 							>
 								<path d="M18 21a8 8 0 0 0-16 0" />
@@ -119,8 +118,8 @@ function HomeComponentLoggedIn() {
 						</span>
 						<div className="space-y-4 pt-4 text-base leading-7 text-gray-600 transition-all duration-300 group-hover:text-white/90">
 							<p>
-								Finde heraus wer wir sind und was unsere Mission
-								ist!
+								Finde heraus, wer wir sind und was unsere
+								Mission ist!
 							</p>
 						</div>
 						<p>
@@ -130,8 +129,7 @@ function HomeComponentLoggedIn() {
 						</p>
 					</div>
 				</div>
-
-				<div className="group relative cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
+				<div className="group relative w-full cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
 					<span className="absolute top-10 z-0 h-20 w-20 rounded-full bg-primary-500 transition-all duration-300 group-hover:scale-[10]"></span>
 					<div className="relative z-10 mx-auto max-w-md">
 						<span className="grid h-20 w-20 place-items-center rounded-full bg-primary-500 transition-all duration-300 group-hover:bg-primary-400">
@@ -142,9 +140,9 @@ function HomeComponentLoggedIn() {
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="white"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
 								className="lucide lucide-layout-dashboard"
 							>
 								<rect width="7" height="9" x="3" y="3" rx="1" />
@@ -192,8 +190,8 @@ function HomeComponentLoggedIn() {
 function HomeComponentLoggedOut() {
 	return (
 		<div className="relative flex flex-col justify-center overflow-hidden bg-white py-6 sm:py-12">
-			<div className="flex justify-center gap-4">
-				<div className="group relative cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
+			<div className="flex flex-wrap justify-center gap-6 md:flex-nowrap">
+				<div className="group relative w-full cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
 					<span className="absolute top-10 z-0 h-20 w-20 rounded-full bg-primary-500 transition-all duration-300 group-hover:scale-[10]"></span>
 					<div className="relative z-10 mx-auto max-w-md">
 						<span className="grid h-20 w-20 place-items-center rounded-full bg-primary-500 transition-all duration-300 group-hover:bg-primary-400">
@@ -204,9 +202,9 @@ function HomeComponentLoggedOut() {
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="white"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
 								className="lucide lucide-bot"
 							>
 								<path d="M12 8V4H8" />
@@ -232,8 +230,7 @@ function HomeComponentLoggedOut() {
 						</div>
 					</div>
 				</div>
-
-				<div className="group relative cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
+				<div className="group relative w-full cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
 					<span className="absolute top-10 z-0 h-20 w-20 rounded-full bg-primary-500 transition-all duration-300 group-hover:scale-[10]"></span>
 					<div className="relative z-10 mx-auto max-w-md">
 						<span className="grid h-20 w-20 place-items-center rounded-full bg-primary-500 transition-all duration-300 group-hover:bg-primary-400">
@@ -244,9 +241,9 @@ function HomeComponentLoggedOut() {
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="white"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
 								className="lucide lucide-monitor-smartphone"
 							>
 								<path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
@@ -270,8 +267,7 @@ function HomeComponentLoggedOut() {
 						</div>
 					</div>
 				</div>
-
-				<div className="group relative cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
+				<div className="group relative w-full cursor-pointer overflow-hidden bg-white px-6 pt-10 pb-8 shadow-xl ring-1 ring-gray-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:max-w-sm sm:rounded-lg sm:px-10">
 					<span className="absolute top-10 z-0 h-20 w-20 rounded-full bg-primary-500 transition-all duration-300 group-hover:scale-[10]"></span>
 					<div className="relative z-10 mx-auto max-w-md">
 						<span className="grid h-20 w-20 place-items-center rounded-full bg-primary-500 transition-all duration-300 group-hover:bg-primary-400">
@@ -282,9 +278,9 @@ function HomeComponentLoggedOut() {
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="white"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
 								className="lucide lucide-file-sliders"
 							>
 								<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />

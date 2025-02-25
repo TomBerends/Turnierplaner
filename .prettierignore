@@ -5,3 +5,4 @@ bun.lockb
 /.husky/
 /src/app/_fonts/
 *.ico
+public/images/*

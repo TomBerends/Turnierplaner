@@ -42,7 +42,7 @@ export function Footer() {
 							<ul className="leading-8">
 								<li>
 									<Link
-										href="#"
+										href="/aboutus"
 										className="hover:text-primary-300"
 									>
 										Über Uns

@@ -1,5 +1,4 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-
 import { AddParticipantForm } from '@/features/tournament/components/add-participant-form';
 
 export default async function Page({

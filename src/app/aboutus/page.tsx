@@ -1,11 +1,19 @@
 import React from 'react';
 import { AnimatedLink } from '@/components/commons/animated-link';
+import Image from 'next/image';
 
 export default function AboutUs() {
 	return (
-		<div className="bg-gradient-to-r from-gray-50 to-gray-100 min-h-screen py-12">
-			<div className="container mx-auto max-w-5xl px-6">
-				<div className="bg-white rounded-lg shadow-xl p-8">
+		<div
+			className="relative min-h-screen py-12"
+			style={{
+				backgroundImage: "url('/images/tennis-wallpaper2.jpg')",
+				backgroundSize: 'cover',
+				backgroundPosition: 'center',
+			}}
+		>
+			<div className="container mx-auto max-w-5xl px-6 relative z-10">
+				<div className="bg-white bg-opacity-90 rounded-lg shadow-xl p-8">
 					<h1 className="text-4xl font-extrabold text-gray-800 text-center mb-10">
 						<span className="text-primary">Über Uns</span>
 					</h1>
@@ -30,7 +38,7 @@ export default function AboutUs() {
 					<div className="border-b border-gray-300 my-6"></div>
 
 					<section className="mb-8">
-						<h2 className="text-2xl font-bold text-gray-800 mb-4">
+						<h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
 							Unsere Mission
 						</h2>
 						<p className="text-gray-600">
@@ -45,32 +53,77 @@ export default function AboutUs() {
 					</section>
 
 					<section className="mb-8">
-						<h2 className="text-2xl font-bold text-gray-800 mb-4">
+						<h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+							Unsere Vision
+						</h2>
+						<p className="text-gray-600">
+							Wir möchten die Art und Weise verändern, wie
+							Tennisturniere organisiert werden. Unsere Plattform
+							wächst stetig weiter, und wir arbeiten
+							kontinuierlich an neuen Funktionen, um das Erlebnis
+							für Turnierleiter und Spieler noch angenehmer zu
+							gestalten.
+						</p>
+					</section>
+
+					<section className="mb-8">
+						<h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
 							Das Team
 						</h2>
-						<p className="text-gray-600 mb-4">
+						<p className="text-gray-600 text-center mb-6">
 							Hinter dieser Plattform stehen vier begeisterte
 							Entwickler, die nicht nur die technische Umsetzung,
 							sondern auch die Leidenschaft für den Tennissport
 							teilen.
 						</p>
-						<ul className="list-disc list-inside text-gray-600">
-							<li>
-								<strong>Masen</strong> – Frontend & Datenbank
-							</li>
-							<li>
-								<strong>Tom</strong> – Backend & Logik
-							</li>
-							<li>
-								<strong>Fynn-Luca</strong> – Koordination &
-								Performance
-							</li>
-							<li>
-								<strong>Jan</strong> – Entwicklung & UI/UX
-								Design
-							</li>
-						</ul>
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+							{[
+								{
+									name: 'Masen',
+									role: 'Frontend & Datenbank',
+									img: '/images/masen.jpg',
+								},
+								{
+									name: 'Tom',
+									role: 'Backend & Logik',
+									img: '/images/tom.jpg',
+								},
+								{
+									name: 'Fynn-Luca',
+									role: 'Koordination & Performance',
+									img: '/images/fynn-luca.jpg',
+								},
+								{
+									name: 'Jan',
+									role: 'Entwicklung & UI/UX Design',
+									img: '/images/jan.jpg',
+								},
+							].map((person, index) => (
+								<div
+									key={index}
+									className="flex items-center space-x-4 bg-gray-100 p-4 rounded-lg shadow-md"
+								>
+									<Image
+										src={person.img}
+										alt={person.name}
+										width={64}
+										height={64}
+										className="w-16 h-16 rounded-full object-cover border-2 border-primary"
+									/>
+									<div>
+										<p className="text-lg font-semibold text-gray-800">
+											{person.name}
+										</p>
+										<p className="text-gray-600">
+											{person.role}
+										</p>
+									</div>
+								</div>
+							))}
+						</div>
 					</section>
+
+					<div className="border-b border-gray-300 my-6"></div>
 
 					<section className="mb-8">
 						<h2 className="text-2xl font-bold text-gray-800 mb-4">

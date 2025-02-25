@@ -2,6 +2,8 @@
 
 import { useGetTournamentTree } from '@/features/tournament/api/use-get-tournament-tree';
 import { TreeView } from '@/app/tournament/[tournamentID]/(view)/@tree/_components/tree-view';
+import { useRef } from 'react';
+import { useTournamentContext } from '@/app/tournament/[tournamentID]/(view)/tournament-context';
 
 export function Middle({ tournamentID }: { tournamentID: string }) {
 	const {
@@ -10,6 +12,11 @@ export function Middle({ tournamentID }: { tournamentID: string }) {
 		data: tree,
 		error,
 	} = useGetTournamentTree(tournamentID);
+	const treeRef = useRef<HTMLDivElement | null>(null);
+	const tournamentContext = useTournamentContext();
+	if (tournamentContext) {
+		tournamentContext.treeRef = treeRef;
+	}
 
 	if (isError) {
 		return <p>Fehler: {error.message}</p>;
@@ -23,5 +30,9 @@ export function Middle({ tournamentID }: { tournamentID: string }) {
 		return <p>Nichts da</p>;
 	}
 
-	return <TreeView tree={tree} />;
+	return (
+		<div ref={treeRef}>
+			<TreeView tree={tree} />
+		</div>
+	);
 }

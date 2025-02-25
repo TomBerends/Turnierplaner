@@ -1,6 +1,7 @@
 'use client';
 
 import { ScoreInputForm } from '@/features/match/components/score-input-form';
+import { useTournamentContext } from '@/app/tournament/[tournamentID]/(view)/tournament-context';
 import { useTournamentStatus } from '@/features/tournament/api/use-tournament-status';
 
 export function ScoreInput({
@@ -11,6 +12,9 @@ export function ScoreInput({
 	sessionToken: string | null;
 	tournamentID: string;
 }) {
+	const tournamentContext = useTournamentContext();
+	const role = tournamentContext?.role;
+
 	const matchOver = node.wonSetsA >= 2 || node.wonSetsB >= 2;
 	const setsATextColor = matchOver
 		? node.wonSetsA >= 2
@@ -25,7 +29,7 @@ export function ScoreInput({
 
 	const { data: status } = useTournamentStatus(tournamentID);
 
-	if (matchOver || (status && !status.isLocked)) {
+	if (role !== 'admin' || matchOver || (status && !status.isLocked)) {
 		return (
 			<div className="space-x-1 flex items-center">
 				<span

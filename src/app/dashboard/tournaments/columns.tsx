@@ -132,7 +132,9 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 								Turnier-ID kopieren
 							</DropdownMenuItem>
 
-							<DeleteTournamentTrigger>
+							<DeleteTournamentTrigger
+								tournamentID={row.original._id}
+							>
 								<DropdownMenuItem
 									onClick={handleDelete}
 									className="text-red-600"
