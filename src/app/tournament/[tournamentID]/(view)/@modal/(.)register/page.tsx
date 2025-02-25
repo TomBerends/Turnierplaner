@@ -17,7 +17,7 @@ export default async function Page({
 	const { tournamentID } = await params;
 
 	return (
-		<Modal className="w-[700px] mx-auto mt-10">
+		<Modal className="mx-auto mt-10">
 			<ModalHeader>
 				<ModalTitle>Zum Turnier anmelden</ModalTitle>
 				<ModalDescription>

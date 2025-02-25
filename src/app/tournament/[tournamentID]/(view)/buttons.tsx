@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { LockTournamentButton } from './lock-tournament-button';
 import { useTournamentStatus } from '@/features/tournament/api/use-tournament-status';
 import { ToPDFButton } from './to-pdf-button';
+import { useTournamentContext } from './tournament-context';
 
 export function Buttons({
 	sessionToken,
@@ -15,8 +16,11 @@ export function Buttons({
 	tournamentID: string;
 }) {
 	const { data: status } = useTournamentStatus(tournamentID);
+	const tournamentContext = useTournamentContext();
+	const role = tournamentContext?.role;
+
 	return (
-		<div className="max-sm:grid max-sm:grid-cols-2 max-sm:grid-rows-2 sm:flex justify-center space-x-2">
+		<div className="max-sm:grid max-sm:grid-cols-2 max-sm:grid-rows-2 max-sm:gap-4 p-4 sm:flex justify-center space-x-2">
 			<Button asChild>
 				<Link href={`/tournament/${tournamentID}/qr`}>
 					QR-Code anzeigen
@@ -29,9 +33,11 @@ export function Buttons({
 						sessionToken={sessionToken}
 						tournamentID={tournamentID}
 					/>
-					<LockTournamentButton
-						tournamentID={tournamentID}
-					></LockTournamentButton>
+					{role === 'admin' && (
+						<LockTournamentButton
+							tournamentID={tournamentID}
+						></LockTournamentButton>
+					)}
 				</>
 			)}
 		</div>

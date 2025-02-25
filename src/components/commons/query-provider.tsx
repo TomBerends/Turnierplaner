@@ -12,6 +12,7 @@ export function makeQueryClient() {
 		defaultOptions: {
 			queries: {
 				staleTime: 5 * 1000,
+				refetchInterval: 5 * 1000,
 			},
 		},
 	});
