@@ -81,29 +81,6 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 		cell: ({ row }) => {
 			const tournament = row.original;
 
-			const handleDelete = async () => {
-				try {
-					const response = await fetch(
-						`/api/tournament/${tournament._id}`,
-						{
-							method: 'DELETE',
-						},
-					);
-
-					if (!response.ok) {
-						const errorMessage = await response.text();
-						console.error('Fehler beim Löschen:', errorMessage);
-						//alert(`Fehler: ${errorMessage || 'Turnier konnte nicht gelöscht werden'}`);
-						return;
-					}
-
-					//alert('Turnier erfolgreich gelöscht');
-				} catch (error) {
-					console.error('Löschfehler:', error);
-					//alert('Es gab ein Problem beim Löschen des Turniers. Bitte versuche es später erneut.');
-				}
-			};
-
 			return (
 				<DeleteTournamentDialog>
 					<DropdownMenu>
@@ -133,12 +110,9 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 							</DropdownMenuItem>
 
 							<DeleteTournamentTrigger
-								tournamentID={row.original._id}
+								tournamentID={tournament._id}
 							>
-								<DropdownMenuItem
-									onClick={handleDelete}
-									className="text-red-600"
-								>
+								<DropdownMenuItem className="text-red-600">
 									Turnier löschen
 								</DropdownMenuItem>
 							</DeleteTournamentTrigger>
