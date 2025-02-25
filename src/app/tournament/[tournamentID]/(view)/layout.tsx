@@ -33,7 +33,7 @@ export default async function Layout({
 			: 'participant';
 
 	return (
-		<TournamentContextProvider context={{ role }}>
+		<TournamentContextProvider context={{ tournamentID, role }}>
 			<div className="absolute">{modal}</div>
 			<div className="w-full mb-2 py-4 shadow-md">
 				<h1 className="font-bold text-3xl text-center">

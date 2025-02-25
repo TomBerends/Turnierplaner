@@ -3,6 +3,7 @@
 import { createContext, MutableRefObject, ReactNode, useContext } from 'react';
 
 interface TournamentContextProperties {
+	tournamentID: string;
 	role: 'admin' | 'participant';
 	treeRef?: MutableRefObject<HTMLDivElement | null> | undefined;
 }

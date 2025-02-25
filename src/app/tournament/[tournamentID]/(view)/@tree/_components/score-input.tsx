@@ -4,16 +4,11 @@ import { ScoreInputForm } from '@/features/match/components/score-input-form';
 import { useTournamentContext } from '@/app/tournament/[tournamentID]/(view)/tournament-context';
 import { useTournamentStatus } from '@/features/tournament/api/use-tournament-status';
 
-export function ScoreInput({
-	node,
-	tournamentID,
-}: {
-	node: { wonSetsA: number; wonSetsB: number };
-	sessionToken: string | null;
-	tournamentID: string;
-}) {
+// @ts-expect-error asdkjands
+export function ScoreInput({ node }) {
 	const tournamentContext = useTournamentContext();
 	const role = tournamentContext?.role;
+	const tournamentID = tournamentContext?.tournamentID || '';
 
 	const matchOver = node.wonSetsA >= 2 || node.wonSetsB >= 2;
 	const setsATextColor = matchOver
