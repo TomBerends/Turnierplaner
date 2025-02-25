@@ -16,7 +16,7 @@ export function Buttons({
 }) {
 	const { data: status } = useTournamentStatus(tournamentID);
 	return (
-		<div className="space-x-2">
+		<div className="flex justify-center space-x-2">
 			<Button asChild>
 				<Link href={`/tournament/${tournamentID}/qr`}>
 					QR-Code anzeigen

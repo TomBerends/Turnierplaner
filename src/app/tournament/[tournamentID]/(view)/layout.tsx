@@ -4,11 +4,9 @@ import { TournamentContextProvider } from '@/app/tournament/[tournamentID]/(view
 import { getSessionToken, getUser } from '@/features/auth/actions';
 import Tournament from '@/models/tournament';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { RegisterButton } from '@/app/tournament/[tournamentID]/(view)/register-button';
-import { ToPDFButton } from '@/app/tournament/[tournamentID]/(view)/to-pdf-button';
 import { dbConnection } from '@/lib/db-connection';
+import { Buttons } from '@/app/tournament/[tournamentID]/(view)/buttons';
+import { Separator } from '@/components/ui/separator';
 
 export default async function Layout({
 	params,
@@ -37,27 +35,22 @@ export default async function Layout({
 	return (
 		<TournamentContextProvider context={{ role }}>
 			<div className="absolute">{modal}</div>
-			<h1 className="font-bold text-xl">
-				Turniername: {tournament?.name}
-			</h1>
+			<div className="w-full mb-2 py-4 shadow-md">
+				<h1 className="font-bold text-3xl text-center">
+					{tournament?.name}
+				</h1>
+			</div>
 			<div className="flex justify-between max-md:flex-col">
-				<div className="flex-1">
+				<div className="flex-1 space-y-4">
 					<ScrollArea className="max-w-screen max-h-screen lg:max-w-[80vw] lg:max-h-[80vh] w-full h-full">
-						<div className="w-[800px]">{tree}</div>
+						<div className="w-[1000px] lg:w-[1300px]">{tree}</div>
 						<ScrollBar orientation="horizontal" />
 					</ScrollArea>
-					<div className="space-x-2">
-						<Button asChild>
-							<Link href={`/tournament/${tournamentID}/qr`}>
-								QR-Code anzeigen
-							</Link>
-						</Button>
-						<RegisterButton
-							sessionToken={sessionToken}
-							tournamentID={tournamentID}
-						/>
-						<ToPDFButton>Als PDF exportieren</ToPDFButton>
-					</div>
+					<Separator />
+					<Buttons
+						sessionToken={sessionToken}
+						tournamentID={tournamentID}
+					/>
 				</div>
 				<div className="flex-none">{participants}</div>
 			</div>

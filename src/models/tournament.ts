@@ -7,7 +7,6 @@ import {
 	HydratedDocument,
 } from 'mongoose';
 import { ApplicationType } from '@/models/attributes/application-type';
-import { boolean } from 'zod';
 
 export interface TournamentAttributes {
 	name: string;
