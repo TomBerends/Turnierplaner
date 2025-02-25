@@ -23,6 +23,7 @@ export function useLockTournament() {
 		},
 		onSuccess: async ({}) => {
 			await queryClient.invalidateQueries({ queryKey: ['tree'] });
+			await queryClient.invalidateQueries({ queryKey: ['status'] });
 		},
 	});
 }

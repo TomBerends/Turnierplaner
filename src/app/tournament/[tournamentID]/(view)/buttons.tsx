@@ -16,12 +16,13 @@ export function Buttons({
 }) {
 	const { data: status } = useTournamentStatus(tournamentID);
 	return (
-		<div className="flex justify-center space-x-2">
+		<div className="max-sm:grid max-sm:grid-cols-2 max-sm:grid-rows-2 sm:flex justify-center space-x-2">
 			<Button asChild>
 				<Link href={`/tournament/${tournamentID}/qr`}>
 					QR-Code anzeigen
 				</Link>
 			</Button>
+			<ToPDFButton>Als PDF exportieren</ToPDFButton>
 			{status && !status.isLocked && (
 				<>
 					<RegisterButton
@@ -33,7 +34,6 @@ export function Buttons({
 					></LockTournamentButton>
 				</>
 			)}
-			<ToPDFButton>Als PDF exportieren</ToPDFButton>
 		</div>
 	);
 }

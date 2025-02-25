@@ -11,7 +11,7 @@ export function makeQueryClient() {
 	return new QueryClient({
 		defaultOptions: {
 			queries: {
-				staleTime: 60 * 1000,
+				staleTime: 5 * 1000,
 			},
 		},
 	});
@@ -19,7 +19,7 @@ export function makeQueryClient() {
 
 let browserQueryClient: QueryClient | undefined = undefined;
 
-function getQueryClient() {
+export function getQueryClient() {
 	if (isServer) {
 		return makeQueryClient();
 	} else {

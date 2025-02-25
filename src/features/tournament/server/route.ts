@@ -26,6 +26,8 @@ import {
 	populateFirstLayer,
 } from '@/features/tournament/server/tree-generation';
 import Tree, { TreeDocument } from '@/models/tree';
+import TreeNode from '@/models/tree-node';
+import Match from '@/models/match';
 
 const app = new Hono()
 	.get('/:tournamentID', async (c) => {
@@ -38,7 +40,7 @@ const app = new Hono()
 	.get('/:tournamentID/participants', async (c) => {
 		const { tournamentID } = c.req.param();
 
-		const participants = getParticipants(tournamentID);
+		const participants = await getParticipants(tournamentID);
 
 		return c.json({ succes: true, data: participants });
 	})
@@ -203,6 +205,59 @@ const app = new Hono()
 		}
 
 		tournament.locked = true;
+
+		const tree = await Tree.findById(tournament.tree);
+		if (!tree) {
+			return c.json(
+				{ success: false, message: 'Kein Baum im Turnier gespeichert' },
+				404,
+			);
+		}
+
+		const fixedLayerIdx = tree.occupiedHeight - 1; // the fixed layer is the first layer, which got populated; height starts at 1 layerIdx at 0
+		const fixedLayerTreeIdxStart = (1 << fixedLayerIdx) - 1; // start inclusive
+		const fixedLayerTreeIdxEnd = (1 << (fixedLayerIdx + 1)) - 1; // end exclusive
+
+		for (let i = fixedLayerTreeIdxStart; i < fixedLayerTreeIdxEnd; i++) {
+			console.log(i);
+			const node = await TreeNode.findById(tree.nodes[i]);
+			console.log(node);
+			if (!node) {
+				continue;
+			}
+
+			if (!node.participant) {
+				continue;
+			}
+
+			const normalizedLayerIdx = i - fixedLayerTreeIdxStart; // idx respective to layer
+			const parentLayerTreeIdxStart = (1 << (fixedLayerIdx - 1)) - 1;
+			const parentIdx =
+				parentLayerTreeIdxStart + Math.floor(normalizedLayerIdx / 2);
+			console.log(parentIdx);
+
+			const parentNode =
+				(await TreeNode.findById(tree.nodes[parentIdx])) ||
+				new TreeNode({
+					tree: tree._id,
+					treeIdx: parentIdx,
+				});
+			console.log(parentNode);
+			tree.nodes[parentIdx] = parentNode._id;
+			if (parentNode.participant) {
+				const parentMatch = new Match({
+					participantA: parentNode.participant,
+					participantB: node.participant,
+				});
+				parentNode.participant = undefined;
+				parentNode.match = parentMatch._id;
+				await parentMatch.save();
+			} else {
+				parentNode.participant = node.participant;
+			}
+			await parentNode.save();
+		}
+		await tree.save();
 		await tournament.save();
 
 		return c.json({ success: true, message: 'Turnier wurde gesperrt' });
