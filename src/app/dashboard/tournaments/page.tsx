@@ -1,7 +1,7 @@
 import { DataTable } from './data-table';
 import { getTournaments } from '@/features/tournaments/server/actions';
 import { columns } from './columns';
-import { getUser } from '@/features/auth/actions';
+import { getUser } from '@/features/auth/server/actions';
 import { UserDocument } from '@/models/user';
 import { redirect } from 'next/navigation';
 

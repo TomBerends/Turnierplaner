@@ -13,11 +13,10 @@ export const GetParticipantsQuery = (tournamentID: string) => {
 				return null;
 			}
 
-			const { data } = await response.json();
-			return data;
+			return await response.json();
 		},
 	};
 };
-export const useGetParticipants = (tournamentID: string) => {
+export const useGetTournamentParticipants = (tournamentID: string) => {
 	return useQuery(GetParticipantsQuery(tournamentID));
 };

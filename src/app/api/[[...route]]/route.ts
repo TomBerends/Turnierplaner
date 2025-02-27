@@ -1,20 +1,20 @@
-import { Hono } from 'hono';
+import { makeApp } from '@/lib/hono-router';
 import { handle } from 'hono/vercel';
-import auth from '@/features/auth/server/route';
-import tournament from '@/features/tournament/server/route';
-import tournaments from '@/features/tournaments/server/route';
-import requests from '@/features/requests/server/route';
-import match from '@/features/match/server/route';
+import auth from '@/features/auth/server';
+import tournament from '@/features/tournament/server';
+import tournaments from '@/features/tournaments/server';
+import requests from '@/features/requests/server';
+import match from '@/features/match/server';
 
-const app = new Hono().basePath('/api');
+const app = makeApp();
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const routes = app
-	.route('/auth', auth)
-	.route('/tournament', tournament)
-	.route('/tournaments', tournaments)
-	.route('/requests', requests)
-	.route('/match', match);
+	.route('/', auth)
+	.route('/', tournament)
+	.route('/', tournaments)
+	.route('/', requests)
+	.route('/', match);
 
 export const GET = handle(app);
 export const POST = handle(app);

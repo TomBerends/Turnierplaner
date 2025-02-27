@@ -1,6 +1,6 @@
 'use client';
 
-import { useLockTournament } from '@/features/tournament/api/use-lock-tournament';
+import { useLockTournament } from '@/features/tournament/api/use-start-tournament';
 import { Button } from '@/components/ui/button';
 
 export function LockTournamentButton({

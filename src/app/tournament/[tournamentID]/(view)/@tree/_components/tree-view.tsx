@@ -54,7 +54,7 @@ export function TreeView({ tree }) {
 							colEnd={colEnd}
 						>
 							<MatchBracketContent
-								node={{ treeID: tree.id, treeIdx, ...node }}
+								node={{ treeID: tree.treeID, treeIdx, ...node }}
 							/>
 						</Bracket>,
 					);

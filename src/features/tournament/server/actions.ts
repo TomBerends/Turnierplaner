@@ -50,7 +50,7 @@ async function processParticipantForFrontendConsumption(
 		}
 
 		return {
-			userID: participant.user,
+			userID: participant.user.toString(),
 			name: user.username,
 			lk: user.lk,
 		};
@@ -87,7 +87,7 @@ async function processMatchForFrontendConsumption(
 	}
 
 	return {
-		matchID,
+		matchID: matchID.toString(),
 		participantA: await processParticipantForFrontendConsumption(
 			match.participantA,
 		),
@@ -140,7 +140,7 @@ export async function processTreeDocumentForFrontendConsumption(
 	);
 
 	return {
-		id: tree._id,
+		treeID: tree._id.toString(),
 		nodes,
 	};
 }

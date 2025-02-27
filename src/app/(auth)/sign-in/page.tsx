@@ -8,7 +8,7 @@ import {
 import { SignInForm } from '@/features/auth/components/sign-in-form';
 import { Separator } from '@/components/ui/separator';
 import { AnimatedLink } from '@/components/commons/animated-link';
-import { getSessionToken } from '@/features/auth/actions';
+import { getSessionToken } from '@/features/auth/server/actions';
 import { redirect } from 'next/navigation';
 
 export default async function SignInPage() {

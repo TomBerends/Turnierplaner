@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { getSessionToken } from '@/features/auth/actions';
+import { getSessionToken } from '@/features/auth/server/actions';
 import { User } from 'lucide-react';
 import Image from 'next/image';
 

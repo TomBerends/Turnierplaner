@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation';
 import { getQueryClient } from '@/components/commons/query-provider';
 
 type ResponseType = InferResponseType<
-	typeof client.api.tournament.registration.$post
+	typeof client.api.tournament.register.$post
 >;
 type RequestType = InferRequestType<
-	typeof client.api.tournament.registration.$post
+	typeof client.api.tournament.register.$post
 >;
 
 export function useRegisterForTournament() {
@@ -17,7 +17,7 @@ export function useRegisterForTournament() {
 
 	return useMutation<ResponseType, Error, RequestType>({
 		mutationFn: async ({ json }) => {
-			const response = await client.api.tournament.registration.$post({
+			const response = await client.api.tournament.register.$post({
 				json,
 			});
 			return await response.json();

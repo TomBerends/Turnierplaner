@@ -3,10 +3,10 @@ import { client } from '@/lib/rpc';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type ResponseType = InferResponseType<
-	(typeof client.api.tournament)[':tournamentID']['lock']['$patch']
+	(typeof client.api.tournament)[':tournamentID']['start']['$post']
 >;
 type RequestType = InferRequestType<
-	(typeof client.api.tournament)[':tournamentID']['lock']['$patch']
+	(typeof client.api.tournament)[':tournamentID']['start']['$post']
 >;
 
 export function useLockTournament() {
@@ -15,8 +15,8 @@ export function useLockTournament() {
 	return useMutation<ResponseType, Error, RequestType>({
 		mutationFn: async ({ param }) => {
 			const response = await client.api.tournament[':tournamentID'][
-				'lock'
-			]['$patch']({
+				'start'
+			]['$post']({
 				param,
 			});
 			return await response.json();

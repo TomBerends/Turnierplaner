@@ -1,12 +1,12 @@
 'use client';
 
-import { useGetParticipants } from '@/features/tournament/api/use-get-participants';
+import { useGetTournamentParticipants } from '@/features/tournament/api/use-get-tournament-participants';
 import { DataTable } from './data-table';
 import { columns } from './columns';
 
 export function Middle({ tournamentID }: { tournamentID: string }) {
 	const { isPending, isError, data, error } =
-		useGetParticipants(tournamentID);
+		useGetTournamentParticipants(tournamentID);
 
 	if (isError) {
 		return <p>Fehler: {error.message}</p>;
