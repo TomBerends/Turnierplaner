@@ -38,12 +38,7 @@ export function TournamentRegistrationForm({
 	});
 
 	const onSubmit = (values: z.infer<typeof tournamentRegistrationSchema>) => {
-		registerForTournament({
-			json: {
-				tournamentID,
-				...values,
-			},
-		});
+		registerForTournament({ param: { tournamentID }, json: { ...values } });
 	};
 
 	return (

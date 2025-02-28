@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation';
 import { getQueryClient } from '@/components/commons/query-provider';
 
 type ResponseType = InferResponseType<
-	typeof client.api.tournament.register.$post
+	(typeof client.api.tournament)[':tournamentID']['register']['$post']
 >;
 type RequestType = InferRequestType<
-	typeof client.api.tournament.register.$post
+	(typeof client.api.tournament)[':tournamentID']['register']['$post']
 >;
 
 export function useRegisterForTournament() {
@@ -16,18 +16,19 @@ export function useRegisterForTournament() {
 	const router = useRouter();
 
 	return useMutation<ResponseType, Error, RequestType>({
-		mutationFn: async ({ json }) => {
-			const response = await client.api.tournament.register.$post({
+		mutationFn: async ({ param, json }) => {
+			const response = await client.api.tournament[':tournamentID'][
+				'register'
+			]['$post']({
+				param,
 				json,
 			});
 			return await response.json();
 		},
-		onSuccess: async (response) => {
+		onSuccess: async ({}) => {
 			await queryClient.invalidateQueries({ queryKey: ['tree'] });
 			await queryClient.invalidateQueries({ queryKey: ['participants'] });
-			if (response.success) {
-				router.back();
-			}
+			router.back();
 		},
 	});
 }

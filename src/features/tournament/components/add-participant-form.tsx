@@ -35,8 +35,8 @@ export function AddParticipantForm({ tournamentID }: { tournamentID: string }) {
 
 	const onSubmit = (values: z.infer<typeof addParticipantSchema>) => {
 		registerForTournament({
+			param: { tournamentID },
 			json: {
-				tournamentID,
 				...values,
 			},
 		});

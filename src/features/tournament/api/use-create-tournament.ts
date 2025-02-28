@@ -17,10 +17,8 @@ export function useCreateTournament() {
 			return await response.json();
 		},
 		onSuccess: (response) => {
-			if (response.success) {
-				const { _id: tournamentID } = response.data;
-				router.push(`/tournament/${tournamentID}`);
-			}
+			const { tournamentID } = response;
+			router.push(`/tournament/${tournamentID}`);
 		},
 	});
 }
