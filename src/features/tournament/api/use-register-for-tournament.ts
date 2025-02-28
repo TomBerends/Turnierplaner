@@ -2,7 +2,7 @@ import { InferRequestType, InferResponseType } from 'hono';
 import { client } from '@/lib/rpc';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { getQueryClient } from '@/components/commons/query-provider';
+import { getQueryClient } from '@/lib/query-client';
 
 type ResponseType = InferResponseType<
 	(typeof client.api.tournament)[':tournamentID']['register']['$post']

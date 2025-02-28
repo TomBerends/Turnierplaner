@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { client } from '@/lib/rpc';
 
-export const GetParticipantsQuery = (tournamentID: string) => {
+export const GetParticipantsQueryOptions = (tournamentID: string) => {
 	return {
 		queryKey: ['participants'],
 		queryFn: async () => {
@@ -18,5 +18,5 @@ export const GetParticipantsQuery = (tournamentID: string) => {
 	};
 };
 export const useGetTournamentParticipants = (tournamentID: string) => {
-	return useQuery(GetParticipantsQuery(tournamentID));
+	return useQuery(GetParticipantsQueryOptions(tournamentID));
 };

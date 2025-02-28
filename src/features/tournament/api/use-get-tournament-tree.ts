@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { client } from '@/lib/rpc';
 
-export const useGetTournamentTree = (tournamentID: string) => {
-	return useQuery({
+export const GetTournamentTreeQueryOptions = (tournamentID: string) => {
+	return {
 		queryKey: ['tree'],
 		queryFn: async () => {
 			const response = await client.api.tournament[
@@ -15,5 +15,9 @@ export const useGetTournamentTree = (tournamentID: string) => {
 
 			return await response.json();
 		},
-	});
+	};
+};
+
+export const useGetTournamentTree = (tournamentID: string) => {
+	return useQuery(GetTournamentTreeQueryOptions(tournamentID));
 };
