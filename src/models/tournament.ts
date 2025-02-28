@@ -25,7 +25,7 @@ export interface TournamentAttributes {
 }
 
 export interface TournamentDTO {
-	_id: string;
+	tournamentID: string;
 	name: string;
 	admins: string[];
 	startDate?: Date;
@@ -139,7 +139,7 @@ tournamentSchema.method(
 	'toDTO',
 	function (this: TournamentDocument): TournamentDTO {
 		return {
-			_id: this._id.toString(),
+			tournamentID: this._id.toString(),
 			name: this.name,
 			admins: this.admins.map((id) => id.toString()),
 			startDate: this.startDate,

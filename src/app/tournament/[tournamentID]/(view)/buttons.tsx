@@ -4,7 +4,7 @@ import { RegisterButton } from './register-button';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { LockTournamentButton } from './lock-tournament-button';
-import { useTournamentStatus } from '@/features/tournament/api/use-tournament-status';
+import { useGetTournamentStatus } from '@/features/tournament/api/use-get-tournament-status';
 import { ToPDFButton } from './to-pdf-button';
 import { useTournamentContext } from './tournament-context';
 
@@ -15,7 +15,7 @@ export function Buttons({
 	sessionToken: string | null;
 	tournamentID: string;
 }) {
-	const { data: status } = useTournamentStatus(tournamentID);
+	const { data: status } = useGetTournamentStatus(tournamentID);
 	const tournamentContext = useTournamentContext();
 	const role = tournamentContext?.role;
 

@@ -3,7 +3,7 @@ import Tournament, { TournamentDocument } from '@/models/tournament';
 import { UserDocument } from '@/models/user';
 import Participant from '@/models/participant';
 
-export async function getTournaments(user: UserDocument) {
+export async function listTournaments(user: UserDocument) {
 	await dbConnection();
 
 	const adminTournaments: TournamentDocument[] = await Tournament.find({
@@ -20,5 +20,72 @@ export async function getTournaments(user: UserDocument) {
 		participantRequests: { $in: userParticipants },
 	});
 
-	return { adminTournaments, registeredTournaments, requestedTournaments };
+	return {
+		adminTournaments: adminTournaments.map((tournament) => {
+			return {
+				tournamentID: tournament._id.toString(),
+				name: tournament.name,
+				admins: tournament.admins.map((id) => id.toString()),
+				startData: tournament.startDate,
+				endDate: tournament.endDate,
+				city: tournament.city,
+				postalCode: tournament.postalCode,
+				street: tournament.street,
+				maxNumberOfParticipants: tournament.maxNumberOfParticipants,
+				applicationType: tournament.applicationType,
+				participants: tournament.participants.map((id) =>
+					id.toString(),
+				),
+				participantRequests: tournament.participantRequests.map((id) =>
+					id.toString(),
+				),
+				tree: tournament.tree?.toString(),
+				locked: tournament.locked,
+			};
+		}),
+		registeredTournaments: registeredTournaments.map((tournament) => {
+			return {
+				tournamentID: tournament._id.toString(),
+				name: tournament.name,
+				admins: tournament.admins.map((id) => id.toString()),
+				startData: tournament.startDate,
+				endDate: tournament.endDate,
+				city: tournament.city,
+				postalCode: tournament.postalCode,
+				street: tournament.street,
+				maxNumberOfParticipants: tournament.maxNumberOfParticipants,
+				applicationType: tournament.applicationType,
+				participants: tournament.participants.map((id) =>
+					id.toString(),
+				),
+				participantRequests: tournament.participantRequests.map((id) =>
+					id.toString(),
+				),
+				tree: tournament.tree?.toString(),
+				locked: tournament.locked,
+			};
+		}),
+		requestedTournaments: requestedTournaments.map((tournament) => {
+			return {
+				tournamentID: tournament._id.toString(),
+				name: tournament.name,
+				admins: tournament.admins.map((id) => id.toString()),
+				startData: tournament.startDate,
+				endDate: tournament.endDate,
+				city: tournament.city,
+				postalCode: tournament.postalCode,
+				street: tournament.street,
+				maxNumberOfParticipants: tournament.maxNumberOfParticipants,
+				applicationType: tournament.applicationType,
+				participants: tournament.participants.map((id) =>
+					id.toString(),
+				),
+				participantRequests: tournament.participantRequests.map((id) =>
+					id.toString(),
+				),
+				tree: tournament.tree?.toString(),
+				locked: tournament.locked,
+			};
+		}),
+	};
 }

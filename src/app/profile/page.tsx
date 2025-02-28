@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { AnimatedLink } from '@/components/commons/animated-link';
-import { getSessionToken, getUser } from '@/features/auth/actions';
+import { getSessionToken, getUser } from '@/features/auth/server/actions';
 import { redirect } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { UserDocument } from '@/models/user';

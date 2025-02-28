@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import React from 'react';
 import { TournamentContextProvider } from '@/app/tournament/[tournamentID]/(view)/tournament-context';
-import { getSessionToken, getUser } from '@/features/auth/actions';
+import { getSessionToken, getUser } from '@/features/auth/server/actions';
 import Tournament from '@/models/tournament';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { dbConnection } from '@/lib/db-connection';

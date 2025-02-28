@@ -2,7 +2,7 @@
 
 import { ScoreInputForm } from '@/features/match/components/score-input-form';
 import { useTournamentContext } from '@/app/tournament/[tournamentID]/(view)/tournament-context';
-import { useTournamentStatus } from '@/features/tournament/api/use-tournament-status';
+import { useGetTournamentStatus } from '@/features/tournament/api/use-get-tournament-status';
 
 // @ts-expect-error asdkjands
 export function ScoreInput({ node }) {
@@ -22,7 +22,7 @@ export function ScoreInput({ node }) {
 			: 'text-red-500'
 		: '';
 
-	const { data: status } = useTournamentStatus(tournamentID);
+	const { data: status } = useGetTournamentStatus(tournamentID);
 
 	if (role !== 'admin' || matchOver || (status && !status.isLocked)) {
 		return (

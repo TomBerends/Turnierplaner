@@ -1,7 +1,7 @@
 import { AnimatedLink } from '@/components/commons/animated-link';
-import { getUser } from '@/features/auth/actions';
+import { getUser } from '@/features/auth/server/actions';
 import { UserDocument } from '@/models/user';
-import { getSessionToken } from '@/features/auth/actions';
+import { getSessionToken } from '@/features/auth/server/actions';
 
 export default async function HomePage() {
 	const user: UserDocument | null = await getUser();

@@ -1,5 +1,5 @@
 import { TournamentForm } from '@/features/tournament/components/tournament-form';
-import { getSessionToken } from '@/features/auth/actions';
+import { getSessionToken } from '@/features/auth/server/actions';
 import { redirect } from 'next/navigation';
 import {
 	Card,
