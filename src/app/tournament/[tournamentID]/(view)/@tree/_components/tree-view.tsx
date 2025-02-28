@@ -156,9 +156,15 @@ export function TreeView({ tree }) {
 	}
 
 	return (
-		<div style={generateTreeContainerStyle()}>
-			{generateBracketElements().map((element) => element)}
-			{generateBracketConnectionElements().map((element) => element)}
+		<div className="flex justify-center items-star">
+			<div className="border-b-4 border-r-4 border-gray-300 p-4">
+				<div className="h-[70vh]" style={generateTreeContainerStyle()}>
+					{generateBracketElements().map((element) => element)}
+					{generateBracketConnectionElements().map(
+						(element) => element,
+					)}
+				</div>
+			</div>
 		</div>
 	);
 }

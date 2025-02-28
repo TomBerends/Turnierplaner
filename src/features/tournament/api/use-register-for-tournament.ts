@@ -27,6 +27,7 @@ export function useRegisterForTournament() {
 			await queryClient.invalidateQueries({ queryKey: ['participants'] });
 			if (response.success) {
 				router.back();
+				await queryClient.invalidateQueries({ queryKey: ['tree'] });
 			}
 		},
 	});

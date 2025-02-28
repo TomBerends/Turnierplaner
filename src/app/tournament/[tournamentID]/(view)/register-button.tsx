@@ -1,6 +1,7 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { useRegisterForTournament } from '@/features/tournament/api/use-register-for-tournament';
+
 import Link from 'next/link';
 
 export function RegisterButton({
@@ -11,6 +12,7 @@ export function RegisterButton({
 	tournamentID: string;
 }) {
 	const { mutate: registerForTournament } = useRegisterForTournament();
+
 	if (sessionToken) {
 		return (
 			<Button
@@ -21,7 +23,7 @@ export function RegisterButton({
 				Anmelden
 			</Button>
 		);
-	} else
+	} else {
 		return (
 			<Button asChild>
 				<Link href={`/tournament/${tournamentID}/register`}>
@@ -29,4 +31,5 @@ export function RegisterButton({
 				</Link>
 			</Button>
 		);
+	}
 }
