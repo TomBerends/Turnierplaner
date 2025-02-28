@@ -47,9 +47,11 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 		accessorKey: 'name',
 		header: () => <div className="text-[1rem]">Turniername</div>,
 		cell: ({ row }) => {
+			const tournament = row.original;
+
 			return (
 				<Link
-					href={`/tournament/${row.original._id}`}
+					href={`/tournament/${tournament.tournamentID}`}
 					className="text-[1rem] hover:underline"
 				>
 					{row.getValue('name')}
@@ -95,14 +97,16 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 						<DropdownMenuContent align="end">
 							<DropdownMenuLabel>Aktionen</DropdownMenuLabel>
 							<DropdownMenuItem asChild>
-								<Link href={`/tournament/${tournament._id}`}>
+								<Link
+									href={`/tournament/${tournament.tournamentID}`}
+								>
 									Ansehen
 								</Link>
 							</DropdownMenuItem>
 							<DropdownMenuItem
 								onClick={() =>
 									navigator.clipboard.writeText(
-										tournament._id,
+										tournament.tournamentID,
 									)
 								}
 							>
@@ -110,7 +114,7 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 							</DropdownMenuItem>
 
 							<DeleteTournamentTrigger
-								tournamentID={tournament._id}
+								tournamentID={tournament.tournamentID}
 							>
 								<DropdownMenuItem className="text-red-600">
 									Turnier löschen
