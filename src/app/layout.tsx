@@ -5,6 +5,7 @@ import { Footer } from '@/components/commons/footer';
 import { Header } from '@/components/commons/header';
 import { QueryProvider } from '@/components/commons/query-provider';
 import { ReactNode } from 'react';
+import { Toaster } from '@/components/ui/sonner';
 
 const geistSans = localFont({
 	src: './_fonts/GeistVF.woff',
@@ -47,6 +48,7 @@ export default async function RootLayout({
 							{modal}
 						</main>
 					</QueryProvider>
+					<Toaster richColors position="bottom-right" />
 				</div>
 				<Footer />
 			</body>
