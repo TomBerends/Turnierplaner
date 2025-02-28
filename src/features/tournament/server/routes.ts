@@ -213,7 +213,7 @@ export const registerForTournament = createRoute({
 				'application/json': {
 					schema: z.object({
 						name: z.string().optional(),
-						lk: z.string().optional(),
+						lk: z.number().int().optional(),
 					}),
 				},
 			},
