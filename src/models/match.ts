@@ -8,13 +8,30 @@ import {
 } from 'mongoose';
 import { dbConnection } from '@/lib/db-connection';
 import Participant, { ParticipantDocument } from '@/models/participant';
+import { z } from '@hono/zod-openapi';
+import zodObjectId from '@/lib/zod-object-id';
 
-export interface MatchAttributes {
-	participantA: Types.ObjectId;
-	participantB: Types.ObjectId;
-	wonSetsA: number;
-	wonSetsB: number;
-}
+export const matchAttributesSchema = z.object({
+	_id: z.instanceof(Types.ObjectId),
+	participantA: z.instanceof(Types.ObjectId),
+	participantB: z.instanceof(Types.ObjectId),
+	wonSetsA: z.number().int().min(0).max(2),
+	wonSetsB: z.number().int().min(0).max(2),
+});
+
+export type MatchAttributes = z.infer<typeof matchAttributesSchema>;
+
+export const matchDTOSchema = matchAttributesSchema
+	.omit({
+		_id: true,
+	})
+	.extend({
+		id: zodObjectId,
+		participantA: zodObjectId,
+		participantB: zodObjectId,
+	});
+
+export type MatchDTO = z.infer<typeof matchDTOSchema>;
 
 type MatchModel = Model<MatchAttributes, {}, MatchMethods, MatchVirtuals>;
 
@@ -22,6 +39,7 @@ interface MatchMethods {
 	isGameOver: () => boolean;
 	getWinner: () => Promise<ParticipantDocument | undefined>;
 	lk: () => Promise<ParticipantDocument | undefined>;
+	toDTO: () => MatchDTO;
 }
 
 interface MatchVirtuals {
@@ -84,6 +102,16 @@ matchSchema.method('getWinner', async function (this: MatchDocument) {
 
 matchSchema.method('lk', async function (this: MatchDocument) {
 	return (await this.getWinner())?.lk();
+});
+
+matchSchema.method('toDTO', function (this: MatchDocument): MatchDTO {
+	return {
+		id: this._id.toString(),
+		participantA: this.participantA.toString(),
+		participantB: this.participantB.toString(),
+		wonSetsA: this.wonSetsA,
+		wonSetsB: this.wonSetsB,
+	};
 });
 
 const Match: MatchModel =

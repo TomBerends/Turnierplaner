@@ -7,31 +7,39 @@ import {
 	HydratedDocument,
 } from 'mongoose';
 import { createSalt, createSaltedHash } from '@/lib/auth';
+import { z } from '@hono/zod-openapi';
+import zodObjectId from '@/lib/zod-object-id';
 
-export interface UserAttributes {
-	email: string;
-	username: string;
-	firstName?: string;
-	lastName?: string;
-	avatarSrc?: string;
-	avatarData?: Types.Buffer;
-	lk?: number;
-	hash: string;
-	salt: string;
-}
+export const userAttributesSchema = z.object({
+	_id: z.instanceof(Types.ObjectId),
+	email: z.string().trim().email(),
+	username: z.string().trim().min(1).max(127),
+	firstName: z.string().trim().min(1).max(127).optional(),
+	lastName: z.string().trim().min(1).max(127).optional(),
+	avatarSrc: z.string().optional(),
+	avatarData: z.instanceof(Types.Buffer).optional(),
+	lk: z.number().int().min(1).max(25).optional(),
+	hash: z.string(),
+	salt: z.string(),
+	createdAt: z.date(),
+	updatedAt: z.date().optional(),
+});
 
-export interface UserDTO {
-	_id: string;
-	email: string;
-	username: string;
-	firstName?: string;
-	lastName?: string;
-	avatarSrc?: string;
-	avatarData?: string;
-	lk?: number;
-	hash: string;
-	salt: string;
-}
+export type UserAttributes = z.infer<typeof userAttributesSchema>;
+
+export const userDTOSchema = userAttributesSchema
+	.omit({
+		_id: true,
+		avatarSrc: true,
+		avatarData: true,
+		hash: true,
+		salt: true,
+	})
+	.extend({
+		id: zodObjectId,
+	});
+
+export type UserDTO = z.infer<typeof userDTOSchema>;
 
 type UserModel = Model<UserAttributes, {}, UserMethods, UserVirtuals>;
 
@@ -132,16 +140,14 @@ userSchema.virtual('fullName', function (this: UserDocument) {
 
 userSchema.method('toDTO', function (this: UserDocument): UserDTO {
 	return {
-		_id: this._id.toString(),
+		id: this._id.toString(),
 		email: this.email,
 		username: this.username,
 		firstName: this.firstName,
 		lastName: this.lastName,
-		avatarSrc: this.avatarSrc,
-		avatarData: this.avatarData?.toString(),
 		lk: this.lk,
-		hash: this.hash,
-		salt: this.salt,
+		createdAt: this.createdAt,
+		updatedAt: this.updatedAt,
 	};
 });
 

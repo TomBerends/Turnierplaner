@@ -1,18 +1,36 @@
-import { Schema, Model, models, model, HydratedDocument } from 'mongoose';
+import {
+	Schema,
+	Model,
+	models,
+	model,
+	HydratedDocument,
+	Types,
+} from 'mongoose';
+import { z } from 'zod';
+import zodObjectId from '@/lib/zod-object-id';
 
-export interface OarticipantDataAttributes {
-	name: string;
-	lk?: number;
-}
+export const participantDataAttributesSchema = z.object({
+	_id: z.instanceof(Types.ObjectId),
+	name: z.string(),
+	lk: z.number().int().min(1).max(25).optional(),
+});
 
-export interface ParticipantDataDTO {
-	_id: string;
-	name: string;
-	lk?: number;
-}
+export type ParticipantDataAttributes = z.infer<
+	typeof participantDataAttributesSchema
+>;
+
+export const participantDataDTOSchema = participantDataAttributesSchema
+	.omit({
+		_id: true,
+	})
+	.extend({
+		id: zodObjectId,
+	});
+
+export type ParticipantDataDTO = z.infer<typeof participantDataDTOSchema>;
 
 type ParticipantDataModel = Model<
-	OarticipantDataAttributes,
+	ParticipantDataAttributes,
 	{},
 	ParticipantDataMethods
 >;
@@ -22,12 +40,12 @@ interface ParticipantDataMethods {
 }
 
 export type ParticipantDataDocument = HydratedDocument<
-	OarticipantDataAttributes,
+	ParticipantDataAttributes,
 	ParticipantDataMethods
 >;
 
 const participantDataSchema: Schema<
-	OarticipantDataAttributes,
+	ParticipantDataAttributes,
 	ParticipantDataModel,
 	ParticipantDataMethods
 > = new Schema({
@@ -45,15 +63,16 @@ participantDataSchema.method(
 	'toDTO',
 	function (this: ParticipantDataDocument): ParticipantDataDTO {
 		return {
-			_id: this._id.toString(),
+			id: this._id.toString(),
 			name: this.name,
 			lk: this.lk,
 		};
 	},
 );
+
 const ParticipantData: ParticipantDataModel =
 	models?.ParticipantData ||
-	model<OarticipantDataAttributes, ParticipantDataModel>(
+	model<ParticipantDataAttributes, ParticipantDataModel>(
 		'ParticipantData',
 		participantDataSchema,
 	);

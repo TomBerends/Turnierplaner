@@ -8,18 +8,37 @@ import {
 } from 'mongoose';
 import { dbConnection } from '@/lib/db-connection';
 import Match from '@/models/match';
+import { z } from 'zod';
+import zodObjectId from '@/lib/zod-object-id';
 
-export interface TreeNodeAttributes {
-	tree: Types.ObjectId;
-	treeIdx: number; // tree index start at 1
-	match?: Types.ObjectId;
-	participant?: Types.ObjectId;
-}
+export const treeNodeAttributesSchema = z.object({
+	_id: z.instanceof(Types.ObjectId),
+	tree: z.instanceof(Types.ObjectId),
+	treeIdx: z.number().int().min(1),
+	match: z.instanceof(Types.ObjectId).optional(),
+	participant: z.instanceof(Types.ObjectId).optional(),
+});
+
+export type TreeNodeAttributes = z.infer<typeof treeNodeAttributesSchema>;
+
+export const treeNodeDTOSchema = treeNodeAttributesSchema
+	.omit({
+		_id: true,
+	})
+	.extend({
+		id: zodObjectId,
+		tree: zodObjectId,
+		match: zodObjectId.optional(),
+		participant: zodObjectId.optional(),
+	});
+
+export type TreeNodeDTO = z.infer<typeof treeNodeDTOSchema>;
 
 type TreeNodeModel = Model<TreeNodeAttributes, {}, TreeNodeMethods>;
 
 export interface TreeNodeMethods {
 	getWinner: () => Promise<Types.ObjectId | undefined>;
+	toDTO: () => TreeNodeDTO;
 }
 
 export type TreeNodeDocument = HydratedDocument<
@@ -58,6 +77,16 @@ treeNodeSchema.method('getWinner', async function (this: TreeNodeDocument) {
 		return (await Match.findById(this.match))?.winner;
 	}
 	return undefined;
+});
+
+treeNodeSchema.method('toDTO', function (this: TreeNodeDocument): TreeNodeDTO {
+	return {
+		id: this._id.toString(),
+		tree: this.tree.toString(),
+		treeIdx: this.treeIdx,
+		match: this.match?.toString(),
+		participant: this.participant?.toString(),
+	};
 });
 
 const TreeNode: TreeNodeModel =

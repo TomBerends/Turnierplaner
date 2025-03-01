@@ -7,39 +7,44 @@ import {
 	HydratedDocument,
 } from 'mongoose';
 import { ApplicationType } from '@/models/attributes/application-type';
+import { z } from '@hono/zod-openapi';
+import zodObjectId from '@/lib/zod-object-id';
 
-export interface TournamentAttributes {
-	name: string;
-	admins: Types.ObjectId[];
-	startDate?: Date;
-	endDate?: Date;
-	city: string;
-	postalCode: string;
-	street: string;
-	maxNumberOfParticipants: number;
-	applicationType: ApplicationType;
-	participants: Types.ObjectId[];
-	participantRequests: Types.ObjectId[];
-	tree?: Types.ObjectId;
-	locked: boolean;
-}
+export const tournamentAttributesSchema = z.object({
+	_id: z.instanceof(Types.ObjectId),
+	name: z.string().trim(),
+	admins: z.array(z.instanceof(Types.ObjectId)),
+	startDate: z.date().optional(),
+	endDate: z.date().optional(),
+	city: z.string().trim(),
+	postalCode: z.string().length(5).trim(),
+	street: z.string().trim(),
+	applicationType: z.nativeEnum(ApplicationType),
+	maxNumberOfParticipants: z.number().int().min(2).max(128),
+	participants: z.array(z.instanceof(Types.ObjectId)),
+	participantRequests: z.array(z.instanceof(Types.ObjectId)),
+	tree: z.instanceof(Types.ObjectId).optional(),
+	locked: z.boolean(),
+	createdAt: z.date(),
+	updatedAt: z.date().optional(),
+});
 
-export interface TournamentDTO {
-	tournamentID: string;
-	name: string;
-	admins: string[];
-	startDate?: Date;
-	endDate?: Date;
-	city: string;
-	postalCode: string;
-	street: string;
-	maxNumberOfParticipants: number;
-	applicationType: string;
-	participants: string[];
-	participantRequests: string[];
-	tree?: string;
-	locked: boolean;
-}
+export type TournamentAttributes = z.infer<typeof tournamentAttributesSchema>;
+
+export const tournamentDTOSchema = tournamentAttributesSchema
+	.omit({
+		_id: true,
+	})
+	.extend({
+		id: zodObjectId,
+		admins: z.array(zodObjectId),
+		applicationType: z.string().refine((val) => val in ApplicationType),
+		participants: z.array(zodObjectId),
+		participantRequests: z.array(zodObjectId),
+		tree: zodObjectId.optional(),
+	});
+
+export type TournamentDTO = z.infer<typeof tournamentDTOSchema>;
 
 type TournamentModel = Model<TournamentAttributes, {}, TournamentMethods>;
 
@@ -139,7 +144,7 @@ tournamentSchema.method(
 	'toDTO',
 	function (this: TournamentDocument): TournamentDTO {
 		return {
-			tournamentID: this._id.toString(),
+			id: this._id.toString(),
 			name: this.name,
 			admins: this.admins.map((id) => id.toString()),
 			startDate: this.startDate,
@@ -155,6 +160,8 @@ tournamentSchema.method(
 			),
 			tree: this.tree?.toString(),
 			locked: this.locked,
+			createdAt: this.createdAt,
+			updatedAt: this.updatedAt,
 		};
 	},
 );
