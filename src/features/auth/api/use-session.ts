@@ -11,8 +11,7 @@ export const useSession = () => {
 				return null;
 			}
 
-			const { data } = await response.json();
-			return data;
+			return await response.json();
 		},
 	});
 };

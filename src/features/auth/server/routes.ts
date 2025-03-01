@@ -16,9 +16,12 @@ export const getSession = createRoute({
 			content: {
 				'application/json': {
 					schema: z.object({
-						session: z.object({
-							sessionID: zodObjectId,
+						sessionID: zodObjectId,
+						user: z.object({
 							userID: zodObjectId,
+							email: z.string(),
+							username: z.string(),
+							lk: z.number(),
 						}),
 					}),
 				},
@@ -38,12 +41,10 @@ export const getUser = createRoute({
 			content: {
 				'application/json': {
 					schema: z.object({
-						user: z.object({
-							userID: zodObjectId,
-							email: z.string(),
-							username: z.string(),
-							lk: z.number(),
-						}),
+						userID: zodObjectId,
+						email: z.string(),
+						username: z.string(),
+						lk: z.number(),
 					}),
 				},
 			},

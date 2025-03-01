@@ -1,26 +1,23 @@
 import { InferRequestType, InferResponseType } from 'hono';
 import { client } from '@/lib/rpc';
 import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
+import { getQueryClient } from '@/lib/query-client';
 
-type ResponseType = InferResponseType<typeof client.api.auth.login.$post>;
-type RequestType = InferRequestType<typeof client.api.auth.login.$post>;
+const apiEndpoint = client.api.auth.login.$post;
+
+type ResponseType = InferResponseType<typeof apiEndpoint>;
+type RequestType = InferRequestType<typeof apiEndpoint>;
 
 export function useLogin() {
-	const router = useRouter();
+	const queryClient = getQueryClient();
 
 	return useMutation<ResponseType, Error, RequestType>({
 		mutationFn: async ({ json }) => {
-			const response = await client.api.auth.login.$post({
-				json,
-			});
+			const response = await apiEndpoint({ json });
 			return await response.json();
 		},
-		onSuccess: (response) => {
-			if (response.success) {
-				router.push('/');
-				router.refresh();
-			}
+		onSuccess: async () => {
+			await queryClient.invalidateQueries({ queryKey: ['session'] });
 		},
 	});
 }
