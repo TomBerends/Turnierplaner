@@ -8,7 +8,8 @@ import Session from '@/models/session';
 import User from '@/models/user';
 
 export async function getSessionToken() {
-	const session = cookies().get(AUTH_COOKIE);
+	const cookieStore = await cookies();
+	const session = cookieStore.get(AUTH_COOKIE);
 
 	if (!session) {
 		return null;
