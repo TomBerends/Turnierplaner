@@ -19,10 +19,10 @@ export function useRegister() {
 		},
 		onSuccess: () => {
 			router.push('/');
-			toast.success('Erfolgreich angemeldet!');
+			toast.success('Erfolgreich registriert!');
 		},
 		onError: (error) => {
-			toast.error('Login fehlgeschlagen!', {
+			toast.error('Registrierung fehlgeschlagen!', {
 				description: error.message || 'Bitte überprüfe deine Eingaben.',
 			});
 		},

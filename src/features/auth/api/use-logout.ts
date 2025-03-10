@@ -1,6 +1,7 @@
 import { InferResponseType } from 'hono';
 import { client } from '@/lib/rpc';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 type ResponseType = InferResponseType<typeof client.api.auth.logout.$post>;
 
@@ -14,6 +15,10 @@ export function useLogout() {
 		},
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({ queryKey: ['session'] });
+			toast.success('Erfolgreich ausgeloggt!');
+		},
+		onError: () => {
+			toast.error('Logout fehlgeschlagen!');
 		},
 	});
 }

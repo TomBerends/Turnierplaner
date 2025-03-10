@@ -3,6 +3,7 @@ import { client } from '@/lib/rpc';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { getQueryClient } from '@/components/commons/query-provider';
+import { toast } from 'sonner';
 
 type ResponseType = InferResponseType<
 	(typeof client.api.tournament)[':tournamentID']['register']['$post']
@@ -29,6 +30,10 @@ export function useRegisterForTournament() {
 			await queryClient.invalidateQueries({ queryKey: ['tree'] });
 			await queryClient.invalidateQueries({ queryKey: ['participants'] });
 			router.back();
+			toast.success('Erfolgreich zum Turnier angemeldet!');
+		},
+		onError: () => {
+			toast.error('Anmelden zum Turnier fehlgeschlagen!');
 		},
 	});
 }

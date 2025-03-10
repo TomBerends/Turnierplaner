@@ -13,7 +13,7 @@ export function LogoutButton() {
 			onClick={() => {
 				logout(undefined, {
 					onSuccess: () => {
-						router.push('/sign-in');
+						router.push('/');
 					},
 				});
 			}}
