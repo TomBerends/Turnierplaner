@@ -23,7 +23,7 @@ export default async function ProfilePage() {
 	}
 
 	return (
-		<div className="flex items-center justify-center">
+		<div className="flex items-center justify-center min-h-screen">
 			<Card variant="fancy" className="w-full max-w-md p-6 shadow-lg">
 				<CardHeader className="items-center text-center">
 					<CardTitle className="text-xl font-semibold">
@@ -45,6 +45,7 @@ export default async function ProfilePage() {
 						</Avatar>
 						<p className="text-lg font-medium">{user.username}</p>
 						<p className="text-sm text-gray-500">{user.email}</p>
+						<p className="text-sm text-gray-500">{user.lk}</p>
 					</div>
 					<div className="flex gap-4 mt-6">
 						<Button variant="default" className="px-6 py-2">

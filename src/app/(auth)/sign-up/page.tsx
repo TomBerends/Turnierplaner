@@ -18,19 +18,23 @@ export default async function SignUpPage() {
 	}
 
 	return (
-		<Card variant="fancy">
-			<CardHeader className="items-center">
-				<CardTitle>Wir freuen uns dich zu sehen!</CardTitle>
-				<CardDescription>
-					<span>Wir kennen uns schon? Dann kannst du dich </span>
-					<AnimatedLink href="/sign-in">hier anmelden</AnimatedLink>
-					<span>.</span>
-				</CardDescription>
-				<Separator />
-			</CardHeader>
-			<CardContent>
-				<SignUpForm />
-			</CardContent>
-		</Card>
+		<div className="flex h-screen- items-center justify-center">
+			<Card variant="fancy">
+				<CardHeader className="items-center">
+					<CardTitle>Wir freuen uns dich zu sehen!</CardTitle>
+					<CardDescription>
+						<span>Wir kennen uns schon? Dann kannst du dich </span>
+						<AnimatedLink href="/sign-in">
+							hier anmelden
+						</AnimatedLink>
+						<span>.</span>
+					</CardDescription>
+					<Separator />
+				</CardHeader>
+				<CardContent>
+					<SignUpForm />
+				</CardContent>
+			</Card>
+		</div>
 	);
 }
