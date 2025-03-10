@@ -44,11 +44,11 @@ export default async function RootLayout({
 					<Header />
 					<QueryProvider>
 						<main className="flex flex-col flex-1">
+							<Toaster richColors position="bottom-right" />
 							{children}
 							{modal}
 						</main>
 					</QueryProvider>
-					<Toaster richColors position="bottom-right" />
 				</div>
 				<Footer />
 			</body>
