@@ -6,6 +6,7 @@ import { useGetSession } from '@/features/auth/api/get-session';
 
 interface TournamentContextProperties {
 	tournamentID: string;
+	tournamentName?: string;
 	role: 'admin' | 'participant';
 	treeRef?: MutableRefObject<HTMLDivElement | null> | undefined;
 }
@@ -24,8 +25,7 @@ export function TournamentContextProvider({
 	children: ReactNode;
 	tournamentID: string;
 }) {
-	const { data: session, error } = useGetSession();
-	console.log(error);
+	const { data: session } = useGetSession();
 	const { data: tournament } = useGetTournament({ param: { tournamentID } });
 	const role =
 		session && tournament && tournament.admins.includes(session.user)
@@ -33,7 +33,9 @@ export function TournamentContextProvider({
 			: 'participant';
 
 	return (
-		<TournamentContext.Provider value={{ tournamentID, role }}>
+		<TournamentContext.Provider
+			value={{ tournamentID, tournamentName: tournament?.name, role }}
+		>
 			{children}
 		</TournamentContext.Provider>
 	);

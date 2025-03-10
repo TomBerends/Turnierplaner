@@ -8,6 +8,7 @@ import { PrefetchQuery } from '@/lib/prefetch-query';
 import { getSessionToken } from '@/features/auth/server/actions';
 import { makeQueryOptions as makeTournamentQueryOptions } from '@/features/tournament/api/get-tournament';
 import { makeQueryOptions as makeTournamentStatusQueryOptions } from '@/features/tournament/api/get-tournament-status';
+import { TournamentHeader } from '@/app/tournament/[tournamentID]/(view)/tournament-header';
 
 export default async function Layout({
 	params,
@@ -32,11 +33,7 @@ export default async function Layout({
 		>
 			<TournamentContextProvider tournamentID={tournamentID}>
 				<div className="absolute">{modal}</div>
-				<div className="w-full mb-2 py-4 shadow-md">
-					<h1 className="font-bold text-3xl text-center">
-						{tournamentID}
-					</h1>
-				</div>
+				<TournamentHeader tournamentID={tournamentID} />
 				<div className="flex justify-between max-md:flex-col">
 					<div className="flex-1 space-y-4">
 						<ScrollArea className="max-w-screen max-h-screen lg:max-w-[80vw] lg:max-h-[80vh] w-full h-full">

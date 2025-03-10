@@ -21,7 +21,7 @@ export function useLogin() {
 		},
 
 		onSuccess: async () => {
-			await queryClient.invalidQueries({ queryKey: ['session'] });
+			await queryClient.invalidateQueries({ queryKey: ['session'] });
 			router.push('/');
 			router.refresh();
 			toast.success('Erfolgreich angemeldet!');
