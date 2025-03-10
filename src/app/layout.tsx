@@ -53,12 +53,12 @@ export default async function RootLayout({
 						>
 							<Header />
 							<main className="flex flex-col flex-1">
+								<Toaster richColors position="bottom-right" />
 								{children}
 								{modal}
 							</main>
 						</PrefetchQuery>
 					</QueryProvider>
-					<Toaster richColors position="bottom-right" />
 				</div>
 				<Footer />
 			</body>

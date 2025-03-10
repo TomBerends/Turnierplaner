@@ -6,8 +6,8 @@ import { usePathname } from 'next/navigation';
 
 const tabLinks = [
 	{
-		text: 'Bald verfügbar...',
-		href: '#',
+		text: 'Überblick',
+		href: '/dashboard/overview',
 	},
 	{
 		text: 'Turniere',
