@@ -150,7 +150,7 @@ tournamentSchema.method(
 			maxNumberOfParticipants: this.maxNumberOfParticipants,
 			applicationType: this.applicationType.toString(),
 			participants: this.participants.map((id) => id.toString()),
-			participantRequests: this.participantRequests.map((id) =>
+			participantRequests: (this.participantRequests ?? []).map((id) =>
 				id.toString(),
 			),
 			tree: this.tree?.toString(),

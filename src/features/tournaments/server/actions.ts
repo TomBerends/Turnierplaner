@@ -36,8 +36,8 @@ export async function listTournaments(user: UserDocument) {
 				participants: tournament.participants.map((id) =>
 					id.toString(),
 				),
-				participantRequests: tournament.participantRequests.map((id) =>
-					id.toString(),
+				participantRequests: (tournament.participantRequests ?? []).map(
+					(id) => id.toString(),
 				),
 				tree: tournament.tree?.toString(),
 				locked: tournament.locked,
@@ -58,8 +58,8 @@ export async function listTournaments(user: UserDocument) {
 				participants: tournament.participants.map((id) =>
 					id.toString(),
 				),
-				participantRequests: tournament.participantRequests.map((id) =>
-					id.toString(),
+				participantRequests: (tournament.participantRequests ?? []).map(
+					(id) => id.toString(),
 				),
 				tree: tournament.tree?.toString(),
 				locked: tournament.locked,
@@ -80,8 +80,8 @@ export async function listTournaments(user: UserDocument) {
 				participants: tournament.participants.map((id) =>
 					id.toString(),
 				),
-				participantRequests: tournament.participantRequests.map((id) =>
-					id.toString(),
+				participantRequests: (tournament.participantRequests ?? []).map(
+					(id) => id.toString(),
 				),
 				tree: tournament.tree?.toString(),
 				locked: tournament.locked,

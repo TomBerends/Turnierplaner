@@ -9,15 +9,50 @@ import { Check, X } from 'lucide-react';
 export const columns: ColumnDef<TournamentDTO>[] = [
 	{
 		accessorKey: 'name',
-		header: () => <div className="text-[1rem]">Turnier</div>,
+		header: () => <div className="text-[1rem]">Turniername</div>,
 		cell: ({ row }) => {
+			const tournament = row.original;
+
 			return (
 				<Link
-					href={`/tournament/${row.original._id}`}
+					href={`/tournament/${tournament.tournamentID}`}
 					className="text-[1rem] hover:underline"
 				>
 					{row.getValue('name')}
 				</Link>
+			);
+		},
+	},
+	{
+		accessorKey: 'participantRequests',
+		header: () => <div className="text-[1rem]">Spieleranfragen</div>,
+		cell: ({ row }) => {
+			const participantNames = row.original?.participantRequests || [];
+
+			return (
+				<div className="text-[1rem] space-y-2">
+					{Array.isArray(participantNames) &&
+					participantNames.length > 0 ? (
+						participantNames.map((name, index) => (
+							<div
+								key={index}
+								className="flex items-center justify-between"
+							>
+								<span>{name}</span>
+								<div className="space-x-2">
+									<Button size="sm">
+										<Check />
+									</Button>
+									<Button size="sm" variant="destructive">
+										<X />
+									</Button>
+								</div>
+							</div>
+						))
+					) : (
+						<div className="text-gray-500">Keine Anfragen</div>
+					)}
+				</div>
 			);
 		},
 	},
