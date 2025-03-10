@@ -3,6 +3,7 @@ import * as Status from '@/lib/http-status-codes';
 import { signInSchema, signUpSchema } from '../schemas';
 import { sessionMiddleware } from '@/lib/session-middleware';
 import zodObjectId from '@/lib/zod-object-id';
+import { sessionDTOSchema } from '@/models/session';
 
 const tags = ['Authentifikation'];
 
@@ -15,15 +16,7 @@ export const getSession = createRoute({
 		[Status.OK]: {
 			content: {
 				'application/json': {
-					schema: z.object({
-						sessionID: zodObjectId,
-						user: z.object({
-							userID: zodObjectId,
-							email: z.string(),
-							username: z.string(),
-							lk: z.number(),
-						}),
-					}),
+					schema: sessionDTOSchema,
 				},
 			},
 			description: '',

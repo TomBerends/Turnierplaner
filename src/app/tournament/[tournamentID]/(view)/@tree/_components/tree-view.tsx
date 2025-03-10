@@ -52,6 +52,7 @@ export function TreeView({ tree }) {
 							colStart={colStart}
 							rowEnd={rowEnd}
 							colEnd={colEnd}
+							key={`bracket-${elements.length}`}
 						>
 							<MatchBracketContent
 								node={{ treeID: tree.treeID, treeIdx, ...node }}
@@ -66,6 +67,7 @@ export function TreeView({ tree }) {
 							colStart={colStart}
 							rowEnd={rowEnd}
 							colEnd={colEnd}
+							key={`bracket-${elements.length}`}
 						>
 							<ByeBracketContent node={node} />
 						</Bracket>,
@@ -78,6 +80,7 @@ export function TreeView({ tree }) {
 							colStart={colStart}
 							rowEnd={rowEnd}
 							colEnd={colEnd}
+							key={`bracket-${elements.length}`}
 						/>,
 					);
 				}
@@ -114,7 +117,7 @@ export function TreeView({ tree }) {
 					(maxBracketsInRound / bracketsInRound) * baseSVGHeight;
 
 				elements.push(
-					<div style={style} key={elements.length}>
+					<div style={style} key={`connection-${elements.length}`}>
 						<svg
 							className="h-full w-full stroke-gray-400 stroke-4"
 							viewBox={`0 0 ${baseSVGWidth} ${ratioAdjustedHeight}`}

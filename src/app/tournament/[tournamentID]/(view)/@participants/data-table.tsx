@@ -32,7 +32,7 @@ import {
 	DropdownMenuContent,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useGetTournamentStatus } from '@/features/tournament/api/use-get-tournament-status';
+import { useGetTournamentStatus } from '@/features/tournament/api/get-tournament-status';
 
 interface DataTableProps<TData, TValue> {
 	columns: ColumnDef<TData, TValue>[];
@@ -66,7 +66,9 @@ export function DataTable<TData, TValue>({
 			rowSelection,
 		},
 	});
-	const { data: status } = useGetTournamentStatus(tournamentID);
+	const { data: status } = useGetTournamentStatus({
+		param: { tournamentID },
+	});
 
 	return (
 		<>

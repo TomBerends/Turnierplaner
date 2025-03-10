@@ -1,7 +1,6 @@
 import { Middle } from './middle';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { GetTournamentTreeQueryOptions } from '@/features/tournament/api/use-get-tournament-tree';
-import { getQueryClient } from '@/lib/query-client';
+import { PrefetchQuery } from '@/lib/prefetch-query';
+import { makeQueryOptions as makeTournamentTreeQueryOptions } from '@/features/tournament/api/get-tournament-tree';
 
 export default async function TournamentTreeView({
 	params,
@@ -9,17 +8,12 @@ export default async function TournamentTreeView({
 	params: Promise<{ tournamentID: string }>;
 }) {
 	const { tournamentID } = await params;
-	const queryClient = getQueryClient();
-
-	await queryClient.prefetchQuery(
-		GetTournamentTreeQueryOptions(tournamentID),
-	);
-
-	const dehydratedState = dehydrate(queryClient);
 
 	return (
-		<HydrationBoundary state={dehydratedState}>
+		<PrefetchQuery
+			queries={makeTournamentTreeQueryOptions({ tournamentID })}
+		>
 			<Middle tournamentID={tournamentID} />
-		</HydrationBoundary>
+		</PrefetchQuery>
 	);
 }

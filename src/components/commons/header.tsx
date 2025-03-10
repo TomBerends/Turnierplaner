@@ -1,11 +1,15 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { getSessionToken } from '@/features/auth/server/actions';
 import { User } from 'lucide-react';
 import Image from 'next/image';
+import { useGetSession } from '@/features/auth/api/get-session';
 
-export async function Header() {
-	const sessionToken = await getSessionToken();
+export function Header() {
+	const { data: session } = useGetSession();
+	console.log('Session', session);
+
 	return (
 		<header className="w-full top-0 sticky z-50">
 			<nav className="border-primary-400 bg-primary-700 py-2.5">
@@ -49,38 +53,26 @@ export async function Header() {
 							</Link>
 						</ul>
 					</div>
-					{sessionToken ? (
-						<HeaderComponentLoggedIn />
+					{session ? (
+						<div className="flex space-x-4">
+							<Button asChild>
+								<Link href="/profile">
+									<User />
+								</Link>
+							</Button>
+						</div>
 					) : (
-						<HeaderComponentLoggedOut />
+						<div className="flex space-x-4">
+							<Button asChild>
+								<Link href="/sign-up">Registrieren</Link>
+							</Button>
+							<Button asChild>
+								<Link href="/sign-in">Login</Link>
+							</Button>
+						</div>
 					)}
 				</div>
 			</nav>
 		</header>
-	);
-}
-
-function HeaderComponentLoggedOut() {
-	return (
-		<div className="flex space-x-4">
-			<Button asChild>
-				<Link href="/sign-up">Registrieren</Link>
-			</Button>
-			<Button asChild>
-				<Link href="/sign-in">Login</Link>
-			</Button>
-		</div>
-	);
-}
-
-function HeaderComponentLoggedIn() {
-	return (
-		<div className="flex space-x-4">
-			<Button asChild>
-				<Link href="/profile">
-					<User />
-				</Link>
-			</Button>
-		</div>
 	);
 }

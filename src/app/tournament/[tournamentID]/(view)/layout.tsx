@@ -1,12 +1,13 @@
 import { ReactNode } from 'react';
 import React from 'react';
 import { TournamentContextProvider } from '@/app/tournament/[tournamentID]/(view)/tournament-context';
-import { getSessionToken, getUser } from '@/features/auth/server/actions';
-import Tournament from '@/models/tournament';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-import { dbConnection } from '@/lib/db-connection';
 import { Buttons } from '@/app/tournament/[tournamentID]/(view)/buttons';
 import { Separator } from '@/components/ui/separator';
+import { PrefetchQuery } from '@/lib/prefetch-query';
+import { getSessionToken } from '@/features/auth/server/actions';
+import { makeQueryOptions as makeTournamentQueryOptions } from '@/features/tournament/api/get-tournament';
+import { makeQueryOptions as makeTournamentStatusQueryOptions } from '@/features/tournament/api/get-tournament-status';
 
 export default async function Layout({
 	params,
@@ -20,40 +21,39 @@ export default async function Layout({
 	participants: ReactNode;
 }) {
 	const sessionToken = await getSessionToken();
-	const tournamentID = (await params).tournamentID;
-	await dbConnection();
-	const user = await getUser();
-	const tournament = await Tournament.findById(tournamentID);
-	if (!tournament) {
-		return <p>gibts nicht</p>;
-	}
-	const role =
-		tournament && user && tournament.admins.includes(user._id)
-			? 'admin'
-			: 'participant';
+	const { tournamentID } = await params;
 
 	return (
-		<TournamentContextProvider context={{ tournamentID, role }}>
-			<div className="absolute">{modal}</div>
-			<div className="w-full mb-2 py-4 shadow-md">
-				<h1 className="font-bold text-3xl text-center">
-					{tournament?.name}
-				</h1>
-			</div>
-			<div className="flex justify-between max-md:flex-col">
-				<div className="flex-1 space-y-4">
-					<ScrollArea className="max-w-screen max-h-screen lg:max-w-[80vw] lg:max-h-[80vh] w-full h-full">
-						<div className="w-[1000px] lg:w-[1300px]">{tree}</div>
-						<ScrollBar orientation="horizontal" />
-					</ScrollArea>
-					<Separator />
-					<Buttons
-						sessionToken={sessionToken}
-						tournamentID={tournamentID}
-					/>
+		<PrefetchQuery
+			queries={[
+				makeTournamentQueryOptions({ tournamentID }),
+				makeTournamentStatusQueryOptions({ tournamentID }),
+			]}
+		>
+			<TournamentContextProvider tournamentID={tournamentID}>
+				<div className="absolute">{modal}</div>
+				<div className="w-full mb-2 py-4 shadow-md">
+					<h1 className="font-bold text-3xl text-center">
+						{tournamentID}
+					</h1>
 				</div>
-				<div className="flex-none">{participants}</div>
-			</div>
-		</TournamentContextProvider>
+				<div className="flex justify-between max-md:flex-col">
+					<div className="flex-1 space-y-4">
+						<ScrollArea className="max-w-screen max-h-screen lg:max-w-[80vw] lg:max-h-[80vh] w-full h-full">
+							<div className="w-[1000px] lg:w-[1300px]">
+								{tree}
+							</div>
+							<ScrollBar orientation="horizontal" />
+						</ScrollArea>
+						<Separator />
+						<Buttons
+							sessionToken={sessionToken}
+							tournamentID={tournamentID}
+						/>
+					</div>
+					<div className="flex-none">{participants}</div>
+				</div>
+			</TournamentContextProvider>
+		</PrefetchQuery>
 	);
 }

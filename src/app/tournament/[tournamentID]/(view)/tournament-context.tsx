@@ -1,6 +1,8 @@
 'use client';
 
 import { createContext, MutableRefObject, ReactNode, useContext } from 'react';
+import { useGetTournament } from '@/features/tournament/api/get-tournament';
+import { useGetSession } from '@/features/auth/api/get-session';
 
 interface TournamentContextProperties {
 	tournamentID: string;
@@ -17,13 +19,21 @@ export function useTournamentContext() {
 
 export function TournamentContextProvider({
 	children,
-	context,
+	tournamentID,
 }: {
 	children: ReactNode;
-	context: TournamentContextProperties;
+	tournamentID: string;
 }) {
+	const { data: session, error } = useGetSession();
+	console.log(error);
+	const { data: tournament } = useGetTournament({ param: { tournamentID } });
+	const role =
+		session && tournament && tournament.admins.includes(session.user)
+			? 'admin'
+			: 'participant';
+
 	return (
-		<TournamentContext.Provider value={context}>
+		<TournamentContext.Provider value={{ tournamentID, role }}>
 			{children}
 		</TournamentContext.Provider>
 	);

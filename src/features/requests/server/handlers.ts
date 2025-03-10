@@ -10,17 +10,10 @@ export const listRequests: AppHandler<ListRequests> = async (c) => {
 	const tournamentsWithRequests: TournamentDocument[] =
 		await listTournamentsWithRequests(user._id);
 	const tournaments = [
-		...tournamentsWithRequests.map((tournament) => {
-			return {
-				tournamentID: tournament._id.toString(),
-				requests: tournament.participantRequests.map((requestID) =>
-					requestID.toString(),
-				),
-			};
-		}),
+		...tournamentsWithRequests.map((tournament) => tournament.toDTO()),
 	];
 
-	return c.json({ tournaments }, Status.OK);
+	return c.json(tournaments, Status.OK);
 };
 
 export default { listRequests } as const;

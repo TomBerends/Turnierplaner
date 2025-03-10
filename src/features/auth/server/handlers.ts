@@ -13,13 +13,13 @@ import * as Status from '@/lib/http-status-codes';
 export const getSession: AppHandler<GetSession> = (c) => {
 	const session = c.get('session');
 
-	return c.json(session, Status.OK);
+	return c.json(session.toDTO(), Status.OK);
 };
 
 export const getUser: AppHandler<GetUser> = (c) => {
 	const user = c.get('user');
 
-	return c.json(user, Status.OK);
+	return c.json(user.toDTO(), Status.OK);
 };
 
 export const register: AppHandler<Register> = async (c) => {

@@ -1,7 +1,6 @@
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { Middle } from './middle';
-import { GetParticipantsQueryOptions } from '@/features/tournament/api/use-get-tournament-participants';
-import { getQueryClient } from '@/lib/query-client';
+import { PrefetchQuery } from '@/lib/prefetch-query';
+import { makeQueryOptions as makeTournamentParticipantsQueryOptions } from '@/features/tournament/api/get-tournament-participants';
 
 export default async function Page({
 	params,
@@ -9,15 +8,12 @@ export default async function Page({
 	params: Promise<{ tournamentID: string }>;
 }) {
 	const { tournamentID } = await params;
-	const queryClient = getQueryClient();
-
-	await queryClient.prefetchQuery(GetParticipantsQueryOptions(tournamentID));
-
-	const dehydratedState = dehydrate(queryClient);
 
 	return (
-		<HydrationBoundary state={dehydratedState}>
+		<PrefetchQuery
+			queries={makeTournamentParticipantsQueryOptions({ tournamentID })}
+		>
 			<Middle tournamentID={tournamentID} />
-		</HydrationBoundary>
+		</PrefetchQuery>
 	);
 }

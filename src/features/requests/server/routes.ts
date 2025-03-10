@@ -1,7 +1,7 @@
 import { createRoute, z } from '@hono/zod-openapi';
 import * as Status from '@/lib/http-status-codes';
 import { sessionMiddleware } from '@/lib/session-middleware';
-import ZodObjectId from '@/lib/zod-object-id';
+import { tournamentDTOSchema } from '@/models/tournament';
 
 const tags = ['Beitrittsanfragen'];
 
@@ -14,14 +14,7 @@ export const listRequests = createRoute({
 		[Status.OK]: {
 			content: {
 				'application/json': {
-					schema: z.object({
-						tournaments: z.array(
-							z.object({
-								tournamentID: ZodObjectId,
-								requests: z.array(ZodObjectId),
-							}),
-						),
-					}),
+					schema: z.array(tournamentDTOSchema),
 				},
 			},
 			description: '',
