@@ -10,10 +10,12 @@ export default function DashboardLayout({
 }) {
 	return (
 		<>
-			<div className="mx-5 my-4 max-sm:flex max-sm:justify-center">
-				<Nav />
+			<div className="mx-10">
+				<div className="my-4 max-sm:flex max-sm:justify-center">
+					<Nav />
+				</div>
+				{children}
 			</div>
-			{children}
 			{modal}
 		</>
 	);
