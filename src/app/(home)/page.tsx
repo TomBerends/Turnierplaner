@@ -37,8 +37,8 @@ export default async function HomePage() {
 							Turniere schnell und einfach erstellen!
 						</h2>
 						<p className="mb-8 text-center text-base md:text-lg">
-							Wenn du Turniere erstellen und verwalten willst bist
-							du hier genau richtig!
+							Wenn du Turniere erstellen und verwalten willst,
+							bist du hier genau richtig!
 						</p>
 					</div>
 				</div>
