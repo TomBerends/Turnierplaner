@@ -1,7 +1,6 @@
 import { createRoute, z } from '@hono/zod-openapi';
 import * as Status from '@/lib/http-status-codes';
 import zodObjectId from '@/lib/zod-object-id';
-import { ApplicationType } from '@/models/attributes/application-type';
 import { sessionMiddleware } from '@/lib/session-middleware';
 import { tournamentCreationSchema } from '@/features/tournament/schemas';
 import { tournamentDTOSchema } from '@/models/tournament';
@@ -28,22 +27,7 @@ export const createTournament = createRoute({
 		[Status.OK]: {
 			content: {
 				'application/json': {
-					schema: z.object({
-						tournamentID: zodObjectId,
-						name: z.string(),
-						admins: z.array(zodObjectId),
-						startDate: z.coerce.date().optional(),
-						endDate: z.coerce.date().optional(),
-						city: z.string(),
-						postalCode: z.string(),
-						street: z.string(),
-						maxNumberOfParticipants: z.number().int(),
-						applicationType: z.nativeEnum(ApplicationType),
-						participants: z.array(zodObjectId),
-						participantRequests: z.array(zodObjectId),
-						treeID: zodObjectId.optional(),
-						locked: z.boolean(),
-					}),
+					schema: tournamentDTOSchema,
 				},
 			},
 			description: '',
@@ -85,31 +69,7 @@ export const getTournamentParticipants = createRoute({
 		[Status.OK]: {
 			content: {
 				'application/json': {
-					schema: z.array(
-						z.object({
-							user: z
-								.object({
-									_id: z.string(),
-									email: z.string(),
-									username: z.string(),
-									firstName: z.string().optional(),
-									lastName: z.string().optional(),
-									avatarSrc: z.string().optional(),
-									avatarData: z.string().optional(),
-									lk: z.number().optional(),
-									hash: z.string(),
-									salt: z.string(),
-								})
-								.optional(),
-							participantData: z
-								.object({
-									_id: zodObjectId,
-									name: z.string(),
-									lk: z.number().int().optional(),
-								})
-								.optional(),
-						}),
-					),
+					schema: z.array(participantDTOSchema),
 				},
 			},
 			description: '',
@@ -135,7 +95,7 @@ export const getTournamentRequests = createRoute({
 		[Status.OK]: {
 			content: {
 				'application/json': {
-					schema: participantDTOSchema,
+					schema: z.array(participantDTOSchema),
 				},
 			},
 			description: '',
@@ -332,6 +292,16 @@ export const registerForTournament = createRoute({
 			description: '',
 		},
 		[Status.UNAUTHORIZED]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+		[Status.FORBIDDEN]: {
 			content: {
 				'application/json': {
 					schema: z.object({

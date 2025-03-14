@@ -29,6 +29,7 @@ import {
 	StartTournament,
 } from '@/features/tournament/server/routes';
 import * as Status from '@/lib/http-status-codes';
+import { Types } from 'mongoose';
 
 export const createTournament: AppHandler<CreateTournament> = async (c) => {
 	const tournamentAttributes = c.req.valid('json');
@@ -38,27 +39,7 @@ export const createTournament: AppHandler<CreateTournament> = async (c) => {
 		tournamentAttributes,
 	);
 
-	return c.json(
-		{
-			tournamentID: tournament._id.toString(),
-			name: tournament.name,
-			admins: tournament.admins.map((id) => id.toString()),
-			startData: tournament.startDate,
-			endDate: tournament.endDate,
-			city: tournament.city,
-			postalCode: tournament.postalCode,
-			street: tournament.street,
-			maxNumberOfParticipants: tournament.maxNumberOfParticipants,
-			applicationType: tournament.applicationType,
-			participants: tournament.participants.map((id) => id.toString()),
-			participantRequests: tournament.participantRequests.map((id) =>
-				id.toString(),
-			),
-			tree: tournament.tree?.toString(),
-			locked: tournament.locked,
-		},
-		Status.OK,
-	);
+	return c.json(await tournament.toDTO(), Status.OK);
 };
 
 export const getTournament: AppHandler<GetTournament> = async (c) => {
@@ -440,7 +421,7 @@ export const startTournament: AppHandler<StartTournament> = async (c) => {
 		tree.nodes[parentIdx] = parentNode._id;
 		if (parentNode.participant) {
 			const parentMatch = new Match({
-				tournament: new ObjectId(tournamentID),
+				tournament: new Types.ObjectId(tournamentID),
 				participantA: parentNode.participant,
 				participantB: node.participant,
 			});

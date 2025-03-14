@@ -207,7 +207,12 @@ export async function createTournament(
 	owner: UserDocument,
 	tournamentAttributes: Omit<
 		TournamentAttributes,
-		'admins' | 'participants' | 'participantRequests' | 'locked'
+		| '_id'
+		| 'admins'
+		| 'participants'
+		| 'participantRequests'
+		| 'winner'
+		| 'locked'
 	>,
 ) {
 	const tournament = new Tournament({
@@ -220,18 +225,4 @@ export async function createTournament(
 		await createEmptyTree(tournament.maxNumberOfParticipants)
 	)._id;
 	return await tournament.save();
-}
-
-export async function lockTournament(tournamentId: string) {
-	await dbConnection();
-
-	const tournament = await Tournament.findById(tournamentId);
-	if (!tournament) {
-		throw new Error('Turnier nicht gefunden');
-	}
-
-	tournament.locked = true;
-	await tournament.save();
-
-	return tournament;
 }

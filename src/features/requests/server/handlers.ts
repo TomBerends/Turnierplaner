@@ -11,12 +11,9 @@ export const listRequests: AppHandler<ListRequests> = async (c) => {
 	const tournamentsWithRequests: TournamentDocument[] =
 		await listTournamentsWithRequests(user._id);
 
-	const tournaments = tournamentsWithRequests.map((tournament) => {
-		return {
-			tournamentID: tournament._id.toString(),
-			requests: tournament.participantRequests,
-		};
-	});
+	const tournaments = await Promise.all(
+		tournamentsWithRequests.map((tournament) => tournament.toDTO()),
+	);
 
 	return c.json(tournaments, Status.OK);
 };

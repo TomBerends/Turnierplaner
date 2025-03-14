@@ -7,7 +7,7 @@ import {
 	ServerErrorStatusCode,
 } from 'hono/utils/http-status';
 import { QueryError } from '@/lib/query-error';
-import { cookies } from '@/lib/api/cookies';
+import { cookies } from '@/lib/cookies';
 
 const endpoint = client.api.auth.session.$get;
 export type Endpoint = typeof endpoint;

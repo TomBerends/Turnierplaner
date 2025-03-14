@@ -2,8 +2,8 @@ import { createRoute, z } from '@hono/zod-openapi';
 import * as Status from '@/lib/http-status-codes';
 import { signInSchema, signUpSchema } from '../schemas';
 import { sessionMiddleware } from '@/lib/session-middleware';
-import zodObjectId from '@/lib/zod-object-id';
 import { sessionDTOSchema } from '@/models/session';
+import { userDTOSchema } from '@/models/user';
 
 const tags = ['Authentifikation'];
 
@@ -33,12 +33,7 @@ export const getUser = createRoute({
 		[Status.OK]: {
 			content: {
 				'application/json': {
-					schema: z.object({
-						userID: zodObjectId,
-						email: z.string(),
-						username: z.string(),
-						lk: z.number(),
-					}),
+					schema: userDTOSchema,
 				},
 			},
 			description: '',

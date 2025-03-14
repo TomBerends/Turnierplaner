@@ -8,7 +8,6 @@ import { ReactNode } from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import { PrefetchQuery } from '@/lib/prefetch-query';
 import { queryOptions as sessionQueryOptions } from '@/features/auth/api/get-session';
-import { queryOptions as activeUserQueryOptions } from '@/features/auth/api/get-active-user';
 
 const geistSans = localFont({
 	src: './_fonts/GeistVF.woff',
@@ -45,12 +44,7 @@ export default async function RootLayout({
 			>
 				<div className="flex flex-col min-h-screen">
 					<QueryProvider>
-						<PrefetchQuery
-							queries={[
-								sessionQueryOptions,
-								activeUserQueryOptions,
-							]}
-						>
+						<PrefetchQuery queries={[sessionQueryOptions]}>
 							<Header />
 							<main className="flex flex-col flex-1">
 								<Toaster richColors position="bottom-right" />

@@ -21,8 +21,6 @@ export const userAttributesSchema = z.object({
 	lk: z.number().int().min(1).max(25).optional(),
 	hash: z.string(),
 	salt: z.string(),
-	createdAt: z.date(),
-	updatedAt: z.date().optional(),
 });
 
 export type UserAttributes = z.infer<typeof userAttributesSchema>;
@@ -64,54 +62,49 @@ const userSchema: Schema<
 	UserMethods,
 	{},
 	UserVirtuals
-> = new Schema(
-	{
-		email: {
-			type: String,
-			unique: true,
-			required: true,
-			lowercase: true,
-			trim: true,
-		},
-		username: {
-			type: String,
-			required: true,
-			trim: true,
-		},
-		firstName: {
-			type: String,
-			lowercase: true,
-			trim: true,
-		},
-		lastName: {
-			type: String,
-			lowercase: true,
-			trim: true,
-		},
-		avatarSrc: {
-			type: String,
-			trim: true,
-		},
-		avatarData: {
-			data: Buffer,
-			contentType: String,
-		},
-		lk: {
-			type: Number,
-		},
-		hash: {
-			type: String,
-			required: true,
-		},
-		salt: {
-			type: String,
-			required: true,
-		},
+> = new Schema({
+	email: {
+		type: String,
+		unique: true,
+		required: true,
+		lowercase: true,
+		trim: true,
 	},
-	{
-		timestamps: true,
+	username: {
+		type: String,
+		required: true,
+		trim: true,
 	},
-);
+	firstName: {
+		type: String,
+		lowercase: true,
+		trim: true,
+	},
+	lastName: {
+		type: String,
+		lowercase: true,
+		trim: true,
+	},
+	avatarSrc: {
+		type: String,
+		trim: true,
+	},
+	avatarData: {
+		data: Buffer,
+		contentType: String,
+	},
+	lk: {
+		type: Number,
+	},
+	hash: {
+		type: String,
+		required: true,
+	},
+	salt: {
+		type: String,
+		required: true,
+	},
+});
 
 userSchema.method(
 	'setPassword',
@@ -146,8 +139,6 @@ userSchema.method('toDTO', function (this: UserDocument): UserDTO {
 		firstName: this.firstName,
 		lastName: this.lastName,
 		lk: this.lk,
-		createdAt: this.createdAt,
-		updatedAt: this.updatedAt,
 	};
 });
 

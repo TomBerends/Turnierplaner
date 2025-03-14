@@ -1,13 +1,20 @@
+import { UserDocument } from '@/models/user';
+import { getUser } from '@/features/auth/server/actions';
+import { redirect } from 'next/navigation';
 import { ReactNode } from 'react';
-import { Nav } from '@/app/dashboard/_components/nav';
+import { Nav } from './_components/nav';
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
 	children,
 	modal,
 }: {
 	children: ReactNode;
 	modal: ReactNode;
 }) {
+	const user: UserDocument | null = await getUser();
+	if (!user) {
+		redirect('/sign-in');
+	}
 	return (
 		<>
 			<div className="mx-10">

@@ -28,8 +28,6 @@ export const tournamentAttributesSchema = z.object({
 	tree: z.instanceof(Types.ObjectId).optional(),
 	winner: z.instanceof(Types.ObjectId).optional(),
 	locked: z.boolean(),
-	createdAt: z.date(),
-	updatedAt: z.date().optional(),
 });
 
 export type TournamentAttributes = z.infer<typeof tournamentAttributesSchema>;
@@ -41,6 +39,8 @@ export const tournamentDTOSchema = tournamentAttributesSchema
 	.extend({
 		id: zodObjectId,
 		admins: z.array(zodObjectId),
+		startDate: z.string().optional(),
+		endDate: z.string().optional(),
 		applicationType: z.string().refine((val) => val in ApplicationType),
 		participants: z.array(zodObjectId),
 		participantRequests: z.array(zodObjectId),
@@ -68,73 +68,68 @@ const tournamentSchema: Schema<
 	TournamentAttributes,
 	TournamentModel,
 	TournamentMethods
-> = new Schema(
-	{
-		name: {
-			type: String,
-			required: true,
-			trim: true,
-		},
-		admins: {
-			type: [Schema.Types.ObjectId],
-			ref: 'User',
-			required: true,
-		},
-		startDate: {
-			type: Date,
-		},
-		endDate: {
-			type: Date,
-		},
-		maxNumberOfParticipants: {
-			type: Number,
-			required: true,
-			default: 16,
-		},
-		city: {
-			type: String,
-		},
-		postalCode: {
-			type: String,
-		},
-		street: {
-			type: String,
-		},
-		applicationType: {
-			type: String,
-			default: ApplicationType.ADMIN_ONLY,
-			required: true,
-			enum: ApplicationType,
-		},
-		participants: {
-			type: [Schema.Types.ObjectId],
-			ref: 'Participant',
-			required: true,
-			default: [],
-		},
-		participantRequests: {
-			type: [Schema.Types.ObjectId],
-			ref: 'Participant',
-			required: true,
-			default: [],
-		},
-		tree: {
-			type: Schema.Types.ObjectId,
-			ref: 'Tree',
-		},
-		winner: {
-			type: Schema.Types.ObjectId,
-			ref: 'Participant',
-		},
-		locked: {
-			type: Boolean,
-			default: false,
-		},
+> = new Schema({
+	name: {
+		type: String,
+		required: true,
+		trim: true,
 	},
-	{
-		timestamps: true,
+	admins: {
+		type: [Schema.Types.ObjectId],
+		ref: 'User',
+		required: true,
 	},
-);
+	startDate: {
+		type: Date,
+	},
+	endDate: {
+		type: Date,
+	},
+	maxNumberOfParticipants: {
+		type: Number,
+		required: true,
+		default: 16,
+	},
+	city: {
+		type: String,
+	},
+	postalCode: {
+		type: String,
+	},
+	street: {
+		type: String,
+	},
+	applicationType: {
+		type: String,
+		default: ApplicationType.ADMIN_ONLY,
+		required: true,
+		enum: ApplicationType,
+	},
+	participants: {
+		type: [Schema.Types.ObjectId],
+		ref: 'Participant',
+		required: true,
+		default: [],
+	},
+	participantRequests: {
+		type: [Schema.Types.ObjectId],
+		ref: 'Participant',
+		required: true,
+		default: [],
+	},
+	tree: {
+		type: Schema.Types.ObjectId,
+		ref: 'Tree',
+	},
+	winner: {
+		type: Schema.Types.ObjectId,
+		ref: 'Participant',
+	},
+	locked: {
+		type: Boolean,
+		default: false,
+	},
+});
 
 tournamentSchema.method('leftCapacity', function (this: TournamentDocument):
 	| number
@@ -169,8 +164,8 @@ tournamentSchema.method(
 			id: this._id.toString(),
 			name: this.name,
 			admins: this.admins.map((id) => id.toString()),
-			startDate: this.startDate,
-			endDate: this.endDate,
+			startDate: this.startDate?.toString(),
+			endDate: this.endDate?.toString(),
 			city: this.city,
 			postalCode: this.postalCode,
 			street: this.street,
@@ -183,8 +178,6 @@ tournamentSchema.method(
 			tree: this.tree?.toString(),
 			winner: winner ? await winner.toDTO() : undefined,
 			locked: this.locked,
-			createdAt: this.createdAt,
-			updatedAt: this.updatedAt,
 		};
 	},
 );
