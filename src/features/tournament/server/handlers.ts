@@ -134,6 +134,24 @@ export const acceptTournamentRequest: AppHandler<
 
 	const request = tournament.participantRequests.splice(requestIdx, 1)[0];
 	tournament.addParticipant(request);
+	const participants: ParticipantDocument[] = [];
+	for (let i = 0; i < tournament.participants.length; i++) {
+		const participant = await Participant.findById(
+			tournament.participants[i],
+		);
+		if (!participant) {
+			continue;
+		}
+		participants.push(participant);
+	}
+
+	const firstLayer = await genFirstLayer(participants);
+
+	const tree =
+		(await Tree.findById(tournament.tree)) ||
+		(await createEmptyTree(tournament.maxNumberOfParticipants));
+	await populateFirstLayer(tournament._id, tree, firstLayer);
+	await clearRevisionedTreeLayers(tree);
 	await tournament.save();
 
 	return c.json({ message: 'Anfrage erfolgreich angenommen!' }, Status.OK);

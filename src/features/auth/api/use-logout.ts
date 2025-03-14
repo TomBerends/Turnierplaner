@@ -8,6 +8,7 @@ type ResponseType = InferResponseType<typeof client.api.auth.logout.$post>;
 
 export function useLogout() {
 	const queryClient = getQueryClient();
+	const router = useRouter();
 
 	return useMutation<ResponseType, Error>({
 		mutationFn: async () => {
@@ -19,6 +20,8 @@ export function useLogout() {
 		},
 		onSuccess: async ({}) => {
 			await queryClient.invalidateQueries({ queryKey: ['session'] });
+			router.push('/');
+			window.location.reload();
 			toast.success('Erfolgreich ausgeloggt!');
 		},
 		onError: () => {
