@@ -5,6 +5,7 @@ import tournament from '@/features/tournament/server';
 import tournaments from '@/features/tournaments/server';
 import requests from '@/features/requests/server';
 import match from '@/features/match/server';
+import stats from '@/features/stats/server';
 
 const app = makeApp();
 
@@ -14,7 +15,8 @@ const routes = app
 	.route('/', tournament)
 	.route('/', tournaments)
 	.route('/', requests)
-	.route('/', match);
+	.route('/', match)
+	.route('/', stats);
 
 export const GET = handle(app);
 export const POST = handle(app);

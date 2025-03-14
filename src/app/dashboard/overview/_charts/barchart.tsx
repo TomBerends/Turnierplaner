@@ -1,10 +1,11 @@
 'use client';
 
-import { Bar, BarChart, CartesianGrid, LabelList, XAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
 import {
 	Card,
 	CardContent,
+	CardDescription,
 	CardFooter,
 	CardHeader,
 	CardTitle,
@@ -16,17 +17,17 @@ import {
 	ChartTooltipContent,
 } from '@/components/ui/chart';
 const chartData = [
-	{ month: 'January', desktop: 186 },
-	{ month: 'February', desktop: 305 },
-	{ month: 'March', desktop: 237 },
-	{ month: 'April', desktop: 73 },
-	{ month: 'May', desktop: 209 },
-	{ month: 'June', desktop: 214 },
+	{ turnier: 'T1', anzahl: 186 },
+	{ turnier: 'T2', anzahl: 305 },
+	{ turnier: 'T3', anzahl: 237 },
+	{ turnier: 'T4', anzahl: 73 },
+	{ turnier: 'T5', anzahl: 209 },
+	{ turnier: 'T6', anzahl: 214 },
 ];
 
 const chartConfig = {
-	desktop: {
-		label: 'Desktop',
+	anzahl: {
+		label: 'Anzahl an Spielern',
 		color: 'hsl(var(--chart-1))',
 	},
 } satisfies ChartConfig;
@@ -35,20 +36,15 @@ export function BarCharts() {
 	return (
 		<Card>
 			<CardHeader>
-				<CardTitle>Anzahl an Spielern pro Turnier</CardTitle>
+				<CardTitle>Anzahl Spieler pro Turnier</CardTitle>
+				<CardDescription></CardDescription>
 			</CardHeader>
 			<CardContent>
 				<ChartContainer config={chartConfig}>
-					<BarChart
-						accessibilityLayer
-						data={chartData}
-						margin={{
-							top: 20,
-						}}
-					>
+					<BarChart accessibilityLayer data={chartData}>
 						<CartesianGrid vertical={false} />
 						<XAxis
-							dataKey="month"
+							dataKey="turnier"
 							tickLine={false}
 							tickMargin={10}
 							axisLine={false}
@@ -59,25 +55,14 @@ export function BarCharts() {
 							content={<ChartTooltipContent hideLabel />}
 						/>
 						<Bar
-							dataKey="desktop"
-							fill="var(--color-desktop)"
+							dataKey="anzahl"
+							fill="var(--color-anzahl)"
 							radius={8}
-						>
-							<LabelList
-								position="top"
-								offset={12}
-								className="fill-foreground"
-								fontSize={12}
-							/>
-						</Bar>
+						/>
 					</BarChart>
 				</ChartContainer>
 			</CardContent>
-			<CardFooter className="flex-col items-start gap-2 text-sm">
-				<div className="flex gap-2 font-medium leading-none">
-					Durchschnittliche Teilnehmerzahl insgesamt:
-				</div>
-			</CardFooter>
+			<CardFooter className="flex-col items-start gap-2 text-sm"></CardFooter>
 		</Card>
 	);
 }

@@ -1,11 +1,11 @@
 'use client';
 
-import * as React from 'react';
-import { Label, Pie, PieChart } from 'recharts';
-
+import { Pie, PieChart } from 'recharts';
+import { useGetStats } from '@/features/stats/api/use-get-stats';
 import {
 	Card,
 	CardContent,
+	CardDescription,
 	CardFooter,
 	CardHeader,
 	CardTitle,
@@ -16,14 +16,9 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from '@/components/ui/chart';
-const chartData = [
-	{ browser: 'laufende Turniere', visitors: 15, fill: 'var(--color-chrome)' },
-	{ browser: 'beendete Turniere', visitors: 13, fill: 'var(--color-safari)' },
-];
-
 const chartConfig = {
-	visitors: {
-		label: 'Turniere',
+	distribution: {
+		label: 'distribution',
 	},
 	chrome: {
 		label: 'Chrome',
@@ -47,15 +42,34 @@ const chartConfig = {
 	},
 } satisfies ChartConfig;
 
-export function MasensPieChart() {
-	const totalVisitors = React.useMemo(() => {
-		return chartData.reduce((acc, curr) => acc + curr.visitors, 0);
-	}, []);
+export function Component() {
+	const { data } = useGetStats();
+	if (!data) {
+		return <p></p>;
+	}
+	const chartData = [
+		{
+			lk: '16-25',
+			distribution: data.lkDistribution['16-25'],
+			fill: 'var(--color-chrome)',
+		},
+		{
+			lk: '6-15',
+			distribution: data.lkDistribution['6-15'],
+			fill: 'var(--color-safari)',
+		},
+		{
+			lk: '1-5',
+			distribution: data.lkDistribution['1-5'],
+			fill: 'var(--color-firefox)',
+		},
+	];
 
 	return (
 		<Card className="flex flex-col">
 			<CardHeader className="items-center pb-0">
-				<CardTitle>Anzahl der Turniere</CardTitle>
+				<CardTitle>Verteilung der Stärken</CardTitle>
+				<CardDescription>andere Darstellung</CardDescription>
 			</CardHeader>
 			<CardContent className="flex-1 pb-0">
 				<ChartContainer
@@ -69,53 +83,13 @@ export function MasensPieChart() {
 						/>
 						<Pie
 							data={chartData}
-							dataKey="visitors"
-							nameKey="browser"
-							innerRadius={60}
-							strokeWidth={5}
-						>
-							<Label
-								content={({ viewBox }) => {
-									if (
-										viewBox &&
-										'cx' in viewBox &&
-										'cy' in viewBox
-									) {
-										return (
-											<text
-												x={viewBox.cx}
-												y={viewBox.cy}
-												textAnchor="middle"
-												dominantBaseline="middle"
-											>
-												<tspan
-													x={viewBox.cx}
-													y={viewBox.cy}
-													className="fill-foreground text-3xl font-bold"
-												>
-													{totalVisitors.toLocaleString()}
-												</tspan>
-												<tspan
-													x={viewBox.cx}
-													y={(viewBox.cy || 0) + 24}
-													className="fill-muted-foreground"
-												>
-													Turniere
-												</tspan>
-											</text>
-										);
-									}
-								}}
-							/>
-						</Pie>
+							dataKey="distribution"
+							nameKey="lk"
+						/>
 					</PieChart>
 				</ChartContainer>
 			</CardContent>
-			<CardFooter className="flex-col gap-2 text-sm">
-				<div className="leading-none text-muted-foreground">
-					Anzahl aller Turniere die du erstellt hast
-				</div>
-			</CardFooter>
+			<CardFooter className="flex-col gap-2 text-sm"></CardFooter>
 		</Card>
 	);
 }
