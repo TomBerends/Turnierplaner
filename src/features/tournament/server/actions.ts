@@ -63,7 +63,7 @@ async function processParticipantForFrontendConsumption(
 		}
 
 		return {
-			userID: null,
+			userID: undefined,
 			name: participantData.name,
 			lk: participantData.lk,
 		};

@@ -15,10 +15,14 @@ export function useRegister() {
 			const response = await client.api.auth.register.$post({
 				json,
 			});
+			if (!response.ok) {
+				throw new Error('FEHLER!');
+			}
 			return await response.json();
 		},
 		onSuccess: () => {
 			router.push('/');
+			window.location.reload();
 			toast.success('Erfolgreich registriert!');
 		},
 		onError: (error) => {

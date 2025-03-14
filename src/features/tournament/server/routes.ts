@@ -217,7 +217,7 @@ export const getTournamentTree = createRoute({
 									type: z.string(),
 									participant: z
 										.object({
-											userID: zodObjectId.nullable(),
+											userID: zodObjectId.optional(),
 											name: z.string(),
 											lk: z.number().int().optional(),
 										})
@@ -229,14 +229,14 @@ export const getTournamentTree = createRoute({
 										matchID: zodObjectId,
 										participantA: z
 											.object({
-												userID: zodObjectId.nullable(),
+												userID: zodObjectId.optional(),
 												name: z.string(),
 												lk: z.number().int().optional(),
 											})
 											.optional(),
 										participantB: z
 											.object({
-												userID: zodObjectId.nullable(),
+												userID: zodObjectId.optional(),
 												name: z.string(),
 												lk: z.number().int().optional(),
 											})

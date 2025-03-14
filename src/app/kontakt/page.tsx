@@ -39,8 +39,7 @@ export default function Kontakt() {
 				'9jwL6qCk8vpq-OQGR',
 			)
 			.then(
-				(response) => {
-					console.log('Erfolg!', response.status, response.text);
+				({}) => {
 					setStatus('✅ Nachricht erfolgreich gesendet!');
 					setFormData({
 						firstName: '',
@@ -49,8 +48,7 @@ export default function Kontakt() {
 						message: '',
 					});
 				},
-				(error) => {
-					console.error('Fehler:', error);
+				({}) => {
 					setStatus('❌ Nachricht konnte nicht gesendet werden.');
 				},
 			);

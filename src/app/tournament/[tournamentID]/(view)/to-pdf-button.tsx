@@ -5,6 +5,7 @@ import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { Button } from '@/components/ui/button';
 import React, { ReactNode } from 'react';
+import { toast } from 'sonner';
 
 export function ToPDFButton({ children }: { children: ReactNode }) {
 	const tournamentContext = useTournamentContext();
@@ -13,7 +14,7 @@ export function ToPDFButton({ children }: { children: ReactNode }) {
 	const handleDownloadPdf = async () => {
 		const element = treeRef?.current;
 		if (!element) {
-			console.error('Das Element ist null oder nicht vorhanden');
+			toast.error('Fehler beim Erstellen des PDFs!');
 			return;
 		}
 		const canvas = await html2canvas(element);

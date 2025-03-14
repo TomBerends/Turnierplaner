@@ -12,6 +12,9 @@ export function useLogout() {
 	return useMutation<ResponseType, Error>({
 		mutationFn: async () => {
 			const response = await client.api.auth.logout.$post({});
+			if (!response.ok) {
+				throw new Error('FEHLER!');
+			}
 			return await response.json();
 		},
 		onSuccess: async ({}) => {

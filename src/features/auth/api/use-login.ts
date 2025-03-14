@@ -17,13 +17,15 @@ export function useLogin() {
 	return useMutation<ResponseType, Error, RequestType>({
 		mutationFn: async ({ json }) => {
 			const response = await apiEndpoint({ json });
+			if (!response.ok) {
+				throw new Error((await response.json()).message);
+			}
 			return await response.json();
 		},
-
-		onSuccess: async () => {
+		onSuccess: async ({}) => {
 			await queryClient.invalidateQueries({ queryKey: ['session'] });
 			router.push('/');
-			router.refresh();
+			window.location.reload();
 			toast.success('Erfolgreich angemeldet!');
 		},
 		onError: (error) => {
