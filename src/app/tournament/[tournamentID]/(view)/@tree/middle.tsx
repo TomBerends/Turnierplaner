@@ -27,7 +27,12 @@ export function Middle({ tournamentID }: { tournamentID: string }) {
 	}
 
 	if (tree.nodes.length === 0) {
-		return <p>Nichts da</p>;
+		return (
+			<p>
+				Keine Turnierbaumgeneration möglich, bitte füge Teilnehmer
+				hinzu, um den Turnierbaum zu sehen.
+			</p>
+		);
 	}
 
 	return (
