@@ -3,6 +3,7 @@ import { client } from '@/lib/rpc';
 import { getQueryClient } from '@/lib/query-client';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
 
 type ResponseType = InferResponseType<typeof client.api.auth.logout.$post>;
 

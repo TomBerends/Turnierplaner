@@ -22,8 +22,12 @@ export function useLockTournament() {
 			return await response.json();
 		},
 		onSuccess: async ({}) => {
-			await queryClient.invalidateQueries({ queryKey: ['tree'] });
-			await queryClient.invalidateQueries({ queryKey: ['status'] });
+			await queryClient.invalidateQueries({
+				queryKey: ['tournament', 'tree'],
+			});
+			await queryClient.invalidateQueries({
+				queryKey: ['tournament', 'status'],
+			});
 		},
 	});
 }

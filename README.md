@@ -79,3 +79,6 @@ Vor der Ausführung muss eine Datei mit dem Namen `.env.local` nach dem Schema d
 ## Zugangsdaten
 
 Hier sind bereits angelegte Test-Benutzerprofile, deren Beschreibung und Zugangsdaten aufzulisten.
+
+- maxi.musterfrau@gmail.com
+- passwort123
