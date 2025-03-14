@@ -22,7 +22,7 @@ export function useSubmitScore() {
 		},
 		onSuccess: async ({}) => {
 			await queryClient.invalidateQueries({
-				queryKey: ['tournament', 'tree'],
+				queryKey: ['tournament'],
 			});
 		},
 	});

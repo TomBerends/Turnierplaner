@@ -26,7 +26,13 @@ export const patchMatch: AppHandler<PatchMatch> = async (c) => {
 	}
 
 	const LAYER_INDEX = Math.floor(Math.log2(treeIdx + 1));
-	const winner = match.winner;
+	let winner;
+	if (match.wonSetsA === 2) {
+		winner = match.participantA;
+	}
+	if (match.wonSetsB === 2) {
+		winner = match.participantB;
+	}
 
 	if (winner && LAYER_INDEX >= 1) {
 		const LAYER_TREE_INDEX_START = (1 << LAYER_INDEX) - 1;
