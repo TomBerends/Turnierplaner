@@ -29,6 +29,9 @@ export function useAcceptTournamentRequest({
 			await queryClient.invalidateQueries({
 				queryKey: ['tournament', 'requests'],
 			});
+			await queryClient.invalidateQueries({
+				queryKey: ['requests'],
+			});
 		},
 	});
 }
