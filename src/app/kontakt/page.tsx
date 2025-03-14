@@ -11,9 +11,8 @@ export default function Kontakt() {
 		message: '',
 	});
 
-	const [status, setStatus] = useState<string>(''); // Status für Erfolg/Fehler
+	const [status, setStatus] = useState<string>('');
 
-	// Eingaben speichern
 	const handleChange = (
 		e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
 	) => {
@@ -21,25 +20,23 @@ export default function Kontakt() {
 		setFormData((prevData) => ({ ...prevData, [name]: value }));
 	};
 
-	// Formular absenden
 	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 
-		// Die E-Mail-Adresse zur Nachricht hinzufügen
 		const messageWithEmail = `${formData.message}\n\nAbsender E-Mail: ${formData.email}`;
 
 		const templateParams = {
 			from_name: `${formData.firstName} ${formData.lastName}`,
 			from_email: formData.email,
-			message: messageWithEmail, // Die Nachricht mit der E-Mail-Adresse
+			message: messageWithEmail,
 		};
 
 		emailjs
 			.send(
-				'service_kli2jyf', // Deine Service ID
-				'template_mlmksbc', // Deine Template ID
+				'service_kli2jyf',
+				'template_mlmksbc',
 				templateParams,
-				'9jwL6qCk8vpq-OQGR', // Dein Public Key
+				'9jwL6qCk8vpq-OQGR',
 			)
 			.then(
 				(response) => {

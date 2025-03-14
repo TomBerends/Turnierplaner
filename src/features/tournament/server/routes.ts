@@ -4,6 +4,9 @@ import zodObjectId from '@/lib/zod-object-id';
 import { ApplicationType } from '@/models/attributes/application-type';
 import { sessionMiddleware } from '@/lib/session-middleware';
 import { tournamentCreationSchema } from '@/features/tournament/schemas';
+import { tournamentDTOSchema } from '@/models/tournament';
+import { participantDTOSchema } from '@/models/participant';
+import { nonFailingSessionMiddleware } from '@/lib/non-failing-session-middleware';
 
 const tags = ['Turnier'];
 
@@ -56,22 +59,7 @@ export const getTournament = createRoute({
 		[Status.OK]: {
 			content: {
 				'application/json': {
-					schema: z.object({
-						tournamentID: zodObjectId,
-						name: z.string(),
-						admins: z.array(zodObjectId),
-						startDate: z.date().optional(),
-						endDate: z.date().optional(),
-						city: z.string(),
-						postalCode: z.string(),
-						street: z.string(),
-						maxNumberOfParticipants: z.number().int(),
-						applicationType: z.nativeEnum(ApplicationType),
-						participants: z.array(zodObjectId),
-						participantRequests: z.array(zodObjectId),
-						treeID: zodObjectId.optional(),
-						locked: z.boolean(),
-					}),
+					schema: tournamentDTOSchema,
 				},
 			},
 			description: '',
@@ -127,6 +115,120 @@ export const getTournamentParticipants = createRoute({
 			description: '',
 		},
 		[Status.NOT_FOUND]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+	},
+});
+
+export const getTournamentRequests = createRoute({
+	path: '/:tournamentID/requests',
+	method: 'get',
+	tags,
+	responses: {
+		[Status.OK]: {
+			content: {
+				'application/json': {
+					schema: participantDTOSchema,
+				},
+			},
+			description: '',
+		},
+		[Status.NOT_FOUND]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+	},
+});
+
+export const acceptTournamentRequest = createRoute({
+	path: '/:tournamentID/request/:requestID/accept',
+	method: 'post',
+	tags,
+	middleware: sessionMiddleware,
+	responses: {
+		[Status.OK]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+		[Status.NOT_FOUND]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+		[Status.FORBIDDEN]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+		[Status.CONFLICT]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+	},
+});
+
+export const rejectTournamentRequest = createRoute({
+	path: '/:tournamentID/request/:requestID/reject',
+	method: 'post',
+	tags,
+	middleware: sessionMiddleware,
+	responses: {
+		[Status.OK]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+		[Status.NOT_FOUND]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+		[Status.FORBIDDEN]: {
 			content: {
 				'application/json': {
 					schema: z.object({
@@ -207,6 +309,7 @@ export const registerForTournament = createRoute({
 	path: '/:tournamentID/register',
 	method: 'post',
 	tags,
+	middleware: nonFailingSessionMiddleware,
 	request: {
 		body: {
 			content: {
@@ -229,6 +332,53 @@ export const registerForTournament = createRoute({
 			description: '',
 		},
 		[Status.UNAUTHORIZED]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+		[Status.NOT_FOUND]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+		[Status.CONFLICT]: {
+			content: {
+				'application/json': {
+					schema: z.object({
+						message: z.string(),
+					}),
+				},
+			},
+			description: '',
+		},
+	},
+});
+
+export const removeParticipant = createRoute({
+	path: '/:tournamentID/participant/:participantID',
+	method: 'delete',
+	tags,
+	middleware: sessionMiddleware,
+	responses: {
+		[Status.OK]: {
+			content: {
+				'application/json': {
+					schema: z.object({}),
+				},
+			},
+			description: '',
+		},
+		[Status.FORBIDDEN]: {
 			content: {
 				'application/json': {
 					schema: z.object({
@@ -356,8 +506,12 @@ export const deleteTournament = createRoute({
 export type CreateTournament = typeof createTournament;
 export type GetTournament = typeof getTournament;
 export type GetTournamentParticipants = typeof getTournamentParticipants;
+export type GetTournamentRequests = typeof getTournamentRequests;
+export type AcceptTournamentRequest = typeof acceptTournamentRequest;
+export type RejectTournamentRequest = typeof rejectTournamentRequest;
 export type GetTournamentTree = typeof getTournamentTree;
 export type RegisterForTournament = typeof registerForTournament;
+export type RemoveParticipant = typeof removeParticipant;
 export type StartTournament = typeof startTournament;
 export type GetTournamentStatus = typeof getTournamentStatus;
 export type DeleteTournament = typeof deleteTournament;
@@ -366,8 +520,12 @@ export default {
 	createTournament,
 	getTournament,
 	getTournamentParticipants,
+	getTournamentRequests,
+	acceptTournamentRequest,
+	rejectTournamentRequest,
 	getTournamentTree,
 	registerForTournament,
+	removeParticipant,
 	startTournament,
 	getTournamentStatus,
 	deleteTournament,

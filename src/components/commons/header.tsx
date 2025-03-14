@@ -8,7 +8,6 @@ import { useGetSession } from '@/features/auth/api/get-session';
 
 export function Header() {
 	const { data: session } = useGetSession();
-	console.log('Session', session);
 
 	return (
 		<header className="w-full top-0 sticky z-50">

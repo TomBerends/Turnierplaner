@@ -13,6 +13,7 @@ import zodObjectId from '@/lib/zod-object-id';
 
 export const matchAttributesSchema = z.object({
 	_id: z.instanceof(Types.ObjectId),
+	tournament: z.instanceof(Types.ObjectId).optional(),
 	participantA: z.instanceof(Types.ObjectId),
 	participantB: z.instanceof(Types.ObjectId),
 	wonSetsA: z.number().int().min(0).max(2),
@@ -27,6 +28,7 @@ export const matchDTOSchema = matchAttributesSchema
 	})
 	.extend({
 		id: zodObjectId,
+		tournament: zodObjectId.optional(),
 		participantA: zodObjectId,
 		participantB: zodObjectId,
 	});
@@ -58,6 +60,10 @@ const matchSchema: Schema<
 	MatchMethods,
 	MatchVirtuals
 > = new Schema({
+	tournament: {
+		type: Schema.Types.ObjectId,
+		ref: 'Tournament',
+	},
 	participantA: {
 		type: Schema.Types.ObjectId,
 		ref: 'Participant',
@@ -107,6 +113,7 @@ matchSchema.method('lk', async function (this: MatchDocument) {
 matchSchema.method('toDTO', function (this: MatchDocument): MatchDTO {
 	return {
 		id: this._id.toString(),
+		tournament: this.tournament?.toString(),
 		participantA: this.participantA.toString(),
 		participantB: this.participantB.toString(),
 		wonSetsA: this.wonSetsA,

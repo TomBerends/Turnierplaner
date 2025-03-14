@@ -9,6 +9,8 @@ import {
 import { ApplicationType } from '@/models/attributes/application-type';
 import { z } from '@hono/zod-openapi';
 import zodObjectId from '@/lib/zod-object-id';
+import Participant, { participantDTOSchema } from '@/models/participant';
+import { dbConnection } from '@/lib/db-connection';
 
 export const tournamentAttributesSchema = z.object({
 	_id: z.instanceof(Types.ObjectId),
@@ -24,6 +26,7 @@ export const tournamentAttributesSchema = z.object({
 	participants: z.array(z.instanceof(Types.ObjectId)),
 	participantRequests: z.array(z.instanceof(Types.ObjectId)),
 	tree: z.instanceof(Types.ObjectId).optional(),
+	winner: z.instanceof(Types.ObjectId).optional(),
 	locked: z.boolean(),
 	createdAt: z.date(),
 	updatedAt: z.date().optional(),
@@ -42,6 +45,7 @@ export const tournamentDTOSchema = tournamentAttributesSchema
 		participants: z.array(zodObjectId),
 		participantRequests: z.array(zodObjectId),
 		tree: zodObjectId.optional(),
+		winner: participantDTOSchema.optional(),
 	});
 
 export type TournamentDTO = z.infer<typeof tournamentDTOSchema>;
@@ -50,8 +54,9 @@ type TournamentModel = Model<TournamentAttributes, {}, TournamentMethods>;
 
 interface TournamentMethods {
 	leftCapacity: () => number;
+	addRequest: (request: Types.ObjectId) => void;
 	addParticipant: (participant: Types.ObjectId) => void;
-	toDTO: () => TournamentDTO;
+	toDTO: () => Promise<TournamentDTO>;
 }
 
 export type TournamentDocument = HydratedDocument<
@@ -117,6 +122,10 @@ const tournamentSchema: Schema<
 			type: Schema.Types.ObjectId,
 			ref: 'Tree',
 		},
+		winner: {
+			type: Schema.Types.ObjectId,
+			ref: 'Participant',
+		},
 		locked: {
 			type: Boolean,
 			default: false,
@@ -134,6 +143,13 @@ tournamentSchema.method('leftCapacity', function (this: TournamentDocument):
 });
 
 tournamentSchema.method(
+	'addRequest',
+	function (this: TournamentDocument, request: Types.ObjectId): void {
+		this.participantRequests.push(request);
+	},
+);
+
+tournamentSchema.method(
 	'addParticipant',
 	function (this: TournamentDocument, participant: Types.ObjectId): void {
 		this.participants.push(participant);
@@ -142,7 +158,13 @@ tournamentSchema.method(
 
 tournamentSchema.method(
 	'toDTO',
-	function (this: TournamentDocument): TournamentDTO {
+	async function (this: TournamentDocument): Promise<TournamentDTO> {
+		let winner;
+		if (this.winner) {
+			await dbConnection();
+			winner = await Participant.findById(this.winner);
+		}
+
 		return {
 			id: this._id.toString(),
 			name: this.name,
@@ -159,6 +181,7 @@ tournamentSchema.method(
 				id.toString(),
 			),
 			tree: this.tree?.toString(),
+			winner: winner ? await winner.toDTO() : undefined,
 			locked: this.locked,
 			createdAt: this.createdAt,
 			updatedAt: this.updatedAt,

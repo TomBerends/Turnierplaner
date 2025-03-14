@@ -9,6 +9,7 @@ import { getSessionToken } from '@/features/auth/server/actions';
 import { makeQueryOptions as makeTournamentQueryOptions } from '@/features/tournament/api/get-tournament';
 import { makeQueryOptions as makeTournamentStatusQueryOptions } from '@/features/tournament/api/get-tournament-status';
 import { TournamentHeader } from '@/app/tournament/[tournamentID]/(view)/tournament-header';
+import { WinnerPopup } from './winner-popup';
 
 export default async function Layout({
 	params,
@@ -33,7 +34,8 @@ export default async function Layout({
 		>
 			<TournamentContextProvider tournamentID={tournamentID}>
 				<div className="absolute">{modal}</div>
-				<TournamentHeader tournamentID={tournamentID} />
+				<WinnerPopup tournamentID={tournamentID} />
+				<TournamentHeader />
 				<div className="flex justify-between max-md:flex-col">
 					<div className="flex-1 space-y-4">
 						<ScrollArea className="max-w-screen max-h-screen lg:max-w-[80vw] lg:max-h-[80vh] w-full h-full">

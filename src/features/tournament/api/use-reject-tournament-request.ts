@@ -1,0 +1,35 @@
+import { InferRequestType, InferResponseType } from 'hono';
+import { client } from '@/lib/rpc';
+import { useMutation } from '@tanstack/react-query';
+import { getQueryClient } from '@/lib/query-client';
+
+const endpoint =
+	client.api.tournament[':tournamentID'].request[':requestID'].reject.$post;
+
+type ResponseType = InferResponseType<typeof endpoint>;
+type RequestType = InferRequestType<typeof endpoint>;
+
+export function useRejectTournamentRequest({
+	tournamentID,
+}: {
+	tournamentID: string;
+}) {
+	const queryClient = getQueryClient();
+
+	return useMutation<ResponseType, Error, RequestType['json']>({
+		mutationFn: async ({ requestID }: { requestID: string }) => {
+			const response = await endpoint({
+				param: {
+					tournamentID,
+					requestID,
+				},
+			});
+			return await response.json();
+		},
+		onSuccess: async ({}) => {
+			await queryClient.invalidateQueries({
+				queryKey: ['tournament', 'requests'],
+			});
+		},
+	});
+}

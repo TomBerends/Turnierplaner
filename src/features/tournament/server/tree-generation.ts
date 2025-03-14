@@ -3,7 +3,7 @@ import Match from '@/models/match';
 import Tree, { TreeDocument } from '@/models/tree';
 import TreeNode, { TreeNodeDocument } from '@/models/tree-node';
 import { ParticipantDocument } from '@/models/participant';
-import mongoose from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 
 export async function createEmptyTree(
 	numberOfParticipants: number,
@@ -101,7 +101,6 @@ export async function genFirstLayer(
 				treeIdx,
 			};
 			layer.push(match);
-			console.log(match);
 
 			aIdx++;
 			treeIdx++;
@@ -115,7 +114,6 @@ export async function genFirstLayer(
 				treeIdx,
 			};
 			layer.push(match);
-			console.log(match);
 
 			bIdx++;
 			treeIdx++;
@@ -129,7 +127,6 @@ export async function genFirstLayer(
 				treeIdx,
 			};
 			layer.push(match);
-			console.log(match);
 
 			treeIdx++;
 		}
@@ -181,6 +178,7 @@ export async function clearRevisionedTreeLayers(tree: TreeDocument) {
 }
 
 export async function populateFirstLayer(
+	tournamentID: Types.ObjectId,
 	tree: TreeDocument,
 	layer: Layer,
 ): Promise<TreeDocument> {
@@ -205,6 +203,7 @@ export async function populateFirstLayer(
 					participantB: match.participantB,
 				})) ||
 				(await new Match({
+					tournament: tournamentID,
 					participantA: match.participantA,
 					participantB: match.participantB,
 				}).save())

@@ -4,7 +4,14 @@ import { ColumnDef } from '@tanstack/react-table';
 import Link from 'next/link';
 import { TournamentDTO } from '@/models/tournament';
 import { Button } from '@/components/ui/button';
-import { Check, X } from 'lucide-react';
+import { MoreHorizontal } from 'lucide-react';
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 export const columns: ColumnDef<TournamentDTO>[] = [
 	{
@@ -15,7 +22,7 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 
 			return (
 				<Link
-					href={`/tournament/${tournament.tournamentID}`}
+					href={`/dashboard/requests/${tournament.id}`}
 					className="text-[1rem] hover:underline"
 				>
 					{row.getValue('name')}
@@ -24,58 +31,47 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 		},
 	},
 	{
-		accessorKey: 'participantRequests',
-		header: () => <div className="text-[1rem]">Spieleranfragen</div>,
-		cell: ({ row }) => {
-			const participantNames = row.original?.participantRequests || [];
-
-			return (
-				<div className="text-[1rem] space-y-2">
-					{Array.isArray(participantNames) &&
-					participantNames.length > 0 ? (
-						participantNames.map((name, index) => (
-							<div
-								key={index}
-								className="flex items-center justify-between"
-							>
-								<span>{name}</span>
-								<div className="space-x-2">
-									<Button size="sm">
-										<Check />
-									</Button>
-									<Button size="sm" variant="destructive">
-										<X />
-									</Button>
-								</div>
-							</div>
-						))
-					) : (
-						<div className="text-gray-500">Keine Anfragen</div>
-					)}
-				</div>
-			);
-		},
+		id: 'numberOfRequests',
+		accessorFn: (tournament) => tournament.participantRequests.length,
+		header: () => <div className="text-[1rem]">Anzahl an Anfragen</div>,
 	},
 	{
 		id: 'openSpots',
-		accessorFn: (originalRow) =>
-			originalRow.maxNumberOfParticipants -
-			originalRow.participants.length,
+		accessorFn: (tournament) =>
+			tournament.maxNumberOfParticipants - tournament.participants.length,
 		header: () => <div className="text-[1rem]">Freie Plätze</div>,
 	},
 	{
-		id: 'action',
-		header: () => <div className="text-[1rem]">Aktion</div>,
-		cell: ({}) => {
+		id: 'actions',
+		cell: ({ row }) => {
+			const tournament = row.original;
+
 			return (
-				<>
-					<Button>
-						<Check />
-					</Button>
-					<Button variant="destructive">
-						<X />
-					</Button>
-				</>
+				<DropdownMenu>
+					<DropdownMenuTrigger asChild>
+						<Button variant="ghost" className="h-8 w-8 p-0">
+							<span className="sr-only">Aktionsmenü öffnen</span>
+							<MoreHorizontal className="h-4 w-4" />
+						</Button>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent align="end">
+						<DropdownMenuLabel>Aktionen</DropdownMenuLabel>
+						<DropdownMenuItem asChild>
+							<Link href={`/dashboard/requests/${tournament.id}`}>
+								Ansehen
+							</Link>
+						</DropdownMenuItem>
+						<DropdownMenuItem
+							onClick={() =>
+								navigator.clipboard.writeText(tournament.id)
+							}
+						>
+							Turnier-ID kopieren
+						</DropdownMenuItem>
+						<DropdownMenuItem>Alle annehmen</DropdownMenuItem>
+						<DropdownMenuItem>Alle ablehnen</DropdownMenuItem>
+					</DropdownMenuContent>
+				</DropdownMenu>
 			);
 		},
 	},

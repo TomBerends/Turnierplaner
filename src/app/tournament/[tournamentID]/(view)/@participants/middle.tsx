@@ -22,7 +22,7 @@ export function Middle({ tournamentID }: { tournamentID: string }) {
 	return (
 		<div className="flex py-10 text-black justify-between">
 			<DataTable
-				columns={columns}
+				columns={columns({ tournamentID })}
 				data={participants}
 				tournamentID={tournamentID}
 			></DataTable>

@@ -5,6 +5,7 @@ import Tree from '@/models/tree';
 import TreeNode from '@/models/tree-node';
 import { AppHandler } from '@/lib/types';
 import { PatchMatch } from './routes';
+import Tournament from '@/models/tournament';
 
 export const patchMatch: AppHandler<PatchMatch> = async (c) => {
 	const { matchID } = c.req.param();
@@ -25,13 +26,7 @@ export const patchMatch: AppHandler<PatchMatch> = async (c) => {
 	}
 
 	const LAYER_INDEX = Math.floor(Math.log2(treeIdx + 1));
-	let winner;
-	if (match.wonSetsA === 2) {
-		winner = match.participantA;
-	}
-	if (match.wonSetsB === 2) {
-		winner = match.participantB;
-	}
+	const winner = match.winner;
 
 	if (winner && LAYER_INDEX >= 1) {
 		const LAYER_TREE_INDEX_START = (1 << LAYER_INDEX) - 1;
@@ -60,6 +55,7 @@ export const patchMatch: AppHandler<PatchMatch> = async (c) => {
 
 		if (affectedNode.participant) {
 			const affectedMatch = new Match({
+				tournament: match.tournament,
 				participantA: affectedNode.participant,
 				participantB: winner,
 			});
@@ -71,6 +67,13 @@ export const patchMatch: AppHandler<PatchMatch> = async (c) => {
 		}
 		await affectedNode.save();
 		await tree.save();
+	}
+	if (winner && treeIdx === 0) {
+		const tournament = await Tournament.findById(match.tournament);
+		if (tournament) {
+			tournament.winner = winner;
+			await tournament.save();
+		}
 	}
 
 	return c.json({}, Status.OK);

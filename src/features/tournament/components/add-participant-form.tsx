@@ -23,7 +23,9 @@ const addParticipantSchema = addParticipantSchemaBase.omit({
 });
 
 export function AddParticipantForm({ tournamentID }: { tournamentID: string }) {
-	const { mutate: registerForTournament } = useRegisterForTournament();
+	const { mutate: registerForTournament } = useRegisterForTournament({
+		tournamentID,
+	});
 
 	const form = useForm<z.infer<typeof addParticipantSchema>>({
 		resolver: zodResolver(addParticipantSchema),
@@ -34,12 +36,7 @@ export function AddParticipantForm({ tournamentID }: { tournamentID: string }) {
 	});
 
 	const onSubmit = (values: z.infer<typeof addParticipantSchema>) => {
-		registerForTournament({
-			param: { tournamentID },
-			json: {
-				...values,
-			},
-		});
+		registerForTournament(values);
 	};
 
 	return (

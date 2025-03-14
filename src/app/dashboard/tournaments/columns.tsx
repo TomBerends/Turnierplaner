@@ -13,10 +13,8 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Checkbox } from '@/components/ui/checkbox';
-import {
-	DeleteTournamentDialog,
-	DeleteTournamentTrigger,
-} from './delete-Tournament-Dialog';
+import { DeleteTournamentDialog } from './delete-tournament-dialog';
+import { AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
 export const columns: ColumnDef<TournamentDTO>[] = [
 	{
@@ -51,7 +49,7 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 
 			return (
 				<Link
-					href={`/tournament/${tournament.tournamentID}`}
+					href={`/tournament/${tournament.id}`}
 					className="text-[1rem] hover:underline"
 				>
 					{row.getValue('name')}
@@ -84,7 +82,7 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 			const tournament = row.original;
 
 			return (
-				<DeleteTournamentDialog>
+				<DeleteTournamentDialog tournamentID={tournament.id}>
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<Button variant="ghost" className="h-8 w-8 p-0">
@@ -97,29 +95,22 @@ export const columns: ColumnDef<TournamentDTO>[] = [
 						<DropdownMenuContent align="end">
 							<DropdownMenuLabel>Aktionen</DropdownMenuLabel>
 							<DropdownMenuItem asChild>
-								<Link
-									href={`/tournament/${tournament.tournamentID}`}
-								>
+								<Link href={`/tournament/${tournament.id}`}>
 									Ansehen
 								</Link>
 							</DropdownMenuItem>
 							<DropdownMenuItem
 								onClick={() =>
-									navigator.clipboard.writeText(
-										tournament.tournamentID,
-									)
+									navigator.clipboard.writeText(tournament.id)
 								}
 							>
 								Turnier-ID kopieren
 							</DropdownMenuItem>
-
-							<DeleteTournamentTrigger
-								tournamentID={tournament.tournamentID}
-							>
+							<AlertDialogTrigger asChild>
 								<DropdownMenuItem className="text-red-600">
 									Turnier löschen
 								</DropdownMenuItem>
-							</DeleteTournamentTrigger>
+							</AlertDialogTrigger>
 						</DropdownMenuContent>
 					</DropdownMenu>
 				</DeleteTournamentDialog>

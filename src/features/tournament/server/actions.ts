@@ -165,6 +165,26 @@ export async function getParticipants(tournamentID: string) {
 	);
 }
 
+export async function getRequests(tournamentID: string) {
+	const tournament = await getTournament(tournamentID);
+	if (!tournament) {
+		return undefined;
+	}
+
+	return Promise.all(
+		tournament.participantRequests.map(async (participantID) => {
+			await dbConnection();
+			const participant: ParticipantDocument | null =
+				await Participant.findById(participantID);
+			if (!participant) {
+				return undefined;
+			}
+
+			return participant.toDTO();
+		}),
+	);
+}
+
 export async function deleteTournament(
 	tournamentId: string,
 	user: UserDocument,

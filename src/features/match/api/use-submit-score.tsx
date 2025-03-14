@@ -21,7 +21,9 @@ export function useSubmitScore() {
 			return await response.json();
 		},
 		onSuccess: async ({}) => {
-			await queryClient.invalidateQueries({ queryKey: ['tree'] });
+			await queryClient.invalidateQueries({
+				queryKey: ['tournament', 'tree'],
+			});
 		},
 	});
 }

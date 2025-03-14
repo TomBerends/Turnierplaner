@@ -11,16 +11,15 @@ export function RegisterButton({
 	sessionToken: string | null;
 	tournamentID: string;
 }) {
-	const { mutate: registerForTournament } = useRegisterForTournament();
+	const { mutate: registerForTournament } = useRegisterForTournament({
+		tournamentID,
+	});
 
 	if (sessionToken) {
 		return (
 			<Button
 				onClick={() => {
-					registerForTournament({
-						param: { tournamentID },
-						json: {},
-					});
+					registerForTournament({});
 				}}
 			>
 				Anmelden

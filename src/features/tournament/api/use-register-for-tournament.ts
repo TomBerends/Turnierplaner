@@ -12,23 +12,33 @@ type RequestType = InferRequestType<
 	(typeof client.api.tournament)[':tournamentID']['register']['$post']
 >;
 
-export function useRegisterForTournament() {
+export function useRegisterForTournament({
+	tournamentID,
+}: {
+	tournamentID: string;
+}) {
 	const queryClient = getQueryClient();
 	const router = useRouter();
 
-	return useMutation<ResponseType, Error, RequestType>({
-		mutationFn: async ({ param, json }) => {
+	return useMutation<ResponseType, Error, RequestType['json']>({
+		mutationFn: async (json) => {
 			const response = await client.api.tournament[':tournamentID'][
 				'register'
 			]['$post']({
-				param,
+				param: {
+					tournamentID,
+				},
 				json,
 			});
 			return await response.json();
 		},
 		onSuccess: async ({}) => {
-			await queryClient.invalidateQueries({ queryKey: ['tree'] });
-			await queryClient.invalidateQueries({ queryKey: ['participants'] });
+			await queryClient.invalidateQueries({
+				queryKey: ['tournament', 'tree', { tournamentID }],
+			});
+			await queryClient.invalidateQueries({
+				queryKey: ['tournament', 'participants', { tournamentID }],
+			});
 			router.back();
 			toast.success('Erfolgreich zum Turnier angemeldet!');
 		},
