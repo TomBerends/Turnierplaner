@@ -74,6 +74,11 @@ Im Folgenden sollen einige technische Details zum vorliegenden Projekt bis zur A
 
 Hier ist eine kurze Anleitung für die Dozenten zu hinterlegen, wie die Anwendung inklusive Testdaten lokal gestartet und benutzt werden kann. Dies umfasst z.B. die Installation und den Start der Anwendung und Datenbank.
 
+Vor der Ausführung muss eine Datei mit dem Namen `.env.local` nach dem Schema der Datei `.env.local.example` erstellt werden.
+
 ## Zugangsdaten
 
 Hier sind bereits angelegte Test-Benutzerprofile, deren Beschreibung und Zugangsdaten aufzulisten.
+
+- maxi.musterfrau@gmail.com
+- passwort123

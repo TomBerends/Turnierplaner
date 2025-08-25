@@ -1,17 +1,21 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
-import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/commons/app-sidebar';
-import { cookies } from 'next/headers';
+import { Footer } from '@/components/commons/footer';
+import { Header } from '@/components/commons/header';
+import { QueryProvider } from '@/components/commons/query-provider';
+import { ReactNode } from 'react';
+import { Toaster } from '@/components/ui/sonner';
+import { PrefetchQuery } from '@/lib/prefetch-query';
+import { queryOptions as sessionQueryOptions } from '@/features/auth/api/get-session';
 
 const geistSans = localFont({
-	src: './fonts/GeistVF.woff',
+	src: './_fonts/GeistVF.woff',
 	variable: '--font-geist-sans',
 	weight: '100 900',
 });
 const geistMono = localFont({
-	src: './fonts/GeistMonoVF.woff',
+	src: './_fonts/GeistMonoVF.woff',
 	variable: '--font-geist-mono',
 	weight: '100 900',
 });
@@ -28,24 +32,29 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({
 	children,
+	modal,
 }: Readonly<{
-	children: React.ReactNode;
+	children: ReactNode;
+	modal: ReactNode;
 }>) {
-	const cookieStore = await cookies();
-	const defaultOpen = cookieStore.get('sidebar_state')?.value === 'true';
-
 	return (
 		<html lang="de-DE">
 			<body
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
-				<SidebarProvider defaultOpen={defaultOpen}>
-					<AppSidebar />
-					<main className="relative w-full">
-						<SidebarTrigger className="absolute top-6 left-6 z-40 text-primary-500 hover:text-primary-500 bg-white hover:bg-gray-300 shadow-lg" />
-						{children}
-					</main>
-				</SidebarProvider>
+				<div className="flex flex-col min-h-screen">
+					<QueryProvider>
+						<PrefetchQuery queries={[sessionQueryOptions]}>
+							<Header />
+							<main className="flex flex-col flex-1">
+								<Toaster richColors position="bottom-right" />
+								{children}
+								{modal}
+							</main>
+						</PrefetchQuery>
+					</QueryProvider>
+				</div>
+				<Footer />
 			</body>
 		</html>
 	);

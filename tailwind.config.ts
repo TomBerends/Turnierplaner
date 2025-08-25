@@ -8,6 +8,7 @@ const config: Config = {
 		'./src/pages/**/*.{js,ts,jsx,tsx,mdx}',
 		'./src/components/**/*.{js,ts,jsx,tsx,mdx}',
 		'./src/app/**/*.{js,ts,jsx,tsx,mdx}',
+		'./src/features/**/*.{js,ts,jsx,tsx,mdx}',
 	],
 	theme: {
 		extend: {
@@ -28,6 +29,8 @@ const config: Config = {
 					'400': 'hsl(var(--primary-400))',
 					'500': 'hsl(var(--primary-500))',
 					'600': 'hsl(var(--primary-600))',
+					'700': 'hsl(var(--primary-700))',
+					'800': 'hsl(var(--primary-800))',
 					'foreground': 'hsl(var(--primary-foreground))',
 				},
 				secondary: {
